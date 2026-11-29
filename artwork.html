@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saturday, 28 November 2026 — 39 world reports</title>
+<title>Saturday, 28 November 2026 — 33 world reports</title>
 <style>
 @font-face{font-family:EditorialSerif;src:url("data:font/ttf;base64,/*FONT_PLAYFAIR_BOLD*/") format("truetype");font-weight:700;font-display:block}
 @font-face{font-family:EditorialSerif;src:url("data:font/ttf;base64,/*FONT_PLAYFAIR_ITALIC*/") format("truetype");font-weight:700;font-style:italic;font-display:block}
@@ -59,13 +59,13 @@ header{top:24px;height:204px;display:flex;flex-direction:column;justify-content:
 .brief-area{display:flex;flex-direction:column;min-width:0;min-height:0}
 .section-title{font-family:EditorialSerif,Georgia,serif;font-weight:700;font-size:26px;line-height:34px}
 .brief-area>.section-title{height:40px;flex:none;border-top:1px solid var(--rule);padding-top:4px}
-.briefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1;min-height:0}
-.brief-column{display:grid;grid-template-rows:repeat(10,minmax(0,1fr));gap:8px;min-width:0;min-height:0}
-.brief{display:grid;grid-template-columns:27px minmax(0,1fr);grid-template-rows:28px 28px;align-content:center;align-items:center;column-gap:6px;row-gap:1px;border-bottom:1px solid var(--rule);min-width:0;min-height:0}
-.brief .story-number{color:var(--region);font-size:23px;line-height:28px;align-self:start}
-.brief strong{font-size:22px;line-height:28px;font-weight:700;white-space:nowrap}
+.briefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;flex:1;min-height:0}
+.brief-column{display:grid;grid-template-rows:repeat(8,minmax(0,1fr));gap:16px;min-width:0;min-height:0}
+.brief{display:grid;grid-template-columns:27px minmax(0,1fr);grid-template-rows:30px 30px;align-content:center;align-items:center;column-gap:6px;row-gap:4px;border-bottom:1px solid var(--rule);min-width:0;min-height:0}
+.brief .story-number{color:var(--region);font-size:23px;line-height:30px;align-self:start}
+.brief strong{font-size:22px;line-height:30px;font-weight:700;white-space:nowrap}
 .brief-meta{grid-column:2;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0}
-.brief .cite,.brief .status{font-size:22px;line-height:28px}
+.brief .cite,.brief .status{font-size:22px;line-height:30px}
 .brief .status{padding:0 5px}
 .locator{min-width:0;min-height:0;padding:12px 16px;background:var(--navy);color:#FFFFFF;display:flex;flex-direction:column}
 .locator-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:36px}
@@ -197,15 +197,15 @@ function mapMarkup(){
   body+=`<path class="map-leader" data-story-leader="${item.id}" d="M${x} ${y}L${ex} ${ey}" fill="none" stroke="#FFD66B" stroke-width="1.8"/><circle class="lead-pin" data-story-pin="${item.id}" cx="${x}" cy="${y}" r="22" fill="${palette[item.region]}" stroke="#FFFFFF" stroke-width="2"/><text x="${x}" y="${y+11}" text-anchor="middle" font-family="DisplayCondensed,Bahnschrift,sans-serif" font-size="32" font-weight="700" fill="#FFFFFF">${item.id}</text><text class="map-place" x="${tx}" y="${ty}" font-family="EditorialSans,Arial" font-size="32" fill="#FFFFFF">${String(item.id).padStart(2,'0')} ${esc(name)}</text>`;
  }
  body+='<path d="M20 759h800" stroke="#88A6B9" stroke-opacity=".4"/><text class="orbit-label" x="20" y="812" font-family="EditorialSans,Arial" font-size="32" fill="#FFFFFF">11 Tiangong · in orbit</text><ellipse cx="700" cy="801" rx="82" ry="23" fill="none" stroke="#FFD66B" stroke-width="2"/><circle cx="700" cy="801" r="13" fill="#D6E2DC"/><path d="m763 780 12 3-3 12-12-3Z" fill="#FFD66B"/>';
- return `<svg viewBox="0 0 840 880" role="img" aria-label="Accurate Natural Earth world coastline, ten geographic story pins with leaders, 28 brief-location dots and a separate Tiangong orbital inset">${body}</svg>`;
+  return `<svg viewBox="0 0 840 880" role="img" aria-label="Accurate Natural Earth world coastline, ten geographic story pins with leaders, ${data.stories.length-11} brief-location dots and a separate Tiangong orbital inset">${body}</svg>`;
 }
 
 function build(){
  const counts={};for(const item of data.stories)counts[item.region]=(counts[item.region]||0)+1;
  const regions=Object.keys(palette).map(region=>`<span class="region" data-region="${region}" data-count="${counts[region]}" style="--region:${palette[region]}"><i></i>${labels[region]} <b>${counts[region]}</b></span>`).join('');
  const timeline=data.timeline.map(item=>`<span><b>${esc(item.time)}</b>${esc(item.label)}</span>`).join('');
- const briefs=data.stories.slice(11),columns=[briefs.slice(0,10),briefs.slice(10,19),briefs.slice(19)];
- document.getElementById('poster').innerHTML=`<header><h1 class="date"><span class="date-weekday">Saturday,</span> <span class="date-day">28</span> <span class="date-month">November</span> <span class="date-year">2026</span></h1><div class="edition"><strong>World News Digest</strong><span>${data.counts.stories} reports · ${data.counts.regions} regions · ${data.counts.fields} fields · ${data.counts.illustrated} illustrated stories</span></div><div class="regions">${regions}</div></header><div class="utc"><strong>THE DAY IN UTC</strong>${timeline}</div><section class="leads" aria-label="Three lead reports">${data.stories.slice(0,3).map(item=>storyCard(item,true)).join('')}</section><section class="supports" aria-label="Eight more illustrated reports in two rows">${data.stories.slice(3,11).map(item=>storyCard(item,false)).join('')}</section><section class="bottom"><div class="brief-area"><h2 class="section-title">28 more reports · Saturday, 28 November</h2><div class="briefs">${columns.map(rows=>`<div class="brief-column">${rows.map(brief).join('')}</div>`).join('')}</div></div><aside class="locator"><div class="locator-head"><h2 class="section-title">World locator</h2><span>39 reports</span></div>${mapMarkup()}<p class="map-note">Pins 1–10 · Tiangong 11 in orbit<br>White dots locate reports 12–39</p></aside></section><footer><b>DATE CHECK</b><span>${esc(data.date_check)}</span><span class="certainty">OFFICIAL: authority · REPORTED: outlet · CLAIM: attributed</span></footer>`;
+ const briefs=data.stories.slice(11),columns=[briefs.slice(0,8),briefs.slice(8,15),briefs.slice(15)];
+ document.getElementById('poster').innerHTML=`<header><h1 class="date"><span class="date-weekday">Saturday,</span> <span class="date-day">28</span> <span class="date-month">November</span> <span class="date-year">2026</span></h1><div class="edition"><strong>World News Digest</strong><span>${data.counts.stories} reports · ${data.counts.regions} regions · ${data.counts.fields} fields · ${data.counts.illustrated} illustrated stories</span></div><div class="regions">${regions}</div></header><div class="utc"><strong>THE DAY IN UTC</strong>${timeline}</div><section class="leads" aria-label="Three lead reports">${data.stories.slice(0,3).map(item=>storyCard(item,true)).join('')}</section><section class="supports" aria-label="Eight more illustrated reports in two rows">${data.stories.slice(3,11).map(item=>storyCard(item,false)).join('')}</section><section class="bottom"><div class="brief-area"><h2 class="section-title">${briefs.length} more reports · Saturday, 28 November</h2><div class="briefs">${columns.map(rows=>`<div class="brief-column">${rows.map(brief).join('')}</div>`).join('')}</div></div><aside class="locator"><div class="locator-head"><h2 class="section-title">World locator</h2><span>${data.counts.stories} reports</span></div>${mapMarkup()}<p class="map-note">Pins 1–10 · Tiangong 11 in orbit<br>White dots locate reports 12–${data.counts.stories}</p></aside></section><footer><b>DATE CHECK</b><span>${esc(data.date_check)}</span><span class="certainty">OFFICIAL: authority · REPORTED: outlet · CLAIM: attributed</span></footer>`;
  window.mapLabelsReady=true;
 }
 
@@ -252,7 +252,7 @@ function auditPoster(){
    const boxes=[...el.querySelectorAll('.story-number,strong,.cite,.status')].map(child=>child.getBoundingClientRect());
    const row={id:Number(el.dataset.story),x:rect.x,y:rect.y,bottom:rect.bottom,contentTop:Math.min(...boxes.map(b=>b.top)),contentBottom:Math.max(...boxes.map(b=>b.bottom)),sourceBadgeGap:badge.left-source.right,horizontal:source.right<=badge.left&&Math.abs(source.top+source.height/2-badge.top-badge.height/2)<.5};
    if(!row.horizontal)briefLayout.issues.push({id:row.id,reason:'Metadata is not horizontal'});
-   if(previous){const gap=row.y-previous.bottom,contentGap=row.contentTop-previous.contentBottom;briefLayout.minRowGap=Math.min(briefLayout.minRowGap,gap);briefLayout.minContentGap=Math.min(briefLayout.minContentGap,contentGap);if(gap<7.99||contentGap<7.99)briefLayout.issues.push({id:row.id,reason:'Brief clearance below 8px',gap,contentGap});}
+    if(previous){const gap=row.y-previous.bottom,contentGap=row.contentTop-previous.contentBottom;briefLayout.minRowGap=Math.min(briefLayout.minRowGap,gap);briefLayout.minContentGap=Math.min(briefLayout.minContentGap,contentGap);if(gap<15.99||contentGap<15.99)briefLayout.issues.push({id:row.id,reason:'Brief clearance below 16px',gap,contentGap});}
    briefLayout.rows.push(row);previous=row;
   }
  }

@@ -55,6 +55,7 @@ def source_evidence(stories):
     cache.mkdir(exist_ok=True)
 
     def article(item):
+        original_id = item.get('original_id', item['id'])
         url = item['url']
         saved = old.get(url)
         if saved:
@@ -64,7 +65,7 @@ def source_evidence(stories):
             digest = saved.get('page_sha256')
             transport = 'prior saved publisher HTTP 200'
         else:
-            path = SCOUT / raw_files[item['id']] if item['id'] in raw_files else cache / (hashlib.sha256(url.encode()).hexdigest()[:16] + '.html')
+            path = SCOUT / raw_files[original_id] if original_id in raw_files else cache / (hashlib.sha256(url.encode()).hexdigest()[:16] + '.html')
             if not path.exists():
                 path = cache / (hashlib.sha256(url.encode()).hexdigest()[:16] + '.html')
                 request = Request(url, headers={'User-Agent': 'Mozilla/5.0'})
@@ -79,13 +80,13 @@ def source_evidence(stories):
             digest = hashlib.sha256(raw).hexdigest()
             transport = str(path.relative_to(ROOT))
         plain = ' '.join(text.split()).replace('\u200b', '').replace('\u2060', '')
-        missing = [term for term in case_terms.get(item['id'], ()) if term.lower() not in plain.lower()]
+        missing = [term for term in case_terms.get(original_id, ()) if term.lower() not in plain.lower()]
         saturday_publication = any(date.startswith('2026-11-28') for date in dates)
         # A Sunday write-up of Saturday's result and a dated official funeral notice
         # are valid event evidence; neither is mislabelled as a Saturday publication.
-        event_exception = item['id'] in (5, 7) and not missing
+        event_exception = original_id in (5, 7) and not missing
         verified = bool(digest and plain and not missing and (saturday_publication or event_exception))
-        return {'id': item['id'], 'url': url, 'page_sha256': digest, 'published_dates': dates,
+        return {'id': item['id'], 'original_id': original_id, 'url': url, 'page_sha256': digest, 'published_dates': dates,
                 'saturday_publication': saturday_publication, 'event_date_evidence': event_exception,
                 'date_basis': item['date_basis'], 'missing_case_terms': missing,
                 'transport': transport, 'verified': verified}
@@ -177,11 +178,13 @@ def quantization_evidence():
 def audit(rebuild, sources):
     data = json.loads((ROOT / 'stories.json').read_text(encoding='utf-8'))
     stories = data['stories']
-    assert [item['id'] for item in stories] == list(range(1, 40))
+    assert [item['id'] for item in stories] == list(range(1, 34))
     assert len({item['region'] for item in stories}) == data['counts']['regions'] == 10
     assert len({item['field'] for item in stories}) == data['counts']['fields'] == 19
     assert all(item['event_date'] == '2026-11-28' and item['date_basis'] and item['url'] for item in stories)
-    assert len({(item['headline'], item['place']) for item in stories}) == 39
+    assert len({(item['headline'], item['place']) for item in stories}) == 33
+    assert data['counts']['stories'] == 33 and data['counts']['illustrated'] == 11
+    assert all(metric['story'] in {item['id'] for item in stories} for metric in data['numbers'])
     rounds = []
     if rebuild:
         for label in ('A', 'B'):
@@ -193,19 +196,21 @@ def audit(rebuild, sources):
     geometry = evidence['geometry']
     defects = {key: len(geometry[key]) for key in ('clipped', 'overlaps', 'outside', 'pinCollisions', 'badgeCollisions', 'hidden')}
     assert not any(defects.values()), defects
-    assert not geometry['briefLayout']['issues'] and len(geometry['briefLayout']['rows']) == 28
-    assert geometry['briefLayout']['minRowGap'] >= 7.99 and geometry['briefLayout']['minContentGap'] >= 7.99
+    assert not geometry['briefLayout']['issues'] and len(geometry['briefLayout']['rows']) == 22
+    assert geometry['briefLayout']['minRowGap'] >= 15.99 and geometry['briefLayout']['minContentGap'] >= 15.99
     assert geometry['min_body_px'] >= 21 and geometry['shadowed'] == 0
     assert evidence['date'] == 'Saturday, 28 November 2026'
     assert evidence['paper'] == 'rgb(247, 243, 235)' and evidence['rule'] == '1px'
     assert len(evidence['cards']) == 11 and evidence['leadColumns'] == 3 and evidence['mediumColumns'] == 4
     assert all(row['type']['size'] == 38 and row['summary'] for row in evidence['cards'][:3])
     assert all(row['type']['size'] == 26 for row in evidence['cards'][3:])
+    assert all(row['summary'] is None for row in evidence['cards'][3:])
     assert all('EditorialSerif' in row['type']['family'] for row in evidence['cards'])
-    assert evidence['briefColumns'] == 3 and evidence['briefCounts'] == [10, 9, 9]
-    assert [row['id'] for row in evidence['briefs']] == list(range(12, 40))
+    assert evidence['briefColumns'] == 3 and evidence['briefCounts'] == [8, 7, 7]
+    assert [row['id'] for row in evidence['briefs']] == list(range(12, 34))
     assert all(row[key]['size'] == 22 for row in evidence['briefs'] for key in ('type', 'sourceType', 'statusType'))
-    assert evidence['coastPaths'] == 119 and evidence['leaders'] == 10 and len(evidence['dots']) == 28
+    assert all(row[key]['lineHeight'] == 30 for row in evidence['briefs'] for key in ('type', 'sourceType', 'statusType'))
+    assert evidence['coastPaths'] == 119 and evidence['leaders'] == 10 and len(evidence['dots']) == 22
     assert 'in orbit' in evidence['orbit'] and 'THE DAY IN UTC' in evidence['utc']
     assert '29 Nov' in evidence['footer'] and '30 Nov' in evidence['footer']
     assert evidence['footerFill'] == 'rgb(242, 223, 217)' and evidence['texturePanels'] == 11
@@ -244,6 +249,6 @@ def audit(rebuild, sources):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--render', action='store_true', help='Rebuild twice and compare raster and final hashes')
-    parser.add_argument('--sources', action='store_true', help='Bind all 39 stories to saved publisher evidence')
+    parser.add_argument('--sources', action='store_true', help='Bind all 33 stories to saved publisher evidence')
     options = parser.parse_args()
     audit(options.render, options.sources)
