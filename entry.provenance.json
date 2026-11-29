@@ -1,7 +1,7 @@
 {
   "artifact": "entry.png",
   "origin": "Original authored HTML, CSS and layered SVG with local story data and attributed Natural Earth coastline coordinates; no generated or sourced raster artwork.",
-  "direction": "Classic Broadsheet: Playfair masthead and 38/26px headlines, Oswald callouts, 33 dated reports across 10 regions, 11 original scenes and 22 briefs in three 22/30px columns with 16px row gaps; geographic locator and red date check; no offset shadows.",
+  "direction": "Classic Broadsheet: Playfair masthead, a main report beside a top-right locator, two lead reports, eight clean illustration bands with corner attribution badges, and 22 full-width single-line briefs at 32/38px with 22px inline sources; 33 stories across 10 regions; framed date check and no offset shadows.",
   "canvas": [
     2048,
     2048
@@ -12,22 +12,22 @@
   ],
   "downsample": "Sharp Lanczos3, high-quality indexed PNG without dithering",
   "compression": {
-    "bytes": 237678,
+    "bytes": 212907,
     "width": 1024,
     "height": 1024,
     "palette": true,
     "colours": 256,
     "kernel": "lanczos3",
-    "psnr_db": 41.295,
+    "psnr_db": 43.679,
     "sharp": "0.35.6",
     "vips": "8.18.8"
   },
-  "image_sha256": "126cca9f3be48b05e068319b53b6e27e24b4d387913d320d75ca6deaffeac0ad",
+  "image_sha256": "9ee1d5e224ee999c1f1124ed6515c0d372c5dc03288b559454cee673af194efc",
   "source_text_newlines": "LF (CRLF normalized before hashing)",
   "source_sha256": {
-    "artwork.html": "33d1d109e1dae4ef9e69f7274b60460e5628b441fc52288b2dd2f121e60d7d80",
+    "artwork.html": "add3efd6c06e05c55e5735a232bb445fd89d2b201c89d1bd58345ac17c04c14c",
     "stories.json": "442a69f5970b573a45693e732952e54d21ce3e5a3f09bd02569978ddd812da71",
-    "render.py": "d23944006e8efc68f12d7794945e084617642f90bb52e5c6dcf5e0a986300536",
+    "render.py": "f2c736bb9a791a8bff7c93fb6e25f18d2b8d43cb835bcb92cc9ea51c416b1a9b",
     "compress.mjs": "f7943e3dd616630bb6ec1311ac79648a010e9ceae31928c7759d500affecab06",
     "world-land.json": "0a35b5723b5fdbcc1ba4f150c15bc2d8ae38e5a9b0fa0268c2c618388e1f1129",
     "prepare_map.py": "469e6abd8efe3f91d1c82e2a26665b52dd593eae42dc0daee2153c4cfc88424d",

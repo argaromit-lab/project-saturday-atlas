@@ -17,28 +17,28 @@ typography:
   day: {fontFamily: "EditorialSerif", fontSize: "132px", fontWeight: 700}
   month: {fontFamily: "EditorialSerif", fontSize: "118px", fontWeight: 700, fontStyle: italic}
   year: {fontFamily: "EditorialSerif", fontSize: "110px", fontWeight: 700}
-  lead: {fontFamily: "EditorialSerif", fontSize: "38px", lineHeight: "44px", fontWeight: 700}
-  supporting: {fontFamily: "EditorialSerif", fontSize: "26px", lineHeight: "32px", fontWeight: 700}
-  brief: {fontFamily: "EditorialSans", fontSize: "22px", lineHeight: "30px"}
-  brief-source-status: {fontFamily: "EditorialSans", fontSize: "22px", lineHeight: "30px"}
+  main: {fontFamily: "EditorialSerif", fontSize: "48px", lineHeight: "54px", fontWeight: 700}
+  lead: {fontFamily: "EditorialSerif", fontSize: "32px", lineHeight: "34px", fontWeight: 700}
+  supporting: {fontFamily: "EditorialSerif", fontSize: "28px", lineHeight: "32px", fontWeight: 700}
+  brief: {fontFamily: "EditorialSans", fontSize: "32px", lineHeight: "38px"}
+  brief-source-attribution: {fontFamily: "EditorialSans", fontSize: "22px", lineHeight: "38px"}
   source-status: {fontFamily: "EditorialSans", fontSize: "21px", lineHeight: "28px"}
   lead-value: {fontFamily: "DisplayCondensed", fontSize: "96px", lineHeight: "100px", fontWeight: 700}
   lead-descriptor: {fontFamily: "DisplayCondensed", fontSize: "60px", lineHeight: "64px"}
-  supporting-value: {fontFamily: "DisplayCondensed", fontSize: "54px", lineHeight: "56px", fontWeight: 700}
-  supporting-descriptor: {fontFamily: "DisplayCondensed", fontSize: "33.75px", lineHeight: "36px"}
+  compact-lead-value: {fontFamily: "DisplayCondensed", fontSize: "54px", lineHeight: "56px", fontWeight: 700}
+  compact-lead-descriptor: {fontFamily: "DisplayCondensed", fontSize: "33.75px", lineHeight: "36px"}
 spacing:
   page-inset: "32px"
-  lead-gap: "28px"
+  lead-gap: "24px"
   supporting-column-gap: "24px"
-  supporting-row-gap: "16px"
-  brief-column-gap: "26px"
-  brief-row-gap: "16px"
-  brief-metadata-gap: "4px"
+  supporting-row-gap: "12px"
+  brief-number-gap: "14px"
+  brief-line-track: "40px"
 ---
 
 # Design System: World News Digest
 
-The Classic Broadsheet composition presents 33 reports from 28 November 2026 across ten geographic and orbital regions and nineteen subjects. Three lead reports, eight supporting illustrated stories and 22 briefs share a 2048 × 2048 master canvas delivered at 1024 × 1024.
+The Classic Broadsheet composition presents 33 reports from 28 November 2026 across ten geographic and orbital regions and nineteen subjects. A main report beside the upper-right world locator, two compact leads, eight supporting illustrated stories and 22 full-width brief lines share a 2048 × 2048 master canvas delivered at 1024 × 1024.
 
 Warm paper, narrow rules and square illustration panels organize the page. Story containers have no offset shadows. Colour belongs to narrative scenes, the geographic locator, region markers and explicit attribution labels.
 
@@ -46,7 +46,7 @@ Warm paper, narrow rules and square illustration panels organize the page. Story
 
 The renderer embeds Playfair Display Bold and Bold Italic as EditorialSerif, Oswald Bold as DisplayCondensed and Inter Regular as EditorialSans. All four faces must load before capture. The centered masthead sets November in maroon italic; report copy is left aligned.
 
-Lead headlines use 38/44px and supporting headlines 26/32px. Brief headlines, outlet names and status words for reports 12–33 use 22/30px; other source/status labels retain 21/28px. Brief numbering uses 23/30px. Oswald callout values are 1.6 times their descriptors: 96/60px for leads and 54/33.75px for supporting scenes. These are master-canvas sizes; the final export halves them.
+The main headline uses 48/54px, two compact leads use 32/34px and supporting headlines use 28/32px, at most two lines. Brief headlines use 32/38px, a 45.45% increase from the former list; their inline source and attribution use 22/38px. Brief numbering uses 28/38px. Oswald callout values remain 1.6 times their descriptors: 96/60px in story 01 and 54/33.75px in stories 02–03. Supporting scenes 04–11 contain no display callouts. These are master-canvas sizes; the final export halves them.
 
 ## Layout
 
@@ -54,20 +54,23 @@ Lead headlines use 38/44px and supporting headlines 26/32px. Brief headlines, ou
 | --- | --- | --- |
 | Masthead | y24, height 204px | Date, census and ten region counts |
 | UTC timeline | y244, height 48px | Four timed reports |
-| Leads | y312, height 390px | Three columns with 238px scenes |
-| Supporting reports | y722, height 414px | Four columns by two rows with 126px scenes |
-| Briefs and map | y1158, height 780px | 7:3 split; briefs in three columns of 8, 7 and 7 |
+| Main report and map | y304, height 250px | 1.9:1 split; hero text beside its image, locator in upper-right |
+| Further leads | y566, height 126px | Stories 02–03 in two columns, image beside copy |
+| Supporting reports | y704, height 304px | Four columns by two rows with 52px clean illustration bands |
+| Briefs | y1024, height 914px | Full-page width; 22 single-line rows below a 34px heading |
 | Date check | y1956, height 60px | Red framed exclusion strip |
 
-Each brief has a headline above a horizontal outlet/status pair, separated by 4px. Eight aligned row tracks replace the previous ten; the row gap is 16px, the column gutter is 26px, and the 30px line height gives the retained briefs more breathing room. Thin vertical and horizontal rules separate reports without enclosing every story in a card. Supporting cards 04–11 contain their headline and outlet/status row without a summary paragraph.
+Each brief spans the 1984px page width. Number, headline and right-aligned smaller source share one baseline; no headline wraps, ellipsis or scale transforms are used. Repeated boxed status labels are removed from the list. Official and Claim remain inline words and the footer explains how ordinary named-source reporting is attributed. Thin row rules support scanning.
+
+Supporting cards 04–11 place a solid status badge in the upper-left of the illustration band and the story number in the opposite corner. A clean event illustration sits between them, followed by a concise Playfair headline and outlet. These cards have no summary paragraph or large numeral panel. Their text bodies retain 12px horizontal insets.
 
 ## Illustration and geography
 
 Eleven original SVG scenes combine event-specific silhouettes, tonal depth and subtle turbulence texture. Taiwan and Australia use distinct country and ballot scenes. Kamchatka uses a quake scene; the Tiangong handover uses a station scene.
 
-The navy locator uses 119 checked-in Natural Earth land polygons, 30-degree graticules, ten numbered terrestrial story pins, 22 brief dots and a separate orbital inset for story 11. Geographic positions share a 2.2px-per-degree equirectangular scale. Label leaders move the labels while leaving each pin at its actual stored coordinate. `GEOGRAPHY.md` records provenance and projection details.
+The upper-right navy locator uses 119 checked-in Natural Earth land polygons, 30-degree graticules, ten numbered terrestrial story pins, 22 brief dots and a separate numbered orbital inset for story 11. The orbit explanation sits below the SVG in the map caption. Geographic positions share a 2.2px-per-degree equirectangular scale in a compact 840×350 viewBox. Pin centres stay at their stored coordinates; the nearby Russia and Israel numeral labels are offset vertically to avoid glyph overlap. Numbered pins correspond directly to story numbers, without place-label leader lines. `GEOGRAPHY.md` records provenance and projection details.
 
-Region hues identify locations and story markers. Attribution uses a separate solid-fill vocabulary: OFFICIAL green, REPORTED maroon and CLAIM brown. Each badge retains its word as well as its colour.
+Region hues identify locations and story markers. Illustrated-story attribution uses a separate solid-fill vocabulary: OFFICIAL green, REPORTED maroon and CLAIM brown. Each illustrated-story badge retains its word as well as its colour. The full-width list uses named sources plus explicit Official/Claim words in plain text; status remains recorded for every story in stories.json.
 
 ## Export and verification
 
