@@ -1,5 +1,6 @@
 """Render the authored poster in Chromium at 2048 px, then reduce with Lanczos3."""
 
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -19,7 +20,7 @@ def render():
     document = template.replace("/*NEWS_DATA*/null", json.dumps(data, ensure_ascii=False))
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
-        page = browser.new_page(viewport={"width": 1024, "height": 1024}, device_scale_factor=2)
+        page = browser.new_page(viewport={"width": 2048, "height": 2048}, device_scale_factor=1)
         requests, errors = [], []
         page.on("request", lambda request: requests.append(request.url))
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -39,7 +40,7 @@ def render():
         raise RuntimeError(f"Unexpected browser activity: {errors}, {requests}")
     if audit["clipped"] or audit["overlaps"] or audit["outside"] or audit["pinCollisions"]:
         raise RuntimeError("Poster geometry failed; see .makefun-kit/geometry.json")
-    if audit["min_body_px"] < 13 or audit["body_padding_min"] < 12:
+    if audit["min_body_px"] < 24 or audit["body_padding_min"] < 24:
         raise RuntimeError("Poster type or padding is below the editorial floor")
     with Image.open(EVIDENCE / "poster-2048.png") as original:
         final = original.convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS)
@@ -47,6 +48,21 @@ def render():
         final.resize((300, 300), Image.Resampling.LANCZOS).save(EVIDENCE / "thumbnail-300.png")
     if (ROOT / "entry.png").stat().st_size >= 900_000:
         raise RuntimeError("entry.png must remain below 900 KB")
+    provenance = {
+        "artifact": "entry.png",
+        "origin": "Original authored HTML, CSS and SVG rendered with local story data; no generated or sourced raster artwork.",
+        "direction": "User-requested Modern Bento Editorial for Saturday 28 November 2026.",
+        "canvas": [2048, 2048],
+        "output": [1024, 1024],
+        "downsample": "Pillow Lanczos3, RGB PNG",
+        "image_sha256": hashlib.sha256((ROOT / "entry.png").read_bytes()).hexdigest(),
+        "source_sha256": {
+            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            for name in ("artwork.html", "stories.json", "render.py")
+        },
+    }
+    (ROOT / "entry.provenance.json").write_text(
+        json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
     print(f"entry.png: 1024x1024, {(ROOT / 'entry.png').stat().st_size} bytes; "
           f"{audit['text_nodes']} measured words, zero overlaps, zero clipping")
 

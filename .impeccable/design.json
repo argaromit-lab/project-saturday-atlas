@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T12:12:03.790Z",
+  "title": "Design System: World News Digest",
+  "extensions": {
+    "colorMeta": {
+      "paper": {"role": "neutral", "displayName": "Warm Alabaster", "tonalRamp": ["oklch(15% 0.0067 97.35)", "oklch(26.43% 0.0067 97.35)", "oklch(37.86% 0.0067 97.35)", "oklch(49.29% 0.0067 97.35)", "oklch(60.71% 0.0067 97.35)", "oklch(72.14% 0.0067 97.35)", "oklch(83.57% 0.0067 97.35)", "oklch(95% 0.0067 97.35)"]},
+      "ink": {"role": "neutral", "displayName": "Outline Ink", "tonalRamp": ["oklch(15% 0.0068 258.37)", "oklch(26.43% 0.0068 258.37)", "oklch(37.86% 0.0068 258.37)", "oklch(49.29% 0.0068 258.37)", "oklch(60.71% 0.0068 258.37)", "oklch(72.14% 0.0068 258.37)", "oklch(83.57% 0.0068 258.37)", "oklch(95% 0.0068 258.37)"]},
+      "navy": {"role": "tertiary", "displayName": "Ocean Navy", "tonalRamp": ["oklch(15% 0.0467 250.48)", "oklch(26.43% 0.0467 250.48)", "oklch(37.86% 0.0467 250.48)", "oklch(49.29% 0.0467 250.48)", "oklch(60.71% 0.0467 250.48)", "oklch(72.14% 0.0467 250.48)", "oklch(83.57% 0.0467 250.48)", "oklch(95% 0.0467 250.48)"]},
+      "gold": {"role": "secondary", "displayName": "Callout Gold", "tonalRamp": ["oklch(15% 0.1333 88.53)", "oklch(26.43% 0.1333 88.53)", "oklch(37.86% 0.1333 88.53)", "oklch(49.29% 0.1333 88.53)", "oklch(60.71% 0.1333 88.53)", "oklch(72.14% 0.1333 88.53)", "oklch(83.57% 0.1333 88.53)", "oklch(95% 0.1333 88.53)"]},
+      "muted": {"role": "neutral", "displayName": "Muted Editorial Text", "tonalRamp": ["oklch(15% 0.0099 253.94)", "oklch(26.43% 0.0099 253.94)", "oklch(37.86% 0.0099 253.94)", "oklch(49.29% 0.0099 253.94)", "oklch(60.71% 0.0099 253.94)", "oklch(72.14% 0.0099 253.94)", "oklch(83.57% 0.0099 253.94)", "oklch(95% 0.0099 253.94)"]},
+      "white": {"role": "neutral", "displayName": "Card White", "tonalRamp": ["oklch(15% 0.0000 0.00)", "oklch(26.43% 0.0000 0.00)", "oklch(37.86% 0.0000 0.00)", "oklch(49.29% 0.0000 0.00)", "oklch(60.71% 0.0000 0.00)", "oklch(72.14% 0.0000 0.00)", "oklch(83.57% 0.0000 0.00)", "oklch(95% 0.0000 0.00)"]},
+      "emerald": {"role": "primary", "displayName": "Main Report Emerald", "tonalRamp": ["oklch(15% 0.0583 173.74)", "oklch(26.43% 0.0583 173.74)", "oklch(37.86% 0.0583 173.74)", "oklch(49.29% 0.0583 173.74)", "oklch(60.71% 0.0583 173.74)", "oklch(72.14% 0.0583 173.74)", "oklch(83.57% 0.0583 173.74)", "oklch(95% 0.0583 173.74)"]},
+      "oxblood": {"role": "tertiary", "displayName": "Side Report Oxblood", "tonalRamp": ["oklch(15% 0.0779 10.26)", "oklch(26.43% 0.0779 10.26)", "oklch(37.86% 0.0779 10.26)", "oklch(49.29% 0.0779 10.26)", "oklch(60.71% 0.0779 10.26)", "oklch(72.14% 0.0779 10.26)", "oklch(83.57% 0.0779 10.26)", "oklch(95% 0.0779 10.26)"]},
+      "status-official": {"role": "secondary", "displayName": "Official Attribution", "tonalRamp": ["oklch(15% 0.0949 153.38)", "oklch(26.43% 0.0949 153.38)", "oklch(37.86% 0.0949 153.38)", "oklch(49.29% 0.0949 153.38)", "oklch(60.71% 0.0949 153.38)", "oklch(72.14% 0.0949 153.38)", "oklch(83.57% 0.0949 153.38)", "oklch(95% 0.0949 153.38)"]},
+      "status-reported": {"role": "secondary", "displayName": "Reported Attribution", "tonalRamp": ["oklch(15% 0.1418 25.40)", "oklch(26.43% 0.1418 25.40)", "oklch(37.86% 0.1418 25.40)", "oklch(49.29% 0.1418 25.40)", "oklch(60.71% 0.1418 25.40)", "oklch(72.14% 0.1418 25.40)", "oklch(83.57% 0.1418 25.40)", "oklch(95% 0.1418 25.40)"]},
+      "status-claim": {"role": "secondary", "displayName": "Claim Attribution", "tonalRamp": ["oklch(15% 0.0831 48.56)", "oklch(26.43% 0.0831 48.56)", "oklch(37.86% 0.0831 48.56)", "oklch(49.29% 0.0831 48.56)", "oklch(60.71% 0.0831 48.56)", "oklch(72.14% 0.0831 48.56)", "oklch(83.57% 0.0831 48.56)", "oklch(95% 0.0831 48.56)"]}
+    },
+    "typographyMeta": {
+      "date": {"displayName": "Date", "purpose": "Primary date anchor at authored canvas scale."},
+      "main": {"displayName": "Main Headline", "purpose": "Dominant report headline."},
+      "highlight": {"displayName": "Side Headline", "purpose": "Two stacked side-report headlines."},
+      "bento": {"displayName": "Bento Headline", "purpose": "Six supporting illustrated headlines."},
+      "brief": {"displayName": "Brief Headline", "purpose": "Seven single-line brief headlines."},
+      "source": {"displayName": "Source Line", "purpose": "Semibold source attribution in story cards and brief rows."},
+      "highlight-detail": {"displayName": "Side Report Detail", "purpose": "Supporting sentence in each stacked side report."},
+      "status": {"displayName": "Attribution Badge", "purpose": "Bold story status badges, also used in the footer key."},
+      "footer-key": {"displayName": "Footer Key Text", "purpose": "Explanatory text in the attribution legend; its badges use the status role."},
+      "map-place": {"displayName": "Map Place Label", "purpose": "Nine explicit white SVG place labels with a 5px navy stroke painted beneath the glyphs, connected by gold leaders through the original geographic anchors and numbered pins."},
+      "label": {"displayName": "Editorial Label", "purpose": "Minimum-size labels and region chips."},
+      "callout-main": {"displayName": "Main Callout", "purpose": "Gold emphasis in the dominant scene."},
+      "callout-highlight": {"displayName": "Side Callout", "purpose": "Gold emphasis in stacked side scenes."},
+      "callout-bento": {"displayName": "Bento Callout", "purpose": "Gold emphasis within supporting scene headers."}
+    },
+    "shadows": [
+      {"name": "solid-card-offset", "value": "4px 4px 0 var(--ink, #141619)", "purpose": "Structural depth for story cards, metric tiles and the world locator; paired with the existing solid outline."}
+    ]
+  },
+  "components": [
+    {
+      "name": "Region Chip",
+      "kind": "chip",
+      "refersTo": "region-chip",
+      "description": "Static counted geographic label; example uses the implemented North America hue.",
+      "html": "<span class=\"ds-region\"><span>N. America</span><b>2</b></span>",
+      "css": ".ds-region{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 13px;border-radius:20px;background:#355D7C;color:var(--white,#FFFFFF);font:700 24px/30px Arial,Helvetica,sans-serif}"
+    },
+    {
+      "name": "Illustrated Bento Report",
+      "kind": "card",
+      "refersTo": "bento-report",
+      "description": "Supporting card with a dark inline-vector scene, gold callout, complete headline and attributed source. Example wording is reproduced from the repository.",
+      "html": "<article class=\"ds-bento\"><div class=\"ds-bento-scene\"><span class=\"ds-bento-number\">04</span><svg class=\"ds-bento-art\" viewBox=\"0 0 240 160\" role=\"img\" aria-label=\"Original editorial vector illustration\"><path d=\"m21 49 98-41 100 41Z\" fill=\"#FFD66B\"/><path d=\"M29 58h182v15H29Zm0 72h182v17H29Z\" fill=\"#F6F5F0\"/><path d=\"M47 73v57m47-57v57m48-57v57m48-57v57\" stroke=\"#F6F5F0\" stroke-width=\"16\"/><path d=\"M17 153h204\" stroke=\"#FFD66B\" stroke-width=\"7\"/></svg><strong class=\"ds-bento-callout\">PM OFFER</strong></div><div class=\"ds-bento-body\"><h2>Netanyahu offers Eisenkot PM role</h2><div class=\"ds-bento-byline\"><span>Euronews</span><b>REPORTED</b></div></div></article>",
+      "css": ".ds-bento{display:flex;flex-direction:column;min-width:0;border:2px solid var(--ink,#141619);border-radius:16px;background:var(--white,#FFFFFF);color:var(--ink,#141619);box-shadow:4px 4px 0 var(--ink,#141619);font-family:Arial,Helvetica,sans-serif}.ds-bento-scene{position:relative;flex:none;height:90px;background:#182C42;color:var(--white,#FFFFFF);overflow:hidden;border-radius:13px 13px 0 0}.ds-bento-number{position:absolute;top:12px;left:20px;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:2px solid var(--white,#FFFFFF);border-radius:20px;background:#8B3E62;font:700 26px/32px Arial,Helvetica,sans-serif}.ds-bento-art{position:absolute;display:block;left:69px;bottom:3px;width:140px;height:82px;overflow:visible}.ds-bento-callout{position:absolute;right:24px;bottom:23px;color:var(--gold,#FFD66B);font:900 43px/46px Arial,Helvetica,sans-serif;letter-spacing:-0.02em;white-space:nowrap}.ds-bento-body{display:flex;flex-direction:column;padding:10px 24px 12px}.ds-bento-body h2{margin:0;font:800 42px/46px Arial,Helvetica,sans-serif;letter-spacing:-0.35px;text-wrap:balance}.ds-bento-byline{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:30px}.ds-bento-byline span{color:#292D32;font:600 32px/38px Arial,Helvetica,sans-serif;white-space:nowrap}.ds-bento-byline b{padding:1px 10px;border-radius:5px;background:#8E2424;color:var(--white,#FFFFFF);font:700 28px/32px Arial,Helvetica,sans-serif;white-space:nowrap}"
+    },
+    {
+      "name": "Reported Status",
+      "kind": "chip",
+      "refersTo": "status-reported",
+      "description": "Static attribution badge; its word and fill remain paired.",
+      "html": "<span class=\"ds-reported\">REPORTED</span>",
+      "css": ".ds-reported{display:inline-flex;align-items:center;justify-content:center;padding:1px 10px;border-radius:5px;background:#8E2424;color:var(--white,#FFFFFF);font:700 28px/32px Arial,Helvetica,sans-serif;white-space:nowrap}"
+    },
+    {
+      "name": "Brief Row",
+      "kind": "custom",
+      "refersTo": "brief-row",
+      "description": "Numbered single-line brief with source and explicit attribution; example wording is reproduced from the repository.",
+      "html": "<article class=\"ds-brief\"><span class=\"ds-brief-number\">10</span><strong>Tiangong crews hand over in orbit</strong><span class=\"ds-brief-meta\"><span class=\"ds-brief-source\">CGTN</span><b>OFFICIAL</b></span></article>",
+      "css": ".ds-brief{display:flex;align-items:center;gap:10px;min-width:0;border-bottom:1px solid #BDBFBB;color:var(--ink,#141619);font-family:Arial,Helvetica,sans-serif}.ds-brief-number{display:inline-flex;align-items:center;justify-content:center;flex:none;width:37px;height:37px;border:2px solid var(--white,#FFFFFF);border-radius:20px;background:#605775;color:var(--white,#FFFFFF);font:700 24px/32px Arial,Helvetica,sans-serif}.ds-brief strong{font:700 34px/38px Arial,Helvetica,sans-serif;letter-spacing:-0.6px;white-space:nowrap}.ds-brief-meta{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}.ds-brief-source{color:#292D32;font:600 32px/38px Arial,Helvetica,sans-serif;white-space:nowrap}.ds-brief-meta b{padding:1px 7px;border-radius:5px;background:#145A32;color:var(--white,#FFFFFF);font:700 28px/32px Arial,Helvetica,sans-serif;white-space:nowrap}"
+    },
+    {
+      "name": "Ink Metric Tile",
+      "kind": "card",
+      "refersTo": "metric-tile",
+      "description": "The ink variant of four static header metrics; wording is reproduced from the repository.",
+      "html": "<div class=\"ds-metric\"><b>21</b><span>DEAD<br>Myanmar · report</span></div>",
+      "css": ".ds-metric{display:flex;flex-direction:column;justify-content:space-between;padding:17px 15px 18px;border:2px solid var(--ink,#141619);border-radius:16px;box-shadow:4px 4px 0 var(--ink,#141619);background:var(--ink,#141619);color:var(--white,#FFFFFF);font-family:Arial,Helvetica,sans-serif}.ds-metric b{font:700 61px/68px Arial,Helvetica,sans-serif;letter-spacing:-0.02em;white-space:nowrap}.ds-metric span{font:700 24px/30px Arial,Helvetica,sans-serif}"
+    },
+    {
+      "name": "Date Check Strip",
+      "kind": "custom",
+      "refersTo": "date-check",
+      "description": "Static footer context separating the dated edition from the following day's event; example wording is reproduced from the repository.",
+      "html": "<div class=\"ds-date-check\"><b>DATE CHECK</b><span>Spain votes Sunday 29 Nov. Saturday was election eve.</span></div>",
+      "css": ".ds-date-check{display:flex;align-items:center;gap:18px;padding:8px 16px;border:2px solid var(--ink,#141619);border-radius:12px;background:var(--gold,#FFD66B);color:var(--ink,#141619);font:400 24px/28px Arial,Helvetica,sans-serif}.ds-date-check b{flex:none;font:700 24px/30px Arial,Helvetica,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Modern Bento Editorial",
+    "overview": "The user-pinned world combines Swiss editorial hierarchy with outlined modular cards on warm paper. A dominant emerald illustration leads the main report; two stacked dark side reports and six illustrated bento cards carry gold callouts above white text bodies. Seven briefs and a navy world locator with nine named places complete the composition.\n\nThis is a fixed square infographic for reading, authored at 2048 × 2048 and delivered at half scale. The dated census remains exactly 16 stories, 10 geographic/orbital regions, 15 fields and 9 scenes, with story truth retained in `stories.json`.",
+    "keyCharacteristics": [
+      "Asymmetric lead hierarchy, then a regular three-by-two bento grid.",
+      "Solid ink outlines and offset shadows, softened by rounded corners.",
+      "Large sans-serif type, dark vector scenes and gold callouts.",
+      "Distinct geographic and attribution encodings on a fixed square canvas."
+    ],
+    "rules": [
+      {"name": "The Separate Encodings Rule", "body": "Region hues belong to region chips, numbered story markers and map pins. Attribution uses the separate OFFICIAL, REPORTED and CLAIM word-and-fill vocabulary; preserve both the word and its assigned fill.", "section": "colors"},
+      {"name": "The Half-Scale Rule", "body": "Treat all documented pixel sizes as 2048-canvas values. Final raster sizes are half those values; retain the authored 24px minimum rather than shrinking type to fit content.", "section": "typography"},
+      {"name": "The Solid Offset Rule", "body": "Preserve the hard offset shadow with zero blur on the existing elevated components.", "section": "elevation"}
+    ],
+    "dos": [
+      "Do preserve the user-pinned Modern Bento Editorial world and its asymmetric lead hierarchy.",
+      "Do keep the fixed 2048 × 2048 composition, three-by-two bento grid, seven briefs and nine illustrated-story locator pins.",
+      "Do preserve the authored type hierarchy and 24px minimum before half-scale export.",
+      "Do retain complete headlines, source lines and explicit attribution words from the immutable story data.",
+      "Do preserve the nine named SVG place labels and their gold leader lines, retaining every original anchor, pin position and region color."
+    ],
+    "donts": [
+      "Don't repurpose region hues as attribution states or add pins for the seven unillustrated briefs.",
+      "Don't introduce responsive app navigation, controls or motion into this static raster composition.",
+      "Don't treat this documentation as visual approval, independent source verification or a passed critic target."
+    ]
+  }
+}

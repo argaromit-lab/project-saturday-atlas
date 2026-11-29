@@ -1,0 +1,20 @@
+{
+  "artifact": "entry.png",
+  "origin": "Original authored HTML, CSS and SVG rendered with local story data; no generated or sourced raster artwork.",
+  "direction": "User-requested Modern Bento Editorial for Saturday 28 November 2026.",
+  "canvas": [
+    2048,
+    2048
+  ],
+  "output": [
+    1024,
+    1024
+  ],
+  "downsample": "Pillow Lanczos3, RGB PNG",
+  "image_sha256": "7eac1d4ab697ac35f3fed87f7ef35f3aa7accaad787a5530a4460050a7aa4df0",
+  "source_sha256": {
+    "artwork.html": "8c52e0f4284826db4627f27ff63ec137dd6160d6a5c3017310e95f59dad7bed2",
+    "stories.json": "05f5a2867824d98dd5091b9988bb390a7fbddc90165ed9a082ce3e5abbd8702a",
+    "render.py": "d4bd9d406ec8374a21eb59087990600ff1efae57488c3e4bcd0b5609806defb1"
+  }
+}

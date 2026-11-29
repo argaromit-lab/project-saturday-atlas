@@ -5,51 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World news: Saturday 28 November 2026</title>
 <style>
-
-:root{--paper:#F7F3EB;--ink:#161616;--hair:#C8C0B0;--navy:#0E1E32;--gold:#E9B44C;--muted:#5C574F}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:13px/1.3 Arial,sans-serif}
-main{width:1024px;height:1024px;padding:8px 16px;display:grid;grid-template-rows:173px 256px 292px 223px 36px;gap:7px}
-header{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.scope{display:flex;justify-content:space-between;font-weight:700;font-size:13px;line-height:17px}
-.date{margin:0;font:700 84px/1 Georgia,serif;text-align:center;white-space:nowrap;letter-spacing:-0.02em}
-.dek{font:italic 15px/20px Georgia,serif;margin:0}.standfirst{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-left:2px}
-.numbers{display:grid;grid-template-columns:repeat(6,1fr);padding:2px 0;border-block:1px solid var(--hair)}
-.number{padding:0 9px;display:flex;align-items:center;gap:7px;border-right:1px solid var(--hair)}
-.number:last-child{border:0}.number b{font-size:23px;line-height:26px}.number span{font-size:11px;line-height:13px;font-weight:700;max-width:90px}
-.regions{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-.region{display:flex;justify-content:space-between;align-items:center;gap:3px;padding:2px 5px;color:white;font-size:11px;line-height:15px;font-weight:700}
-.region[data-region="South Asia"]{margin-left:4px}
-.utc{display:flex;align-items:center;gap:20px;line-height:17px;white-space:nowrap}.utc strong{font-size:11px}.utc span{font-size:13px}.utc b{margin-right:5px}
-.leads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.story{background:#FFFEFA; min-width:0; display:flex; flex-direction:column}
-.scene{position:relative;background:var(--navy);overflow:hidden;flex:0 0 56px}
-.scene svg{display:block;width:100%;height:100%}.scene-label{position:absolute;left:12px;top:5px;display:inline-flex;align-items:center;gap:5px;color:#fff;font-size:11px;line-height:14px;font-weight:700}
-.story-number{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--number-color);outline:1px solid #F7F3EB;color:#FFFFFF;font-size:11px;font-weight:700;line-height:20px}
-.callout{position:absolute;right:12px;top:12px;color:var(--gold);font-size:34px;line-height:40px;font-weight:700}
-.body{padding:7px 12px 8px;display:flex;flex-direction:column;flex:1;min-height:0}
-.meta{display:flex;align-items:center;justify-content:space-between;gap:5px;line-height:15px;font-size:11px;font-weight:700}
-.status{display:inline-flex;align-items:center;padding:1px 5px;border:0;border-radius:0;color:#FFFFFF;font-size:11px;font-weight:700;line-height:14px;white-space:nowrap}
+:root{--paper:#F6F5F0;--ink:#141619;--navy:#0B1F33;--gold:#FFD66B;--muted:#474B50;--white:#FFFFFF}
+*{box-sizing:border-box}
+html,body{margin:0;width:2048px;height:2048px;background:var(--paper);color:var(--ink);font:24px/1.3 Arial,Helvetica,sans-serif}
+main{position:relative;width:2048px;height:2048px}
+h1,h2,p{margin:0}
+header,.leads,.supports,.bottom,footer{position:absolute;left:32px;right:32px;min-width:0}
+header{top:24px;height:286px;display:grid;grid-template-columns:1080px minmax(0,1fr);gap:28px}
+.identity{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.date{font-size:128px;line-height:128px;font-weight:900;letter-spacing:-0.02em;white-space:nowrap}
+.subtitle{font-size:32px;line-height:38px;font-weight:700}
+.scope{font-size:26px;line-height:32px;color:var(--muted)}
+.regions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.region{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 13px;border-radius:20px;color:var(--white);font-size:24px;line-height:30px;font-weight:700}
+.dashboard{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;height:188px}
+.number{--slop-allow:redundant-border;display:flex;flex-direction:column;justify-content:space-between;padding:17px 15px 18px;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);background:var(--ink);color:var(--white)}
+.number:nth-child(2){background:#FFD66B;color:var(--ink)}
+.number:nth-child(3){background:#D9E4EA;color:var(--ink)}
+.number:nth-child(4){background:#FFFFFF;color:var(--ink)}
+.number b{font-size:61px;line-height:68px;letter-spacing:-0.02em;white-space:nowrap}
+.number span{font-size:24px;line-height:30px;font-weight:700}
+.utc{height:78px;display:flex;align-items:center;gap:20px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-size:24px;line-height:30px}
+.utc strong{flex:none;display:flex;align-items:center;justify-content:center;width:72px;height:38px;background:var(--ink);color:var(--white);border-radius:20px}
+.utc span{min-width:0}.utc b{display:block;font-size:26px;line-height:30px}
+.leads{top:325px;height:585px;display:grid;grid-template-columns:46fr 54fr;gap:20px}
+.highlights{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;min-width:0;min-height:0}
+.story{--slop-allow:redundant-border;display:flex;flex-direction:column;min-width:0;min-height:0;border:2px solid var(--ink);border-radius:16px;background:var(--white);box-shadow:4px 4px 0 var(--ink)}
+.scene{position:relative;flex:none;background:var(--scene);color:var(--white);overflow:hidden;border-radius:13px 13px 0 0}
+.scene-label{position:absolute;top:17px;left:24px;right:24px;display:flex;align-items:center;gap:12px;font-size:24px;line-height:32px;font-weight:700;white-space:nowrap}
+.story-number{--slop-allow:redundant-border;display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border:2px solid #FFFFFF;border-radius:20px;background:var(--number-color);color:var(--white);font-size:26px;line-height:32px;font-weight:700}
+.scene svg{position:absolute;display:block;left:16px;bottom:8px;width:45%;height:72%;overflow:visible}
+.callout{position:absolute;right:26px;bottom:26px;display:flex;flex-direction:column;align-items:flex-end;color:var(--gold);font-size:76px;line-height:80px;font-weight:900;letter-spacing:-0.02em;white-space:nowrap}
+.callout small{font-size:28px;line-height:34px;letter-spacing:0;color:var(--white)}
+.hero .scene{height:264px}
+.hero .scene svg{width:47%;height:180px;bottom:10px}
+.hero .callout{bottom:48px;font-size:84px;line-height:90px}
+.hero h2{max-width:690px}
+.hero .detail{font-size:36px;line-height:44px;max-width:740px}
+.body{padding:22px 24px;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+h2{font-size:52px;line-height:56px;font-weight:800;letter-spacing:-0.02em}
+.detail{font-size:30px;line-height:38px;margin-top:14px}
+.byline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;min-height:30px}
+.source,.cite{font-size:32px;line-height:38px;font-weight:600;color:#292D32;white-space:nowrap}
+.status{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:1px 10px;border-radius:5px;font-size:28px;line-height:32px;font-weight:700;color:var(--white);white-space:nowrap}
 .status.official{background:#145A32}.status.reported{background:#8E2424}.status.claim{background:#6E3B1E}
-.leads .story[data-story="3"] .meta .status{transform:translateY(4px)}
-h2{margin:3px 0 2px;font:700 34px/1.1 Georgia,serif;min-height:114px}
-.leads h2{font-family:Arial,sans-serif;min-height:76px}.detail{margin:0 0 3px;font-size:13px;line-height:1.3}
-.why{margin:0;font-size:13px;line-height:1.4}.why b{display:block;font-size:11px;line-height:14px}
-.source{font-size:13px;line-height:17px;color:var(--muted);margin-top:auto;white-space:nowrap}
-.supports{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,142px);gap:8px}
-.supports .scene{flex-basis:32px}.supports .scene-label{top:7px;left:12px}.supports .scene svg{width:82px;margin-left:auto;opacity:.95}.supports .story-number{width:18px;height:18px;line-height:18px}
-.supports .body{padding:6px 12px}.supports h2{font-size:21px;line-height:22px;min-height:44px;margin:0 0 3px}
-.supports .why{font-size:13px;line-height:1.4;white-space:nowrap}.supports .why b{font-size:11px;line-height:13px}
-.byline{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:3px}.byline .source{font-size:13px;line-height:1.4;margin:0}
-.bottom{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:12px;min-height:0}
-.brief-area{display:flex;flex-direction:column;min-width:0}.section-title{min-height:0;font:700 13px/17px Arial,sans-serif;margin:0 0 1px;border-bottom:1px solid var(--ink);padding-bottom:0}
-.briefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,34px);grid-auto-flow:column;column-gap:14px;row-gap:0}
-.brief{min-width:0;border-bottom:1px solid #DED7C9;padding:0 2px}.brief-head{display:flex;align-items:baseline;gap:3px;white-space:nowrap;line-height:16.25px}
-.brief-head strong{flex:none;font-size:13px}.brief-head .ref{flex:none;font-size:11px;font-weight:700}.brief-head .cite{flex:none;margin-left:auto;font-family:"Arial Narrow",Arial,sans-serif;font-size:13px;color:var(--muted)}
-.brief-head .mini-status{flex:none;padding:0 2px;font-family:"Arial Narrow",Arial,sans-serif;font-size:11px;line-height:14px}
-.brief p{margin:0;font-size:13px;line-height:1.25;white-space:nowrap}.brief p b{font-size:11px}
-.locator{background:var(--navy);color:#fff;padding:8px 10px;display:flex;flex-direction:column;min-width:0}.locator .section-title{border-color:#70818C;color:var(--gold);font-size:13px;line-height:1.4}
-.locator svg{width:264px;height:137px;flex:none;display:block}.map-note{margin:2px 0 0;font-size:11px;line-height:14px;color:#E7E1D4}
-footer{display:flex;flex-direction:column;justify-content:space-between;border-top:1px solid var(--ink);padding-top:3px}.date-check{display:flex;gap:10px;align-items:baseline;line-height:1.4;font-size:13px}.date-check b{font-size:11px}.key{display:flex;gap:12px;align-items:center;font-size:11px;line-height:14px;color:var(--muted)}.key b{color:var(--ink)}
+.highlight{flex-direction:row}
+.highlight .scene{width:38%;height:100%;border-radius:13px 0 0 13px}
+.highlight .scene-label{left:18px;right:12px;gap:10px}
+.highlight .scene svg{left:20px;bottom:66px;width:83%;height:142px}
+.highlight .callout{left:20px;right:20px;bottom:16px;align-items:flex-start;font-size:57px;line-height:59px;letter-spacing:-0.02em}
+.highlight .callout small{position:absolute;left:208px;bottom:4px;font-size:25px;line-height:30px}
+.highlight h2{font-size:38px;line-height:43px;letter-spacing:-.6px}
+.highlight .detail{font-size:30px;line-height:36px;margin-top:10px}
+.highlight .body{padding:22px 24px}
+.supports{top:925px;height:545px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:16px 20px}
+.supports .scene{height:90px}
+.supports .scene-label{left:20px;right:auto;top:12px}
+.supports .scene svg{left:69px;bottom:3px;width:140px;height:82px}
+.supports .callout{right:24px;bottom:23px;font-size:43px;line-height:46px;letter-spacing:-0.02em}
+.supports .body{padding:10px 24px 12px;justify-content:space-between}
+.supports h2{font-size:42px;line-height:46px;letter-spacing:-.35px}
+.supports .byline{margin-top:0}
+.bottom{top:1485px;height:460px;display:grid;grid-template-columns:55fr 45fr;gap:20px}
+.brief-area{min-width:0;display:flex;flex-direction:column}
+.section-title{font-size:28px;line-height:38px;letter-spacing:-.3px;font-weight:800}
+.brief-area>.section-title{padding-bottom:7px;border-bottom:2px solid var(--ink)}
+.briefs{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));flex:1;min-height:0}
+.brief{display:flex;align-items:center;gap:10px;border-bottom:1px solid #BDBFBB;min-width:0}
+.brief .story-number{width:37px;height:37px;font-size:24px}
+.brief strong{font-size:34px;line-height:38px;letter-spacing:-.6px;white-space:nowrap}
+.brief-meta{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.brief .status{padding:1px 7px}
+.locator{--slop-allow:redundant-border;min-width:0;border:2px solid var(--ink);border-radius:16px;background:var(--navy);color:var(--white);padding:15px 20px 10px;display:flex;flex-direction:column;box-shadow:4px 4px 0 var(--ink)}
+.locator-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.locator .section-title{color:var(--white)}
+.locator-head span{font-size:24px;line-height:30px;color:#DAE4E9}
+.locator svg{display:block;width:100%;height:350px;margin:4px 0 0;flex:none}
+.map-place{paint-order:stroke;stroke:#0B1F33;stroke-width:5px;stroke-linejoin:round}
+.map-note{font-size:24px;line-height:30px;color:#E3E9EB;margin-top:auto}
+footer{top:1960px;height:72px;display:grid;grid-template-columns:55fr 45fr;gap:20px}
+.date-check{--slop-allow:redundant-border;display:flex;align-items:center;gap:18px;padding:8px 16px;border:2px solid var(--ink);border-radius:12px;background:#FFD66B;font-size:24px;line-height:28px}
+.date-check b{flex:none;font-size:24px;line-height:30px}
+.key{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:28px;line-height:32px}
+.key>span{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.key .status{font-size:28px;line-height:32px}
+::selection{background:var(--gold);color:var(--ink)}
 </style>
 <style id="gesso-text-wrap">h1,h2,h3{text-wrap:balance}p,li,figcaption,blockquote{text-wrap:pretty}</style>
 <style id="gesso-font-smoothing">html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}</style>
@@ -58,116 +98,110 @@ footer{display:flex;flex-direction:column;justify-content:space-between;border-t
 <main id="poster"></main>
 <script>
 const data = /*NEWS_DATA*/null;
-const palette = {"North America":"#355D7C","Latin America":"#8D5831","Europe":"#A83F30","West Asia":"#8B3E62","Africa":"#606328","South Asia":"#98610B","Southeast Asia":"#27684F","East Asia":"#386F8B","Oceania":"#4D6633","Space":"#605775"};
-const labels = {"North America":"N. AMERICA","Latin America":"LATIN AM.","Europe":"EUROPE","West Asia":"WEST ASIA","Africa":"AFRICA","South Asia":"S. ASIA","Southeast Asia":"SE ASIA","East Asia":"E. ASIA","Oceania":"OCEANIA","Space":"SPACE"};
-const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const status = (word,mini=false) => `<span class="status ${word.toLowerCase()}${mini?' mini-status':''}">${word}</span>`;
-const svg = (body,bg='#0E1E32') => `<svg viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="Original news illustration"><rect width="300" height="90" fill="${bg}"/>${body}</svg>`;
-const scenes = {
-  wedding: svg('<path d="M14 68 65 32 116 68M28 59V88M103 59V88" fill="none" stroke="#E7DCC5" stroke-width="4"/><path d="M24 58Q66 72 108 58" fill="none" stroke="#E9B44C" stroke-width="2"/><circle cx="51" cy="74" r="5" fill="#E7DCC5"/><path d="M51 78v12" stroke="#E7DCC5" stroke-width="7"/><circle cx="77" cy="74" r="5" fill="#E7DCC5"/><path d="m77 78 7 12H70Z" fill="#E7DCC5"/><path d="m99 19 38-9 15 8-16 5-12 12-3-10-22 2Z" fill="#F6E9CC"/><path d="m136 27 8 13m-1 3 8 12m-16-3 17-6" stroke="#E9B44C" stroke-width="2"/>','#0B3B2E'),
-  school: svg('<path d="m12 52 60-31 61 31Z" fill="#C29676"/><path d="M21 52h103v38H21Z" fill="#E8D6B6"/><path d="M34 62h17v13H34Zm27 0h17v13H61Zm27 0h17v13H88Z" fill="#375567"/><path d="M63 77h18v13H63Z" fill="#8B5842"/><path d="M133 70h24l7 9v11h-31Z" fill="#F7F3EB"/><path d="M143 72v11m-5-6h10" stroke="#A83F30" stroke-width="3"/><circle cx="139" cy="88" r="4" fill="#161616"/><circle cx="158" cy="88" r="4" fill="#161616"/>','#4A1216'),
-  drones: svg('<path d="M0 80h300v10H0Z" fill="#314756"/><path d="M16 53h24v31H16Zm29-14h27v45H45Zm34 19h22v26H79Z" fill="#556879"/><path d="m24 48 26-14 28 14-24-4-4 14-5-14Z" fill="#F6E9CC"/><path d="m84 69 22-12 24 12-21-3-3 12-4-12Z" fill="#E9B44C"/><path d="m100 45 19-10 20 10-17-2-3 10-3-10Z" fill="#F6E9CC"/>'),
-  parliament: svg('<path d="m67 31 83-26 83 26Z" fill="#E7D5AF"/><path d="M74 37h151v43H74Z" fill="#E7D5AF"/><path d="M97 39v38m35-38v38m35-38v38m35-38v38" stroke="#0E1E32" stroke-width="10"/>'),
-  ballot: svg('<path d="M88 35h125v55H88Z" fill="#E7D5AF"/><path d="M111 41h79" stroke="#0E1E32" stroke-width="5"/><path d="m128 5 55 7-6 44-55-7Z" fill="#FFFEFA"/><path d="m135 26 11 11 25-20" fill="none" stroke="#27684F" stroke-width="7"/>'),
-  memorial: svg('<path d="M83 8h4v80h-4Z" fill="#E7D5AF"/><path d="M88 33h99v36H88Z" fill="#E7D5AF"/><path d="M88 33h99v12H88Z" fill="#A83F30"/><path d="M88 57h99v12H88Z" fill="#386F8B"/><path d="m88 33 34 18-34 18 39-18Z" fill="#27684F"/><path d="M207 40c-27 14-28 32 0 45 28-13 27-31 0-45Z" fill="none" stroke="#E9B44C" stroke-width="7"/>','#1C252E'),
-  boat: svg('<path d="M58 51h182l-22 27H80Z" fill="#F6E9CC"/><path d="M133 16v38m6-34 57 25h-57Z" fill="#E9B44C" stroke="#E9B44C" stroke-width="4"/><path d="M0 83q35-14 70 0t70 0 70 0 90 0" fill="none" stroke="#81BFCC" stroke-width="6"/>'),
-  parade: svg('<path d="M98 64h103v19H98Z" fill="#E7D5AF"/><circle cx="118" cy="83" r="7" fill="#718795"/><circle cx="181" cy="83" r="7" fill="#718795"/><ellipse cx="101" cy="25" rx="18" ry="22" fill="#E9B44C"/><ellipse cx="151" cy="22" rx="18" ry="22" fill="#DD8D64"/><ellipse cx="201" cy="25" rx="18" ry="22" fill="#78A8B4"/><path d="m101 47 26 18m24-21v20m50-17-26 18" stroke="#E7D5AF" stroke-width="2"/>'),
-  oil: svg('<path d="M96 73 148 13l53 60m-72-37h40m-58 25h73m-36-48v69" fill="none" stroke="#E7D5AF" stroke-width="6"/><path d="M32 84q29-12 58 0t58 0 58 0 58 0" fill="none" stroke="#81BFCC" stroke-width="5"/>'),
-  flood: svg('<path d="m68 57 35-27 36 27v26H68Z" fill="#E7D5AF"/><path d="m169 48 29-23 30 23v30h-59Z" fill="#B0BEA5"/><path d="m56 6-6 12m91-13-6 12m104-9-6 12" stroke="#E9B44C" stroke-width="4"/><path d="M0 70q38-14 76 0t76 0 76 0 76 0M0 85q38-14 76 0t76 0 76 0 76 0" fill="none" stroke="#81BFCC" stroke-width="6"/>','#0B3B2E')
+const palette={"North America":"#355D7C","Latin America":"#8D5831","Europe":"#A83F30","West Asia":"#8B3E62","Africa":"#606328","South Asia":"#98610B","Southeast Asia":"#27684F","East Asia":"#386F8B","Oceania":"#4D6633","Space":"#605775"};
+const labels={"North America":"N. America","Latin America":"Latin Am.","Europe":"Europe","West Asia":"West Asia","Africa":"Africa","South Asia":"S. Asia","Southeast Asia":"SE Asia","East Asia":"E. Asia","Oceania":"Oceania","Space":"Space"};
+const sceneColors={1:'#073E32',2:'#4A1722',3:'#0B1F33',4:'#182C42',5:'#273A38',6:'#402636',7:'#232B35',8:'#3C2539',9:'#073E42'};
+const supportCallouts={4:'PM OFFER',5:'TAIPEI HOLD',6:'12 YRS LABOR',7:'STATE FUNERAL',8:'100TH PARADE',9:'EL NIÑO'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const status=word=>`<span class="status ${word.toLowerCase()}">${word}</span>`;
+const number=item=>`<span class="story-number" style="--number-color:${palette[item.region]}">${String(item.id).padStart(2,'0')}</span>`;
+const svg=body=>`<svg viewBox="0 0 240 160" role="img" aria-label="Original editorial vector illustration">${body}</svg>`;
+const scenes={
+ wedding:svg('<path d="M9 94 105 32l99 62M27 83v64m160-64v64" fill="none" stroke="#EAF1D8" stroke-width="7"/><path d="M24 83q81 39 164 0" fill="none" stroke="#FFD66B" stroke-width="4"/><path d="M22 153h173" stroke="#7FA895" stroke-width="5"/><circle cx="82" cy="111" r="10" fill="#EAF1D8"/><path d="M82 121v31" stroke="#EAF1D8" stroke-width="13"/><circle cx="123" cy="111" r="10" fill="#EAF1D8"/><path d="m123 120 17 31h-34Z" fill="#EAF1D8"/><path d="m142 20 60-15 26 13-27 8-18 20-5-18-36 3Z" fill="#FFD66B"/><path d="m204 39 8 12m4 8 8 12m-18-7 20-8" stroke="#FFD66B" stroke-width="4"/>'),
+ school:svg('<path d="m13 67 88-46 90 46Z" fill="#FFCBAD"/><path d="M26 69h153v83H26Z" fill="#FFF0D7"/><path d="M43 83h25v25H43Zm43 0h25v25H86Zm43 0h25v25h-25Z" fill="#4A1722"/><path d="M86 122h26v30H86Z" fill="#C27B61"/><path d="M178 113h40l16 18v21h-56Z" fill="#FFF0D7"/><path d="M196 118v23m-11-11h23" stroke="#A93038" stroke-width="5"/><circle cx="188" cy="152" r="7" fill="#141619"/><circle cx="224" cy="152" r="7" fill="#141619"/><path d="m10 14 9 17m15-24 5 15" stroke="#FFD66B" stroke-width="4"/>'),
+ drones:svg('<path d="M8 112h35v41H8Zm42-28h40v69H50Zm49 41h29v28H99Zm80-18h36v46h-36Z" fill="#49677D"/><path d="M0 155h240" stroke="#9AB4C5" stroke-width="4"/><path d="m22 56 54-27 56 27-49-8-7 25-10-25Z" fill="#F7EED9"/><path d="m104 100 43-22 45 22-39-6-6 20-8-20Z" fill="#FFD66B"/><path d="m145 40 37-19 39 19-34-5-5 18-7-18Z" fill="#F7EED9"/>'),
+ parliament:svg('<path d="m21 49 98-41 100 41Z" fill="#FFD66B"/><path d="M29 58h182v15H29Zm0 72h182v17H29Z" fill="#F6F5F0"/><path d="M47 73v57m47-57v57m48-57v57m48-57v57" stroke="#F6F5F0" stroke-width="16"/><path d="M17 153h204" stroke="#FFD66B" stroke-width="7"/>'),
+ ballot:svg('<path d="M35 72h171v80H35Z" fill="#F7EED9"/><path d="M63 84h115" stroke="#141619" stroke-width="8"/><path d="m81 7 80 14-10 76-81-15Z" fill="#FFFFFF"/><path d="m90 47 18 20 36-33" fill="none" stroke="#145A32" stroke-width="10"/><path d="M49 147h142" stroke="#D8B866" stroke-width="6"/>'),
+ memorial:svg('<path d="M31 6h7v146" stroke="#F6F5F0" stroke-width="5"/><path d="M41 43h112v64H41Z" fill="#FFFFFF"/><path d="M41 43h112v18H41Z" fill="#D16A67"/><path d="M41 89h112v18H41Z" fill="#6390AF"/><path d="m41 43 48 32-48 32 59-32Z" fill="#55957F"/><path d="M192 54c-42 24-42 68 0 92 44-24 43-68 0-92Z" fill="none" stroke="#FFD66B" stroke-width="10"/><path d="M192 67v65" stroke="#FFD66B" stroke-width="3"/>'),
+ parade:svg('<path d="M37 122h167v24H37Z" fill="#FFF1D9"/><circle cx="70" cy="148" r="10" fill="#8CA7B7"/><circle cx="172" cy="148" r="10" fill="#8CA7B7"/><ellipse cx="48" cy="42" rx="28" ry="34" fill="#FFD66B"/><ellipse cx="119" cy="34" rx="28" ry="33" fill="#F1A98A"/><ellipse cx="191" cy="43" rx="28" ry="34" fill="#98CCD3"/><path d="m48 77 45 45m26-55v55m72-45-44 45" stroke="#FFF1D9" stroke-width="3"/>'),
+ flood:svg('<path d="m17 92 48-39 48 39v55H17Z" fill="#F6F5F0"/><path d="m133 73 39-32 40 32v62h-79Z" fill="#B4DBCF"/><path d="M58 113h18v34H58Z" fill="#073E42"/><path d="m29 7-9 21m96-17-9 21m99-22-9 21" stroke="#FFD66B" stroke-width="6"/><path d="M0 126q30-16 60 0t60 0 60 0 60 0M0 149q30-16 60 0t60 0 60 0 60 0" fill="none" stroke="#71CDD7" stroke-width="8"/>')
 };
 
-function storyCard(item,lead=false){
-  const label = `<span class="scene-label"><span class="story-number" style="--number-color:${palette[item.region]}">${item.id}</span><span>${esc(item.short_place.toUpperCase())}</span></span>`;
-  return `<article class="story" data-story="${item.id}"><div class="scene">${scenes[item.kind]}${label}${lead?`<span class="callout">${esc(item.callout)}</span>`:''}</div><div class="body">${lead?`<div class="meta"><span>${esc(item.place.toUpperCase())}</span>${status(item.status)}</div>`:''}<h2>${esc(item.headline)}</h2>${lead?`<p class="detail">${esc(item.detail)}</p>`:''}<p class="why"><b>WHY IT MATTERS</b>${esc(item.summary)}</p>${lead?`<span class="source">${esc(item.source)}</span>`:`<div class="byline"><span class="source">${esc(item.source)}</span>${status(item.status)}</div>`}</div></article>`;
+function storyCard(item,variant){
+ const callout=item.id===3?'<span>1,246</span><small>CLAIMED</small>':esc(supportCallouts[item.id]||item.callout);
+ const place=variant==='bento'?'':`<span class="place">${esc(item.short_place)}</span>`;
+ const fact=variant==='bento'?'':`<p class="detail">${esc(item.fact)}</p>`;
+ return `<article class="story ${variant}" data-story="${item.id}" style="--scene:${sceneColors[item.id]}"><div class="scene">${scenes[item.kind]}<div class="scene-label">${number(item)}${place}</div><div class="callout">${callout}</div></div><div class="body"><h2>${esc(item.headline)}</h2>${fact}<div class="byline"><span class="source">${esc(item.source)}</span>${status(item.status)}</div></div></article>`;
 }
 
 function mapMarkup(items){
-  const coast = [
-    [[-168,66],[-154,70],[-140,61],[-130,54],[-125,48],[-123,41],[-117,33],[-110,30],[-106,24],[-98,20],[-90,16],[-83,10],[-78,9],[-79,18],[-83,25],[-80,31],[-75,36],[-67,44],[-58,50],[-62,57],[-76,61],[-89,68],[-108,72],[-130,72],[-146,69]],
-    [[-81,12],[-73,10],[-66,8],[-58,4],[-50,-2],[-40,-14],[-45,-24],[-53,-34],[-63,-50],[-69,-55],[-74,-44],[-72,-28],[-77,-14],[-80,1]],
-    [[-17,35],[-7,37],[4,36],[14,33],[23,32],[33,26],[36,18],[44,12],[50,1],[43,-13],[35,-27],[28,-34],[19,-34],[12,-23],[9,-7],[1,5],[-10,11],[-16,23]],
-    [[-10,36],[-9,43],[-2,48],[5,51],[9,56],[18,62],[29,70],[42,69],[57,66],[77,73],[103,76],[127,70],[146,65],[169,55],[157,49],[143,43],[132,36],[122,27],[116,21],[110,10],[104,3],[99,13],[92,20],[85,22],[80,8],[75,9],[70,22],[61,26],[55,18],[49,13],[43,16],[40,25],[34,30],[29,35],[25,39],[20,37],[16,41],[13,44],[11,39],[7,43],[4,43],[-1,40]],
-    [[113,-12],[123,-13],[131,-15],[139,-17],[146,-20],[153,-28],[149,-36],[141,-40],[132,-41],[121,-35],[115,-26]],
-    [[-54,59],[-44,61],[-34,70],[-42,78],[-54,80],[-63,72]],
-    [[-8,58],[-4,58],[-3,54],[-5,51],[-8,54]],
-    [[130,32],[135,34],[140,38],[143,44],[141,40],[137,35]],
-    [[96,5],[103,1],[109,-3],[116,-7],[119,-2],[115,2],[108,4],[103,7]]
-  ];
-  const project=(lon,lat)=>[8+(lon+180)/360*248,14+(78-lat)/138*111];
-  let output=coast.map(points=>`<polygon points="${points.map(p=>project(...p).join(',')).join(' ')}" fill="#D7D0BE"/>`).join('');
-  const offsets={1:[11,10],2:[8,-14],3:[2,-16],4:[-11,13],5:[24,12],6:[8,1],7:[7,10],8:[-22,-1],9:[-3,4],10:[-4,-1],11:[-13,1]};
-  const pins=[];
-  for(const item of items){
-    const [px,py]=project(item.lon,item.lat),[dx,dy]=offsets[item.id],cx=px+dx,cy=py+dy;
-    pins.push({id:item.id,x:cx,y:cy,r:10});
-    output+=`<path d="M${px} ${py}L${cx} ${cy}" stroke="#E9B44C" stroke-width="1.3"/><circle cx="${px}" cy="${py}" r="1.7" fill="#E9B44C"/><circle cx="${cx}" cy="${cy}" r="10" fill="${palette[item.region]}" stroke="white" stroke-width="1"/><text x="${cx}" y="${cy+4.7}" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="white">${item.id}</text>`;
-  }
-  window.mapPins=pins;
-  return `<svg viewBox="0 0 264 137" role="img" aria-label="Locator map for stories one to eleven">${output}</svg>`;
+ const coasts=[
+ [[-168,66],[-154,70],[-140,61],[-130,54],[-125,48],[-123,41],[-117,33],[-110,30],[-106,24],[-98,20],[-90,16],[-83,10],[-78,9],[-79,18],[-83,25],[-80,31],[-75,36],[-67,44],[-58,50],[-62,57],[-76,61],[-89,68],[-108,72],[-130,72],[-146,69]],
+ [[-81,12],[-73,10],[-66,8],[-58,4],[-50,-2],[-40,-14],[-45,-24],[-53,-34],[-63,-50],[-69,-55],[-74,-44],[-72,-28],[-77,-14],[-80,1]],
+ [[-17,35],[-7,37],[4,36],[14,33],[23,32],[33,26],[36,18],[44,12],[50,1],[43,-13],[35,-27],[28,-34],[19,-34],[12,-23],[9,-7],[1,5],[-10,11],[-16,23]],
+ [[-10,36],[-9,43],[-2,48],[5,51],[9,56],[18,62],[29,70],[42,69],[57,66],[77,73],[103,76],[127,70],[146,65],[169,55],[157,49],[143,43],[132,36],[122,27],[116,21],[110,10],[104,3],[99,13],[92,20],[85,22],[80,8],[75,9],[70,22],[61,26],[55,18],[49,13],[43,16],[40,25],[34,30],[29,35],[25,39],[20,37],[16,41],[13,44],[11,39],[7,43],[4,43],[-1,40]],
+ [[113,-12],[123,-13],[131,-15],[139,-17],[146,-20],[153,-28],[149,-36],[141,-40],[132,-41],[121,-35],[115,-26]],
+ [[-54,59],[-44,61],[-34,70],[-42,78],[-54,80],[-63,72]],
+ [[-8,58],[-4,58],[-3,54],[-5,51],[-8,54]],
+ [[130,32],[135,34],[140,38],[143,44],[141,40],[137,35]],
+ [[96,5],[103,1],[109,-3],[116,-7],[119,-2],[115,2],[108,4],[103,7]]];
+ const project=(lon,lat)=>[24+(lon+180)/360*792,18+(78-lat)/138*314];
+ let output=coasts.map(points=>`<polygon points="${points.map(p=>project(...p).join(',')).join(' ')}" fill="#D6E2DC"/>`).join('');
+ const offsets={1:[-6,34],2:[-16,-15],3:[3,-22],4:[-22,30],5:[32,-8],6:[16,6],7:[6,17],8:[-8,5],9:[-9,17]};
+ const mapLabels={1:{text:'Myanmar',x:589,y:240,end:[629,213]},2:{text:'Afghanistan',x:584,y:83,end:[580,82]},3:{text:'Russia',x:539,y:44,end:[535,43]},4:{text:'Israel',x:397,y:203,end:[458,175]},5:{text:'Taiwan',x:744,y:135,end:[741,130]},6:{text:'Victoria',x:693,y:339,end:[746,312]},7:{text:'S. Africa',x:370,y:336,end:[472,311]},8:{text:'New York',x:99,y:88,end:[221,90]},9:{text:'Peru / Ecuador',x:49,y:269,end:[212,242]}};
+ const pins=[];
+ for(const item of items){const[px,py]=project(item.lon,item.lat),[dx,dy]=offsets[item.id],cx=px+dx,cy=py+dy;
+  pins.push({id:item.id,x:cx,y:cy,r:21});
+  const label=mapLabels[item.id];
+  output+=`<path d="M${px} ${py}L${cx} ${cy}L${label.end[0]} ${label.end[1]}" fill="none" stroke="#FFD66B" stroke-width="2"/><circle cx="${px}" cy="${py}" r="4" fill="#FFD66B"/><circle cx="${cx}" cy="${cy}" r="21" fill="${palette[item.region]}" stroke="#FFFFFF" stroke-width="2"/><text x="${cx}" y="${cy+10}" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#FFFFFF">${item.id}</text><text class="map-place" x="${label.x}" y="${label.y}" font-family="Arial" font-size="28" font-weight="700" fill="#FFFFFF">${esc(label.text)}</text>`;
+ }
+ window.mapPins=pins;
+ return `<svg viewBox="0 0 840 350" role="img" aria-label="World locator map, numbered stories 1 to 9">${output}</svg>`;
 }
 
 function build(){
-  const count=data.counts,counts={};for(const item of data.stories)counts[item.region]=(counts[item.region]||0)+1;
-  const chips=Object.keys(palette).map(region=>`<span class="region" data-region="${esc(region)}" style="background:${palette[region]}"><span>${labels[region]}</span><span>${counts[region]||0}</span></span>`).join('');
-  const numbers=data.numbers.map(n=>`<div class="number"><b>${esc(n.value)}</b><span>${esc(n.label)}</span></div>`).join('');
-  const timeline=data.timeline.map(n=>`<span><b>${n.time}</b>${esc(n.label)}</span>`).join('');
-  const briefs=data.stories.slice(11).map(item=>`<article class="brief" data-story="${item.id}"><div class="brief-head"><span class="ref">${item.id}</span><strong>${esc(item.headline)}</strong><span class="cite">${esc(item.source.replace(' / NCS','').replace('CMSA / CGTN','CGTN').replace('The Hindu','Hindu'))}</span>${status(item.status,true)}</div><p><b>WHY</b> ${esc(item.summary)}</p></article>`).join('');
-  document.getElementById('poster').innerHTML=`
-    <header>
-      <div class="scope"><span>SATURDAY / WORLD NEWS</span><span>${count.stories} DATED STORIES · ${count.regions} REGIONS · ${count.fields} FIELDS · 11 DRAWN SCENES</span></div>
-      <h1 class="date">${data.display_date}</h1>
-      <div class="standfirst"><p class="dek">Air raids, local elections and a unity offer.</p><div class="utc"><strong>28 NOV · UTC</strong>${timeline}</div></div>
-      <div class="numbers">${numbers}</div><div class="regions">${chips}</div>
-    </header>
-    <section class="leads" aria-label="Three lead stories">${data.stories.slice(0,3).map(item=>storyCard(item,true)).join('')}</section>
-    <section class="supports" aria-label="Eight more illustrated stories">${data.stories.slice(3,11).map(item=>storyCard(item)).join('')}</section>
-    <section class="bottom">
-      <div class="brief-area"><h2 class="section-title">ALSO ON SATURDAY / 12 MORE DATED REPORTS</h2><div class="briefs">${briefs}</div></div>
-      <aside class="locator"><h2 class="section-title">WHERE IT HAPPENED</h2>${mapMarkup(data.stories.slice(0,11))}<p class="map-note">Pins 1–11 match the illustrated stories.<br>Locator lines point to the event sites.</p></aside>
-    </section>
-    <footer><div class="date-check"><b>DATE CHECK</b><span>${esc(data.date_check)}</span><span>Reports and events dated 28 Nov.</span></div><div class="key"><b>HOW SURE</b><span>OFFICIAL: authority's record</span><span>REPORTED: outlet report</span><span>CLAIM: one side's account</span><span>OFFICIALS: officials say</span></div></footer>`;
+ const counts={};for(const item of data.stories)counts[item.region]=(counts[item.region]||0)+1;
+ const chips=Object.keys(palette).map(region=>`<span class="region" data-region="${esc(region)}" data-count="${counts[region]||0}" style="background:${palette[region]}"><span>${labels[region]}</span><b>${counts[region]||0}</b></span>`).join('');
+ const metrics=[['21','DEAD','Myanmar · report'],['110','HURT','Afghan ministry'],['1,246','DRONES','Russian claim'],['M6.7','QUAKE','Kamchatka']];
+ const numbers=metrics.map(n=>`<div class="number"><b>${n[0]}</b><span>${n[1]}<br>${n[2]}</span></div>`).join('');
+ const timeline=data.timeline.map(n=>`<span><b>${n.time}</b>${esc(n.label)}</span>`).join('');
+ const briefs=data.stories.slice(9).map(item=>`<article class="brief" data-story="${item.id}">${number(item)}<strong>${esc(item.headline)}</strong><span class="brief-meta"><span class="cite">${esc(item.source)}</span>${status(item.status)}</span></article>`).join('');
+ document.getElementById('poster').innerHTML=`<header><div class="identity"><h1 class="date">28 NOV 2026</h1><p class="subtitle">Saturday · World News Digest</p><p class="scope">16 stories · 10 regions · 15 fields · 9 illustrated reports</p><div class="regions">${chips}</div></div><div class="dashboard"><div class="numbers">${numbers}</div><div class="utc"><strong>UTC</strong>${timeline}<span><b>28 NOV</b>Saturday's events</span></div></div></header>
+ <section class="leads" aria-label="The day's leading reports">${storyCard(data.stories[0],'hero')}<div class="highlights">${data.stories.slice(1,3).map(item=>storyCard(item,'highlight')).join('')}</div></section>
+ <section class="supports" aria-label="Six more illustrated stories">${data.stories.slice(3,9).map(item=>storyCard(item,'bento')).join('')}</section>
+ <section class="bottom"><div class="brief-area"><h2 class="section-title">Seven more stories. One connected world.</h2><div class="briefs">${briefs}</div></div><aside class="locator"><div class="locator-head"><h2 class="section-title">Where it happened</h2><span>9 illustrated reports</span></div>${mapMarkup(data.stories.slice(0,9))}<p class="map-note">Pins 1–9 locate the pictured stories.</p></aside></section>
+ <footer><div class="date-check"><b>DATE CHECK</b><span>${esc(data.date_check)}</span></div><div class="key"><b>How sure</b><span>${status('OFFICIAL')}<span>Authority's record</span></span><span>${status('REPORTED')}<span>Outlet report</span></span><span>${status('CLAIM')}<span>One side's account</span></span></div></footer>`;
 }
 
 function auditPoster(){
-  const clipped=[],outside=[],overlaps=[],text=[];
-  const canvas=document.createElement('canvas'),context=canvas.getContext('2d');
-  const walker=document.createTreeWalker(document.getElementById('poster'),NodeFilter.SHOW_TEXT);
-  while(walker.nextNode()){
-    const node=walker.currentNode;if(!node.textContent.trim()||node.parentElement.closest('svg'))continue;
-    const style=getComputedStyle(node.parentElement);
-    context.font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    for(const match of node.textContent.matchAll(/\S+/g)){
-      const range=document.createRange();range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);
-      const r=range.getBoundingClientRect(),metrics=context.measureText(match[0]);
-      if(!r.width||!r.height)continue;
-      const baseline=r.y+metrics.fontBoundingBoxAscent;
-      const row={text:match[0],x:r.x-metrics.actualBoundingBoxLeft,y:baseline-metrics.actualBoundingBoxAscent,w:metrics.actualBoundingBoxLeft+metrics.actualBoundingBoxRight,h:metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent,px:parseFloat(style.fontSize)};
-      text.push(row);
-      if(row.x<-.5||row.y<-.5||row.x+row.w>1024.5||row.y+row.h>1024.5)outside.push(row);
-      const card=node.parentElement.closest('.story,.brief,.locator,header,footer');
-      if(card){const c=card.getBoundingClientRect();if(row.x<c.left-.5||row.x+row.w>c.right+.5||row.y<c.top-.5||row.y+row.h>c.bottom+.5)clipped.push(row);}
-    }
+ const clipped=[],outside=[],overlaps=[],text=[],hidden=[];
+ const context=document.createElement('canvas').getContext('2d');
+ const walker=document.createTreeWalker(document.getElementById('poster'),NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const node=walker.currentNode,parent=node.parentElement;if(!node.textContent.trim()||parent.closest('svg'))continue;
+  const style=getComputedStyle(parent);if(style.display==='none'||!parent.getClientRects().length){hidden.push(node.textContent.trim());continue;}
+  context.font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  for(const match of node.textContent.matchAll(/\S+/g)){
+   const range=document.createRange();range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);
+   const r=range.getBoundingClientRect(),metrics=context.measureText(match[0]);if(!r.width||!r.height)continue;
+   const baseline=r.y+metrics.fontBoundingBoxAscent;
+   const row={text:match[0],x:r.x-metrics.actualBoundingBoxLeft,y:baseline-metrics.actualBoundingBoxAscent,w:metrics.actualBoundingBoxLeft+metrics.actualBoundingBoxRight,h:metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent,px:parseFloat(style.fontSize)};
+   text.push(row);
+   if(row.x<-.5||row.y<-.5||row.x+row.w>2048.5||row.y+row.h>2048.5)outside.push(row);
+   for(let el=parent;el&&el.id!=='poster';el=el.parentElement){
+    if(!el.matches('.story,.brief,.locator,header,footer,.scene,.body,.number,.region,.date-check'))continue;
+    const c=el.getBoundingClientRect();if(row.x<c.left-.5||row.x+row.w>c.right+.5||row.y<c.top-.5||row.y+row.h>c.bottom+.5){clipped.push({...row,container:el.className||el.tagName});break;}
+   }
   }
-  const svgText=[...document.querySelectorAll('svg text')];
-  for(const element of svgText){
-    const box=element.getBBox(),matrix=element.getScreenCTM();
-    const corners=[[box.x,box.y],[box.x+box.width,box.y],[box.x,box.y+box.height],[box.x+box.width,box.y+box.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(matrix));
-    const left=Math.min(...corners.map(p=>p.x)),top=Math.min(...corners.map(p=>p.y));
-    const right=Math.max(...corners.map(p=>p.x)),bottom=Math.max(...corners.map(p=>p.y));
-    const row={text:element.textContent.trim(),x:left,y:top,w:right-left,h:bottom-top,px:parseFloat(getComputedStyle(element).fontSize),method:'getBBox'};
-    text.push(row);
-    const bounds=element.ownerSVGElement.getBoundingClientRect();
-    if(left<bounds.left-.5||right>bounds.right+.5||top<bounds.top-.5||bottom>bounds.bottom+.5)clipped.push(row);
-    if(left<-.5||top<-.5||right>1024.5||bottom>1024.5)outside.push(row);
-  }
-  for(let i=0;i<text.length;i++)for(let j=i+1;j<text.length;j++){
-    const a=text[i],b=text[j],w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
-    if(w>.75&&h>1)overlaps.push({a:a.text,b:b.text,w,h});
-  }
-  const pinCollisions=[];for(let i=0;i<mapPins.length;i++)for(let j=i+1;j<mapPins.length;j++){const a=mapPins[i],b=mapPins[j];if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+1)pinCollisions.push([a.id,b.id]);}
-  const prose=[...document.querySelectorAll('.why,.detail,.brief p,.brief-head strong,.source,.cite,.utc span')];
-  const padding=[...document.querySelectorAll('.body')].flatMap(el=>{const s=getComputedStyle(el);return [parseFloat(s.paddingLeft),parseFloat(s.paddingRight)];});
-  return {text_nodes:text.length,svg_text_boxes:svgText.length,text,clipped,outside,overlaps,pinCollisions,story_count:document.querySelectorAll('[data-story]').length,region_sum:data.stories.length,min_body_px:Math.min(...prose.map(el=>parseFloat(getComputedStyle(el).fontSize))),body_padding_min:Math.min(...padding)};
+ }
+ const svgText=[...document.querySelectorAll('svg text')];
+ for(const element of svgText){
+  const box=element.getBBox(),matrix=element.getScreenCTM();
+  const corners=[[box.x,box.y],[box.x+box.width,box.y],[box.x,box.y+box.height],[box.x+box.width,box.y+box.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(matrix));
+  const left=Math.min(...corners.map(p=>p.x)),top=Math.min(...corners.map(p=>p.y)),right=Math.max(...corners.map(p=>p.x)),bottom=Math.max(...corners.map(p=>p.y));
+  const row={text:element.textContent.trim(),x:left,y:top,w:right-left,h:bottom-top,px:parseFloat(getComputedStyle(element).fontSize),method:'getBBox'};text.push(row);
+  const bounds=element.ownerSVGElement.getBoundingClientRect();
+  if(left<bounds.left-.5||right>bounds.right+.5||top<bounds.top-.5||bottom>bounds.bottom+.5)clipped.push(row);
+  if(left<-.5||top<-.5||right>2048.5||bottom>2048.5)outside.push(row);
+ }
+ for(let i=0;i<text.length;i++)for(let j=i+1;j<text.length;j++){
+  const a=text[i],b=text[j],w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+  if(w>.75&&h>1)overlaps.push({a:a.text,b:b.text,w,h});
+ }
+ const pinCollisions=[];for(let i=0;i<mapPins.length;i++)for(let j=i+1;j<mapPins.length;j++){const a=mapPins[i],b=mapPins[j];if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+1)pinCollisions.push([a.id,b.id]);}
+ const padding=[...document.querySelectorAll('.body')].flatMap(el=>{const s=getComputedStyle(el);return[parseFloat(s.paddingLeft),parseFloat(s.paddingRight)];});
+ const bounds=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};};
+ return{text_nodes:text.length,svg_text_boxes:svgText.length,text,clipped,outside,overlaps,pinCollisions,hidden,story_count:document.querySelectorAll('[data-story]').length,region_sum:[...document.querySelectorAll('.region')].reduce((sum,el)=>sum+Number(el.dataset.count),0),min_body_px:Math.min(...text.map(t=>t.px)),body_padding_min:Math.min(...padding),zones:Object.fromEntries(['header','.leads','.supports','.bottom','footer'].map(s=>[s,bounds(s)]))};
 }
 if(data)build();
 </script>
