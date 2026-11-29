@@ -5,98 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World news: Saturday 28 November 2026</title>
 <style>
-@font-face{font-family:"Anton Editorial";src:url("data:font/ttf;base64,/*DISPLAY_FONT*/") format("truetype");font-style:normal;font-weight:400;font-display:block}
+@font-face{font-family:"EditorialSerif";src:url("data:font/ttf;base64,/*FONT_PLAYFAIR_BOLD*/") format("truetype");font-style:normal;font-weight:700;font-display:block}
+@font-face{font-family:"EditorialSerif";src:url("data:font/ttf;base64,/*FONT_PLAYFAIR_ITALIC*/") format("truetype");font-style:italic;font-weight:700;font-display:block}
+@font-face{font-family:"MastheadSerif";src:url("data:font/ttf;base64,/*FONT_FRAUNCES*/") format("truetype");font-style:normal;font-weight:900;font-display:block}
+@font-face{font-family:"DisplayCondensed";src:url("data:font/ttf;base64,/*FONT_OSWALD*/") format("truetype");font-style:normal;font-weight:700;font-display:block}
+@font-face{font-family:"EditorialSans";src:url("data:font/ttf;base64,/*FONT_INTER*/") format("truetype");font-style:normal;font-weight:400;font-display:block}
 :root{--paper:#F6F5F0;--ink:#141619;--navy:#0B1F33;--gold:#FFD66B;--muted:#474B50;--white:#FFFFFF}
 *{box-sizing:border-box}
-html,body{margin:0;width:2048px;height:2048px;background:var(--paper);color:var(--ink);font:24px/1.3 Arial,Helvetica,sans-serif}
-main{position:relative;width:2048px;height:2048px}
+html,body{margin:0;width:2048px;height:2048px;background:var(--paper);color:var(--ink);font:24px/1.3 "EditorialSans",Arial,sans-serif}
+main{position:relative;width:2048px;height:2048px;isolation:isolate}
+.paper-grain{position:absolute;inset:0;width:2048px;height:2048px;pointer-events:none;z-index:10;opacity:.015;mix-blend-mode:multiply}
 h1,h2,p{margin:0}
 header,.leads,.supports,.bottom,footer{position:absolute;left:32px;right:32px;min-width:0}
-header{top:24px;height:286px;display:grid;grid-template-columns:1080px minmax(0,1fr);gap:28px}
+header{top:22px;height:300px;display:grid;grid-template-columns:1080px minmax(0,1fr);gap:28px}
 .identity{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.date{font-size:128px;line-height:128px;font-weight:900;letter-spacing:-0.02em;white-space:nowrap}
-.subtitle{font-size:32px;line-height:38px;font-weight:700}
+.date{display:flex;align-items:baseline;gap:18px;min-height:148px;padding-bottom:6px;border-bottom:5px double var(--ink);white-space:nowrap;letter-spacing:-0.02em;font-synthesis:none}
+.date-day{font:900 135px/1 "MastheadSerif",Georgia,serif}
+.date-month{font:italic 700 105px/1.15 "EditorialSerif",Georgia,serif;color:#8E2424}
+.date-year{font:700 95px/1.15 "EditorialSerif",Georgia,serif}
+.subtitle{font-size:28px;line-height:34px;font-weight:700}
 .scope{font-size:26px;line-height:32px;color:var(--muted)}
 .regions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.region{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 13px;border-radius:20px;color:var(--white);font-size:24px;line-height:30px;font-weight:700}
+.region{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 13px;border-radius:20px;color:var(--white);font-size:24px;line-height:30px;font-weight:700}
 .dashboard{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
 .numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;height:188px}
-.number{--slop-allow:redundant-border;display:flex;flex-direction:column;justify-content:space-between;padding:17px 15px 18px;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);background:var(--ink);color:var(--white)}
+.number{--slop-allow:redundant-border;display:flex;flex-direction:column;justify-content:space-between;padding:14px 13px;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);background:var(--ink);color:var(--white);min-width:0}
 .number:nth-child(2){background:#FFD66B;color:var(--ink)}
 .number:nth-child(3){background:#D9E4EA;color:var(--ink)}
 .number:nth-child(4){background:#FFFFFF;color:var(--ink)}
-.number b{font-size:61px;line-height:68px;letter-spacing:-0.02em;white-space:nowrap}
-.number span{font-size:24px;line-height:30px;font-weight:700}
-.number-display b,.number-display strong{font-family:"Anton Editorial",sans-serif;font-weight:400;font-synthesis:none;letter-spacing:-0.02em}
-.number-display b{font-size:64px;line-height:56px}
-.number-display strong{display:block;font-size:40px;line-height:42px}
+.number b{font-family:"DisplayCondensed",Bahnschrift,sans-serif;font-size:64px;line-height:64px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+.number span{font-size:20px;line-height:25px;font-weight:400}
+.number-display b,.number-display strong{font-family:"DisplayCondensed",Bahnschrift,sans-serif;font-weight:700;font-synthesis:none;letter-spacing:-0.02em}
+.number-display b{font-size:64px;line-height:60px}
+.number-display strong{display:block;font-size:40px;line-height:44px}
+.seismogram{display:block;flex:none;width:100%;height:32px;overflow:visible}
 .utc{height:78px;display:flex;align-items:center;gap:20px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-size:24px;line-height:30px}
 .utc strong{flex:none;display:flex;align-items:center;justify-content:center;width:72px;height:38px;background:var(--ink);color:var(--white);border-radius:20px}
 .utc span{min-width:0}.utc b{display:block;font-size:26px;line-height:30px}
-.leads{top:325px;height:585px;display:grid;grid-template-columns:46fr 54fr;gap:20px}
+.leads{top:340px;height:520px;display:grid;grid-template-columns:46fr 54fr;gap:20px}
 .highlights{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;min-width:0;min-height:0}
 .story{--slop-allow:redundant-border;display:flex;flex-direction:column;min-width:0;min-height:0;border:2px solid var(--ink);border-radius:16px;background:var(--white);box-shadow:4px 4px 0 var(--ink)}
-.scene{position:relative;flex:none;background:var(--scene);color:var(--white);overflow:hidden;border-radius:13px 13px 0 0}
+.scene{--slop-allow:gradient-fill;position:relative;flex:none;background:linear-gradient(155deg,color-mix(in srgb,var(--scene),#FFFFFF 16%) 0%,var(--scene) 48%,color-mix(in srgb,var(--scene),#000000 18%) 100%);color:var(--white);overflow:hidden;border-radius:13px 13px 0 0}
 .scene-label{position:absolute;top:17px;left:24px;right:24px;display:flex;align-items:center;gap:12px;font-size:24px;line-height:32px;font-weight:700;white-space:nowrap}
 .story-number{--slop-allow:redundant-border;display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border:2px solid #FFFFFF;border-radius:20px;background:var(--number-color);color:var(--white);font-size:26px;line-height:32px;font-weight:700}
 .scene svg{position:absolute;display:block;left:16px;bottom:8px;width:45%;height:72%;overflow:visible}
-.callout{position:absolute;right:26px;bottom:26px;display:flex;flex-direction:column;align-items:flex-end;color:var(--gold);font-family:"Anton Editorial",sans-serif;font-size:76px;line-height:1;font-weight:400;font-synthesis:none;letter-spacing:-0.02em;white-space:nowrap}
+.callout{position:absolute;right:26px;bottom:26px;display:flex;flex-direction:column;align-items:flex-end;color:var(--gold);font-family:"DisplayCondensed",Bahnschrift,sans-serif;font-size:76px;line-height:1;font-weight:700;font-synthesis:none;letter-spacing:-0.02em;white-space:nowrap}
 .callout-metric{flex-direction:row;align-items:baseline;gap:12px}
 .metric-value{display:block}
 .callout .metric-label{font-size:70px;line-height:1;letter-spacing:-0.02em;color:inherit}
 .story[data-story="3"] .metric-label{color:var(--white)}
-.hero .scene{height:264px}
+.hero .scene{height:215px}
 .hero .scene svg{width:47%;height:180px;bottom:10px}
-.hero .callout{bottom:48px;font-size:112px;line-height:1}
-.hero h2{max-width:690px}
-.hero .detail{font-size:36px;line-height:44px;max-width:740px}
-.body{padding:22px 24px;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
-h2{font-size:52px;line-height:56px;font-weight:800;letter-spacing:-0.02em}
-.detail{font-size:30px;line-height:38px;margin-top:14px}
+.hero .callout{bottom:40px;font-size:112px;line-height:1}
+.hero h2{max-width:760px;font-size:68px;line-height:72px}
+.hero .body{padding-top:18px;padding-bottom:18px}
+.hero .detail{font-size:32px;line-height:40px;max-width:790px}
+.body{padding:20px 24px;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+.story h2{font:700 52px/56px "EditorialSerif",Georgia,serif;font-synthesis:none;letter-spacing:-0.02em}
+.kicker-tag{align-self:flex-start;margin-bottom:8px;padding:1px 8px;background:#8E2424;color:#FFFFFF;border-radius:3px;font-size:22px;line-height:28px;font-weight:700;white-space:nowrap}
+.detail{font-size:30px;line-height:38px;margin-top:12px}
 .byline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;min-height:30px}
-.source,.cite{font-size:32px;line-height:38px;font-weight:600;color:#292D32;white-space:nowrap}
+.source,.cite{font-size:28px;line-height:34px;font-weight:700;color:#292D32;white-space:nowrap}
 .status{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:1px 10px;border-radius:5px;font-size:28px;line-height:32px;font-weight:700;color:var(--white);white-space:nowrap}
 .status.official{background:#145A32}.status.reported{background:#8E2424}.status.claim{background:#6E3B1E}
 .highlight{flex-direction:row}
 .highlight .scene{width:38%;height:100%;border-radius:13px 0 0 13px}
 .highlight .scene-label{left:18px;right:12px;gap:10px}
-.highlight .scene svg{left:20px;bottom:96px;width:83%;height:142px}
-.highlight .callout{left:20px;right:20px;bottom:16px;align-items:flex-start;font-size:80px;line-height:1;letter-spacing:-0.02em}
+.highlight .scene svg{left:20px;bottom:88px;width:83%;height:120px}
+.highlight .callout{left:20px;right:20px;bottom:12px;align-items:flex-start;font-size:76px;line-height:1;letter-spacing:-0.02em}
 .highlight .callout-metric{flex-direction:row;align-items:baseline;gap:10px}
-.highlight .callout .metric-label{font-size:50px}
-.highlight h2{font-size:38px;line-height:43px;letter-spacing:-.6px}
-.highlight .detail{font-size:30px;line-height:36px;margin-top:10px}
-.highlight .body{padding:22px 24px}
-.supports{top:925px;height:545px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:16px 20px}
+.highlight .callout .metric-label{font-size:47.5px}
+.highlight h2{font-size:44px;line-height:48px;letter-spacing:-.02em}
+.highlight .detail{font-size:26px;line-height:32px;margin-top:8px}
+.highlight .body{padding:18px 24px}
+.highlight .kicker-tag{font-size:20px;line-height:26px;margin-bottom:6px}
+.supports{top:878px;height:494px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:16px 20px}
 .supports .scene{height:90px}
 .supports .scene-label{left:20px;right:auto;top:12px}
 .supports .scene svg{left:69px;bottom:3px;width:140px;height:82px}
 .supports .callout{right:24px;bottom:22px;font-size:48px;line-height:1;letter-spacing:-0.02em}
+.supports .callout-metric{font-size:64px;bottom:12px;gap:8px}
+.supports .callout .metric-label{font-size:40px}
 .supports .body{padding:10px 24px 12px;justify-content:space-between}
-.supports h2{font-size:42px;line-height:46px;letter-spacing:-.35px}
+.supports h2{font-size:42px;line-height:46px;letter-spacing:-.02em}
 .supports .byline{margin-top:0}
-.bottom{top:1485px;height:460px;display:grid;grid-template-columns:55fr 45fr;gap:20px}
-.brief-area{min-width:0;display:flex;flex-direction:column}
-.section-title{font-size:28px;line-height:38px;letter-spacing:-.3px;font-weight:800}
+.bottom{top:1390px;height:570px;display:grid;grid-template-columns:60fr 38fr;grid-template-rows:minmax(0,1fr);gap:2%}
+.brief-area{min-width:0;min-height:0;display:flex;flex-direction:column}
+.section-title{font-family:"EditorialSans",Arial,sans-serif;font-size:26px;line-height:34px;letter-spacing:-.3px;font-weight:700}
 .brief-area>.section-title{padding-bottom:7px;border-bottom:2px solid var(--ink)}
-.briefs{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));flex:1;min-height:0}
-.brief{display:flex;align-items:center;gap:10px;border-bottom:1px solid #BDBFBB;min-width:0}
-.brief .story-number{width:37px;height:37px;font-size:24px}
-.brief strong{font-size:34px;line-height:38px;letter-spacing:-.6px;white-space:nowrap}
-.brief-meta{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
-.brief .status{padding:1px 7px}
-.locator{--slop-allow:redundant-border;min-width:0;border:2px solid var(--ink);border-radius:16px;background:var(--navy);color:var(--white);padding:15px 20px 10px;display:flex;flex-direction:column;box-shadow:4px 4px 0 var(--ink)}
+.briefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(11,minmax(0,1fr));grid-auto-flow:column;gap:8px;flex:1;min-height:0}
+.brief{display:grid;grid-template-columns:28px minmax(0,1fr) max-content;grid-template-rows:minmax(0,1fr);align-items:center;gap:4px;border-bottom:1px solid #BDBFBB;min-width:0;min-height:0}
+.brief .story-number{width:28px;height:28px;font-size:20px;line-height:1.4}
+.brief strong{font-size:20px;line-height:28px;letter-spacing:0;font-weight:700}
+.brief-meta{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:4px;min-width:0}
+.brief .cite{font-size:20px;line-height:1.4;font-weight:400}
+.brief .status{padding:0 5px;font-size:20px;line-height:1.4}
+.locator{--slop-allow:redundant-border;min-width:0;min-height:0;border:2px solid var(--ink);border-radius:16px;background:var(--navy);color:var(--white);padding:15px 20px 10px;display:flex;flex-direction:column;box-shadow:4px 4px 0 var(--ink)}
 .locator-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .locator .section-title{color:var(--white)}
-.locator-head span{font-size:24px;line-height:30px;color:#DAE4E9}
-.locator svg{display:block;width:100%;height:350px;margin:4px 0 0;flex:none}
+.locator-head span{font-size:20px;line-height:26px;color:#DAE4E9}
+.locator svg{display:block;width:100%;height:420px;margin:4px 0 0;flex:none}
 .map-place{paint-order:stroke;stroke:#0B1F33;stroke-width:5px;stroke-linejoin:round}
-.map-note{font-size:24px;line-height:30px;color:#E3E9EB;margin-top:auto}
-footer{top:1960px;height:72px;display:grid;grid-template-columns:55fr 45fr;gap:20px}
-.date-check{--slop-allow:redundant-border;display:flex;align-items:center;gap:18px;padding:8px 16px;border:2px solid var(--ink);border-radius:12px;background:#FFD66B;font-size:24px;line-height:28px}
-.date-check b{flex:none;font-size:24px;line-height:30px}
-.key{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:28px;line-height:32px}
-.key>span{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.key .status{font-size:28px;line-height:32px}
+.map-note{font-size:20px;line-height:26px;color:#E3E9EB;margin-top:auto}
+footer{top:1974px;height:62px;display:grid;grid-template-columns:60fr 38fr;gap:2%}
+.date-check{--slop-allow:redundant-border;display:flex;align-items:center;gap:12px;padding:6px 14px;border:2px solid var(--ink);border-radius:12px;background:#FFD66B;font-size:20px;line-height:26px}
+.date-check b{flex:none;font-size:20px;line-height:26px}
+.key{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:20px;line-height:1.4}
+.key>span{display:flex;flex-direction:column;align-items:flex-start;gap:0}.key .status{font-size:20px;line-height:1.4}
 ::selection{background:var(--gold);color:var(--ink)}
 </style>
 <style id="gesso-text-wrap">h1,h2,h3{text-wrap:balance}p,li,figcaption,blockquote{text-wrap:pretty}</style>
@@ -290,16 +305,18 @@ const scenes={
 };
 
 function storyCard(item,variant){
- const leadCallouts={1:['21','DEAD'],2:['110','HURT'],3:['1,246','CLAIMED']};
+ const leadCallouts={1:['21','DEAD'],2:['110','HURT'],3:['1,246','CLAIMED'],6:['12','YRS LABOR'],8:['100TH','PARADE']};
  const metric=leadCallouts[item.id];
  const callout=metric?`<span class="metric-value">${metric[0]}</span> <small class="metric-label">${metric[1]}</small>`:esc(supportCallouts[item.id]||item.callout);
  const place=variant==='bento'?'':`<span class="place">${esc(item.short_place)}</span>`;
  const fact=variant==='bento'?'':`<p class="detail">${esc(item.fact)}</p>`;
+ const kickers={1:'CIVILIAN TOLL',2:'AFGHANISTAN / EXPLOSION',3:'RUSSIA / CLAIMED TALLY'};
+ const kicker=item.id<=3?`<span class="kicker-tag">${kickers[item.id]}</span>`:'';
  const sceneKey=item.kind==='ballot'?(item.id===5?'taiwan':'australia'):item.kind;
- return `<article class="story ${variant}" data-story="${item.id}" style="--scene:${sceneColors[item.id]}"><div class="scene">${scenes[sceneKey]}<div class="scene-label">${number(item)}${place}</div><div class="callout${metric?' callout-metric':''}">${callout}</div></div><div class="body"><h2>${esc(item.headline)}</h2>${fact}<div class="byline"><span class="source">${esc(item.source)}</span>${status(item.status)}</div></div></article>`;
+ return `<article class="story ${variant}" data-story="${item.id}" style="--scene:${sceneColors[item.id]}"><div class="scene">${scenes[sceneKey]}<div class="scene-label">${number(item)}${place}</div><div class="callout${metric?' callout-metric':''}">${callout}</div></div><div class="body">${kicker}<h2>${esc(item.headline)}</h2>${fact}<div class="byline"><span class="source">${esc(item.source)}</span>${status(item.status)}</div></div></article>`;
 }
 
-function mapMarkup(items){
+function mapMarkup(items,briefs){
  const project=(lon,lat)=>[24+(lon+180)*2.2,16+(85-lat)*2.2];
  window.mapProjection=project;
  let output='<g data-subject="graticule" fill="none" stroke="#8DAABF" stroke-opacity=".24" stroke-width="1">';
@@ -307,30 +324,77 @@ function mapMarkup(items){
  for(let lat=-60;lat<=60;lat+=30){const[x1,y1]=project(-180,lat),[x2,y2]=project(180,lat);output+=`<path d="M${x1} ${y1}L${x2} ${y2}"/>`;}
  output+='</g><g data-subject="natural-earth-coastline" fill="#D6E2DC" stroke="#AABDB8" stroke-width=".65" stroke-linejoin="round">';
  for(const polygon of landData.polygons){const path=polygon.map(ring=>ring.map((point,index)=>{const[x,y]=project(...point);return`${index?'L':'M'}${x.toFixed(2)} ${y.toFixed(2)}`;}).join('')+'Z').join('');output+=`<path fill-rule="evenodd" d="${path}"/>`;}
- output+='</g>';
+  output+='</g>';
+  const dots=[];
+  output+='<g data-layer="brief-locations">';
+  for(const item of briefs){
+   const orbital=item.location_type==='orbit';
+   const[x,y]=orbital?[796,385]:project(item.lon,item.lat);
+   dots.push({id:item.id,x,y,lon:item.lon,lat:item.lat,orbital});
+   output+=`<circle class="brief-dot" data-story-dot="${item.id}" data-location-type="${orbital?'orbit':'geographic'}" cx="${x}" cy="${y}" r="3.4" fill="#FFFFFF" stroke="#0B1F33" stroke-width=".8"><title>${item.id}: ${esc(item.place)}</title></circle>`;
+  }
+  output+='</g><path d="M572 374h244" stroke="#8DAABF" stroke-opacity=".45" stroke-width="1"/><text x="572" y="397" font-family="EditorialSans,Arial" font-size="24" fill="#FFFFFF">10 · Tiangong orbit</text>';
+  window.mapDots=dots;
  const mapLabels={1:{text:'Myanmar',x:602,y:217,end:[630,189]},2:{text:'Afghanistan',x:548,y:65,end:[592,80]},3:{text:'Russia',x:400,y:44,end:[493,50]},4:{text:'Israel',x:414,y:196,end:[479,166]},5:{text:'Taiwan',x:715,y:133,end:[712,140]},6:{text:'Victoria',x:691,y:339,end:[738,312]},7:{text:'S. Africa',x:364,y:333,end:[465,305]},8:{text:'New York',x:96,y:93,end:[229,96]},9:{text:'Peru / Ecuador',x:49,y:265,end:[220,238]}};
  const pins=[];
  for(const item of items){const[px,py]=project(item.lon,item.lat),cx=px,cy=py;
-  pins.push({id:item.id,x:cx,y:cy,r:21,lon:item.lon,lat:item.lat});
+   pins.push({id:item.id,x:cx,y:cy,r:17,lon:item.lon,lat:item.lat});
   const label=mapLabels[item.id];
-  output+=`<path d="M${px} ${py}L${cx} ${cy}L${label.end[0]} ${label.end[1]}" fill="none" stroke="#FFD66B" stroke-width="2"/><circle cx="${px}" cy="${py}" r="4" fill="#FFD66B"/><circle cx="${cx}" cy="${cy}" r="21" fill="${palette[item.region]}" stroke="#FFFFFF" stroke-width="2"/><text x="${cx}" y="${cy+10}" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#FFFFFF">${item.id}</text><text class="map-place" x="${label.x}" y="${label.y}" font-family="Arial" font-size="28" font-weight="700" fill="#FFFFFF">${esc(label.text)}</text>`;
+   output+=`<path d="M${px} ${py}L${cx} ${cy}L${label.end[0]} ${label.end[1]}" fill="none" stroke="#FFD66B" stroke-width="2"/><circle cx="${px}" cy="${py}" r="4" fill="#FFD66B"/><circle class="lead-pin" data-story-pin="${item.id}" cx="${cx}" cy="${cy}" r="17" fill="${palette[item.region]}" stroke="#FFFFFF" stroke-width="2"/><text x="${cx}" y="${cy+9}" text-anchor="middle" font-family="DisplayCondensed,Bahnschrift,sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">${item.id}</text><text class="map-place" x="${label.x}" y="${label.y}" font-family="EditorialSans,Arial" font-size="28" font-weight="700" fill="#FFFFFF">${esc(label.text)}</text>`;
  }
  window.mapPins=pins;
- return `<svg viewBox="0 0 840 350" role="img" aria-label="World locator map, numbered stories 1 to 9">${output}</svg>`;
+  return `<svg viewBox="0 0 840 420" role="img" aria-label="World locator: numbered pins 1 to 9, white dots 10 to 31, with a separate orbital inset">${output}</svg>`;
+}
+
+function layoutBriefMapLabels(){
+ const map=document.querySelector('.locator svg');
+ if(!map)return;
+ map.querySelector('[data-layer="brief-numbers"]')?.remove();
+ const ns='http://www.w3.org/2000/svg',layer=document.createElementNS(ns,'g');
+ layer.setAttribute('data-layer','brief-numbers');map.append(layer);
+ const reserved=[...map.querySelectorAll('text')].map(el=>{const r=el.getBBox();return{x:r.x,y:r.y,w:r.width,h:r.height};});
+ const obstacles=[...mapPins.map(p=>({...p,r:p.r+2})),...mapDots.map(p=>({...p,r:5.4}))];
+ const occupied=(box)=>reserved.some(r=>box.x<r.x+r.w+4&&box.x+box.w>r.x-4&&box.y<r.y+r.h+4&&box.y+box.h>r.y-4)||obstacles.some(p=>{const x=Math.max(box.x,Math.min(p.x,box.x+box.w)),y=Math.max(box.y,Math.min(p.y,box.y+box.h));return Math.hypot(x-p.x,y-p.y)<p.r;});
+ const valid=box=>box.x>=12&&box.y>=12&&box.x+box.w<=828&&box.y+box.h<=408&&!occupied(box);
+ const directions=[[1,0],[-1,0],[0,1],[0,-1],[.707,.707],[-.707,.707],[.707,-.707],[-.707,-.707]];
+ window.mapDotLabels=[{id:10,orbital:true}];
+ for(const point of mapDots.filter(p=>!p.orbital)){
+  const text=document.createElementNS(ns,'text');
+  for(const[key,value]of Object.entries({x:0,y:0,'font-family':'DisplayCondensed,Bahnschrift,sans-serif','font-size':24,'font-weight':700,fill:'#FFFFFF','paint-order':'stroke',stroke:'#0B1F33','stroke-width':3,'stroke-linejoin':'round','data-brief-number':point.id}))text.setAttribute(key,value);
+  text.textContent=point.id;layer.append(text);
+  const metrics=text.getBBox();let chosen=null;
+  for(const radius of[14,22,32,44,60,80,104,132,168,204]){
+   for(const[dx,dy]of directions){const box={x:point.x+dx*radius-metrics.width/2,y:point.y+dy*radius-metrics.height/2,w:metrics.width,h:metrics.height};if(valid(box)){chosen=box;break;}}
+   if(chosen)break;
+  }
+  if(!chosen){
+   const candidates=[];for(let y=12;y<388;y+=28)for(let x=12;x<808;x+=30){const box={x,y,w:metrics.width,h:metrics.height};if(valid(box))candidates.push(box);}
+   candidates.sort((a,b)=>Math.hypot(a.x+a.w/2-point.x,a.y+a.h/2-point.y)-Math.hypot(b.x+b.w/2-point.x,b.y+b.h/2-point.y));chosen=candidates[0];
+  }
+  if(!chosen)throw new Error(`No unclipped map label position for story ${point.id}`);
+  text.setAttribute('x',chosen.x-metrics.x);text.setAttribute('y',chosen.y-metrics.y);
+  const leader=document.createElementNS(ns,'path');
+  leader.setAttribute('d',`M${point.x} ${point.y}L${chosen.x+chosen.w/2} ${chosen.y+chosen.h/2}`);
+  leader.setAttribute('fill','none');leader.setAttribute('stroke','#FFFFFF');leader.setAttribute('stroke-width','.8');leader.setAttribute('stroke-opacity','.5');layer.insertBefore(leader,text);
+  reserved.push(chosen);window.mapDotLabels.push({id:point.id,point:[point.x,point.y],box:chosen});
+ }
+ window.mapLabelsReady=true;
 }
 
 function build(){
  const counts={};for(const item of data.stories)counts[item.region]=(counts[item.region]||0)+1;
  const chips=Object.keys(palette).map(region=>`<span class="region" data-region="${esc(region)}" data-count="${counts[region]||0}" style="background:${palette[region]}"><span>${labels[region]}</span><b>${counts[region]||0}</b></span>`).join('');
- const metrics=[['21','DEAD','Myanmar · report'],['110','HURT','Afghan ministry'],['1,246','DRONES','Russian claim'],['M6.7','QUAKE','Kamchatka']];
- const numbers=metrics.map((n,index)=>`<div class="number${index<3?' number-display':''}"><b>${n[0]}</b><span>${index<3?`<strong>${n[1]}</strong>`:`${n[1]}<br>`}${n[2]}</span></div>`).join('');
+ const metrics=[['21','DEAD','Myanmar · report'],['110','HURT','Afghan ministry'],['1,246','CLAIMED','Russian drones'],['M6.7','QUAKE','Kamchatka']];
+ const seismogram='<svg class="seismogram" viewBox="0 0 180 32" role="img" aria-label="Illustrative seismograph, not a measured trace"><path d="M0 17H25l5-4 6 8 6-12 7 18 8-24 8 27 7-19 6 11 6-5h13l5-5 5 11 6-7h57" fill="none" stroke="#8E2424" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 17H180" stroke="#141619" stroke-opacity=".18" stroke-width="1"/></svg>';
+ const numbers=metrics.map((n,index)=>`<div class="number${index<3?' number-display':''}"><b>${n[0]}</b><span>${index<3?`<strong>${n[1]}</strong>`:`${n[1]}<br>`}${n[2]}</span>${index===3?seismogram:''}</div>`).join('');
  const timeline=data.timeline.map(n=>`<span><b>${n.time}</b>${esc(n.label)}</span>`).join('');
  const briefs=data.stories.slice(9).map(item=>`<article class="brief" data-story="${item.id}">${number(item)}<strong>${esc(item.headline)}</strong><span class="brief-meta"><span class="cite">${esc(item.source)}</span>${status(item.status)}</span></article>`).join('');
- document.getElementById('poster').innerHTML=`<header><div class="identity"><h1 class="date">28 NOV 2026</h1><p class="subtitle">Saturday · World News Digest</p><p class="scope">16 stories · 10 regions · 15 fields · 9 illustrated reports</p><div class="regions">${chips}</div></div><div class="dashboard"><div class="numbers">${numbers}</div><div class="utc"><strong>UTC</strong>${timeline}<span><b>28 NOV</b>Saturday's events</span></div></div></header>
+  document.getElementById('poster').innerHTML=`<header><div class="identity"><h1 class="date"><span class="date-day">28</span> <span class="date-month">November</span> <span class="date-year">2026</span></h1><p class="subtitle">Saturday · World News Digest</p><p class="scope">${data.counts.stories} stories · ${data.counts.regions} regions · ${data.counts.fields} fields · ${data.counts.illustrated} illustrated reports</p><div class="regions">${chips}</div></div><div class="dashboard"><div class="numbers">${numbers}</div><div class="utc"><strong>UTC</strong>${timeline}<span><b>28 NOV</b>Saturday's events</span></div></div></header>
  <section class="leads" aria-label="The day's leading reports">${storyCard(data.stories[0],'hero')}<div class="highlights">${data.stories.slice(1,3).map(item=>storyCard(item,'highlight')).join('')}</div></section>
  <section class="supports" aria-label="Six more illustrated stories">${data.stories.slice(3,9).map(item=>storyCard(item,'bento')).join('')}</section>
- <section class="bottom"><div class="brief-area"><h2 class="section-title">Seven more stories. One connected world.</h2><div class="briefs">${briefs}</div></div><aside class="locator"><div class="locator-head"><h2 class="section-title">Where it happened</h2><span>9 illustrated reports</span></div>${mapMarkup(data.stories.slice(0,9))}<p class="map-note">Pins 1–9 locate the pictured stories.</p></aside></section>
- <footer><div class="date-check"><b>DATE CHECK</b><span>${esc(data.date_check)}</span></div><div class="key"><b>How sure</b><span>${status('OFFICIAL')}<span>Authority's record</span></span><span>${status('REPORTED')}<span>Outlet report</span></span><span>${status('CLAIM')}<span>One side's account</span></span></div></footer>`;
+  <section class="bottom"><div class="brief-area"><h2 class="section-title">22 more reports · Saturday, 28 November</h2><div class="briefs">${briefs}</div></div><aside class="locator"><div class="locator-head"><h2 class="section-title">Where it happened</h2><span>31 reports located</span></div>${mapMarkup(data.stories.slice(0,9),data.stories.slice(9))}<p class="map-note">Numbered pins: 1–9 · White dots: 10–31</p></aside></section>
+  <footer><div class="date-check"><b>DATE CHECK</b><span>${esc(data.date_check)}</span></div><div class="key"><b>How sure</b><span>${status('OFFICIAL')}<span>Authority's record</span></span><span>${status('REPORTED')}<span>Outlet report</span></span><span>${status('CLAIM')}<span>One side's account</span></span></div></footer>
+  <svg class="paper-grain" viewBox="0 0 2048 2048" aria-hidden="true"><defs><filter id="paper-grain-filter"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="28" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="2048" height="2048" fill="#808080" filter="url(#paper-grain-filter)"/></svg>`;
 }
 
 function auditPoster(){
@@ -368,12 +432,34 @@ function auditPoster(){
   const a=text[i],b=text[j],w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
   if(w>.75&&h>1)overlaps.push({a:a.text,b:b.text,w,h});
  }
- const pinCollisions=[];for(let i=0;i<mapPins.length;i++)for(let j=i+1;j<mapPins.length;j++){const a=mapPins[i],b=mapPins[j];if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+1)pinCollisions.push([a.id,b.id]);}
- const padding=[...document.querySelectorAll('.body')].flatMap(el=>{const s=getComputedStyle(el);return[parseFloat(s.paddingLeft),parseFloat(s.paddingRight)];});
+  const pinCollisions=[];for(let i=0;i<mapPins.length;i++)for(let j=i+1;j<mapPins.length;j++){const a=mapPins[i],b=mapPins[j];if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+1)pinCollisions.push([a.id,b.id]);}
+  const briefLayout={rows:[],issues:[],minRowGap:Infinity,minContentGap:Infinity};
+  const briefElements=[...document.querySelectorAll('.brief')];
+  for(const el of briefElements){
+   const id=Number(el.dataset.story),source=el.querySelector('.cite'),badge=el.querySelector('.status');
+   const s=source.getBoundingClientRect(),b=badge.getBoundingClientRect(),r=el.getBoundingClientRect();
+   const content=[...el.children,...el.querySelectorAll('.brief-meta>*')].filter(child=>!child.matches('.brief-meta')).map(child=>child.getBoundingClientRect());
+   const horizontal=s.right<=b.left&&Math.abs(s.top+s.height/2-b.top-b.height/2)<.5;
+   briefLayout.rows.push({id,x:r.x,y:r.y,bottom:r.bottom,contentTop:Math.min(...content.map(box=>box.top)),contentBottom:Math.max(...content.map(box=>box.bottom)),horizontal,sourceBadgeGap:b.left-s.right});
+   if(!horizontal)briefLayout.issues.push({id,reason:'Source and badge must share one horizontal line'});
+   const range=document.createRange();range.selectNodeContents(source);const ink=range.getBoundingClientRect();
+   for(const other of briefElements){
+    if(other===el)continue;
+    const box=other.querySelector('.status').getBoundingClientRect();
+    if(Math.min(ink.right,box.right)>Math.max(ink.left,box.left)+.5&&Math.min(ink.bottom,box.bottom)>Math.max(ink.top,box.top)+.5)briefLayout.issues.push({id,other:Number(other.dataset.story),reason:'Source overlaps another badge'});
+   }
+  }
+  for(let index=1;index<briefLayout.rows.length;index++){
+   const previous=briefLayout.rows[index-1],current=briefLayout.rows[index];if(Math.abs(previous.x-current.x)>.5)continue;
+   const rowGap=current.y-previous.bottom,contentGap=current.contentTop-previous.contentBottom;
+   briefLayout.minRowGap=Math.min(briefLayout.minRowGap,rowGap);briefLayout.minContentGap=Math.min(briefLayout.minContentGap,contentGap);
+   if(rowGap<7.99||contentGap<7.99)briefLayout.issues.push({id:current.id,previous:previous.id,reason:'Brief rows need 8px clearance before downsampling',rowGap,contentGap});
+  }
+  const padding=[...document.querySelectorAll('.body')].flatMap(el=>{const s=getComputedStyle(el);return[parseFloat(s.paddingLeft),parseFloat(s.paddingRight)];});
  const bounds=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};};
- return{text_nodes:text.length,svg_text_boxes:svgText.length,text,clipped,outside,overlaps,pinCollisions,hidden,story_count:document.querySelectorAll('[data-story]').length,region_sum:[...document.querySelectorAll('.region')].reduce((sum,el)=>sum+Number(el.dataset.count),0),min_body_px:Math.min(...text.map(t=>t.px)),body_padding_min:Math.min(...padding),zones:Object.fromEntries(['header','.leads','.supports','.bottom','footer'].map(s=>[s,bounds(s)]))};
+  return{text_nodes:text.length,svg_text_boxes:svgText.length,text,clipped,outside,overlaps,pinCollisions,hidden,briefLayout,story_count:document.querySelectorAll('[data-story]').length,region_sum:[...document.querySelectorAll('.region')].reduce((sum,el)=>sum+Number(el.dataset.count),0),min_body_px:Math.min(...text.map(t=>t.px)),body_padding_min:Math.min(...padding),zones:Object.fromEntries(['header','.leads','.supports','.bottom','footer'].map(s=>[s,bounds(s)]))};
 }
-if(data)build();
+ if(data){build();document.fonts.ready.then(layoutBriefMapLabels);}
 </script>
 </body>
 </html>
