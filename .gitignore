@@ -1,0 +1,6 @@
+.env
+.makefun-kit/
+out/
+out-*/
+__pycache__/
+*.pyc

@@ -1,0 +1,53 @@
+"""Render the authored poster in Chromium at 2048 px, then reduce with Lanczos3."""
+
+import json
+from pathlib import Path
+import sys
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+
+ROOT = Path(__file__).resolve().parent
+EVIDENCE = ROOT / ".makefun-kit"
+
+
+def render():
+    EVIDENCE.mkdir(exist_ok=True)
+    data = json.loads((ROOT / "stories.json").read_text(encoding="utf-8"))
+    template = (ROOT / "artwork.html").read_text(encoding="utf-8")
+    document = template.replace("/*NEWS_DATA*/null", json.dumps(data, ensure_ascii=False))
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1024, "height": 1024}, device_scale_factor=2)
+        requests, errors = [], []
+        page.on("request", lambda request: requests.append(request.url))
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.route("**/*", lambda route: route.abort())
+        page.set_content(document, wait_until="load")
+        page.evaluate("document.fonts.ready")
+        audit = page.evaluate("auditPoster()")
+        audit["network_requests"] = requests
+        audit["runtime_errors"] = errors
+        audit["browser"] = browser.version
+        audit["raster_size"] = [2048, 2048]
+        (EVIDENCE / "geometry.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
+        (EVIDENCE / "artwork.html").write_text(document, encoding="utf-8")
+        page.screenshot(path=str(EVIDENCE / "poster-2048.png"), animations="disabled")
+        browser.close()
+    if errors or requests:
+        raise RuntimeError(f"Unexpected browser activity: {errors}, {requests}")
+    if audit["clipped"] or audit["overlaps"] or audit["outside"] or audit["pinCollisions"]:
+        raise RuntimeError("Poster geometry failed; see .makefun-kit/geometry.json")
+    if audit["min_body_px"] < 13 or audit["body_padding_min"] < 12:
+        raise RuntimeError("Poster type or padding is below the editorial floor")
+    with Image.open(EVIDENCE / "poster-2048.png") as original:
+        final = original.convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS)
+        final.save(ROOT / "entry.png", optimize=True, compress_level=9)
+        final.resize((300, 300), Image.Resampling.LANCZOS).save(EVIDENCE / "thumbnail-300.png")
+    print(f"entry.png: 1024x1024, {(ROOT / 'entry.png').stat().st_size} bytes; "
+          f"{audit['text_nodes']} measured words, zero overlaps, zero clipping")
+
+
+if __name__ == "__main__":
+    render()
