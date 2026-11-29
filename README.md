@@ -12,7 +12,7 @@ An original Classic Broadsheet infographic covering 39 dated reports across 10 g
 MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-The checked-in output is `entry.png` (1024×1024, indexed PNG, below 420,000 bytes). To rebuild it locally, run `python render.py` with Pillow, Playwright, its Chromium and Node's Sharp installed. The renderer combines the authored `artwork.html` and `stories.json`, embeds local fonts and coastline data, captures 2048×2048 pixels in Chromium, then uses `compress.mjs` for a Lanczos3 resize and a 256-colour PNG without dithering. `entry.provenance.json` records the artifact and source hashes and measured compression quality. None of those development dependencies is needed by the entry program.
+The checked-in output is `entry.png` (1024×1024, indexed PNG, below 420,000 bytes). To rebuild it locally, run `python render.py` with Pillow, Playwright, its Chromium and Node's Sharp installed. The renderer combines the authored `artwork.html` and `stories.json`, embeds local fonts and coastline data, captures 2048×2048 pixels in Chromium, then uses `compress.mjs` for a Lanczos3 resize and a 256-colour PNG without dithering. `entry.provenance.json` records the artifact hash, source hashes with text newlines normalized to LF, and measured compression quality. None of those development dependencies is needed by the entry program.
 
 ## Sources and method
 

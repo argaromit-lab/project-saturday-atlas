@@ -219,7 +219,8 @@ def audit(rebuild, sources):
     assert image.stat().st_size < 420000
     provenance = json.loads((ROOT / 'entry.provenance.json').read_text(encoding='utf-8'))
     assert provenance['image_sha256'] == sha(image)
-    assert all(sha(ROOT / name) == digest for name, digest in provenance['source_sha256'].items())
+    assert provenance['source_text_newlines'] == 'LF (CRLF normalized before hashing)'
+    assert all(render.source_sha256(ROOT / name) == digest for name, digest in provenance['source_sha256'].items())
     outputs = []
     for trial in ('A', 'B'):
         import os

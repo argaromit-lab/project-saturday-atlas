@@ -21,6 +21,14 @@ FONT_FILES = {
 }
 
 
+def source_sha256(path):
+    """Hash text with Git's LF newlines so provenance survives a checkout."""
+    raw = path.read_bytes()
+    if path.suffix.lower() in {".html", ".json", ".py", ".mjs", ".txt"}:
+        raw = raw.replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
+
+
 def build_document():
     data = json.loads((ROOT / "stories.json").read_text(encoding="utf-8"))
     template = (ROOT / "artwork.html").read_text(encoding="utf-8")
@@ -102,8 +110,9 @@ def render(inspect_only=False, colours=256):
         "downsample": "Sharp Lanczos3, high-quality indexed PNG without dithering",
         "compression": audit["compression"],
         "image_sha256": hashlib.sha256((ROOT / "entry.png").read_bytes()).hexdigest(),
+        "source_text_newlines": "LF (CRLF normalized before hashing)",
         "source_sha256": {
-            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            name: source_sha256(ROOT / name)
             for name in source_files
         },
     }
