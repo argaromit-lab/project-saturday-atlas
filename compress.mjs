@@ -8,14 +8,20 @@ try { sharp = require('sharp'); }
 catch { sharp = require(resolve(process.env.APPDATA, 'npm', 'node_modules', 'sharp')); }
 
 const [input, output, palette = '256'] = process.argv.slice(2);
-if (!input || !output) throw new Error('Usage: node compress.mjs input-2048.png output.png [colours]');
+if (!input || !output) throw new Error('Usage: node compress.mjs input-2048-or-1024.png output.png [colours]');
 const colours = Number(palette);
 if (![128, 192, 256].includes(colours)) throw new Error('Use a measured 128, 192 or 256 colour palette.');
 const image = sharp(input, { limitInputPixels: 2048 * 2048 });
 const metadata = await image.metadata();
-if (metadata.width !== 2048 || metadata.height !== 2048) throw new Error('Expected a 2048 × 2048 source raster.');
-const resized = await image.removeAlpha().resize(1024, 1024, { kernel: sharp.kernel.lanczos3 }).png().toBuffer();
-const encodedWithDensity = await sharp(resized).png({
+if (![1024, 2048].includes(metadata.width) || metadata.height !== metadata.width) throw new Error('Expected a 2048 × 2048 master or 1024 × 1024 shared-render raster.');
+// Keep an explicitly non-indexed reference for honest text-edge/PSNR checks.
+const resized = await image.clone().removeAlpha().resize(1024, 1024, { kernel: sharp.kernel.lanczos3 }).png({ palette: false }).toBuffer();
+// Match fast-render.mjs's resize stage before the final explicit quantization.
+// Sharp 0.35 enables its palette encoder when that helper requests effort: 8.
+const sharedResize = metadata.width === 2048
+  ? await image.clone().resize(1024, 1024, { kernel: sharp.kernel.lanczos3 }).png({ compressionLevel: 9, effort: 8 }).toBuffer()
+  : resized;
+const encodedWithDensity = await sharp(sharedResize).png({
   palette: true, colours, quality: 100, dither: 0,
   effort: 10, compressionLevel: 9, adaptiveFiltering: true,
 }).toBuffer();

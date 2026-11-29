@@ -46,11 +46,13 @@ def render(inspect_only=False, colours=256):
     EVIDENCE.mkdir(exist_ok=True)
     document = build_document()
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True)
+        browser = playwright.chromium.launch(headless=True, args=[
+            '--disable-dev-shm-usage', '--no-sandbox', '--font-render-hinting=none'])
         page = browser.new_page(viewport={"width": 2048, "height": 2048}, device_scale_factor=1)
         requests, errors = [], []
         page.on("request", lambda request: requests.append(request.url))
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
         page.route("**/*", lambda route: route.abort())
         page.set_content(document, wait_until="load")
         page.evaluate("document.fonts.ready")
@@ -104,10 +106,10 @@ def render(inspect_only=False, colours=256):
     provenance = {
         "artifact": "entry.png",
         "origin": "Original authored HTML, CSS and layered SVG with local story data and attributed Natural Earth coastline coordinates; no generated or sourced raster artwork.",
-        "direction": "Classic Broadsheet: Playfair masthead, a main report beside a top-right locator, two lead reports, eight clean illustration bands with corner attribution badges, and 22 full-width single-line briefs at 32/38px with 22px inline sources; 33 stories across 10 regions; framed date check and no offset shadows.",
+        "direction": "Classic Broadsheet: Playfair masthead, a main report beside a numeric-only top-right locator, two lead reports, eight fixed 125px illustration panels with corner attribution badges and 26px headlines, and 22 single-line 22px briefs arranged in two full-width columns of 11 with inline sources and attribution; 33 stories across 10 regions; framed date check and no offset shadows.",
         "canvas": [2048, 2048],
         "output": [1024, 1024],
-        "downsample": "Sharp Lanczos3, high-quality indexed PNG without dithering",
+        "downsample": "Sharp Lanczos3 with shared-helper encoding parity; final indexed PNG quantization without additional dithering",
         "compression": audit["compression"],
         "image_sha256": hashlib.sha256((ROOT / "entry.png").read_bytes()).hexdigest(),
         "source_text_newlines": "LF (CRLF normalized before hashing)",

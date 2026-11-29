@@ -60,29 +60,33 @@ header{top:24px;height:204px;display:flex;flex-direction:column;justify-content:
 .leads h2{font-size:32px;line-height:34px}
 .leads .detail{font-size:21px;line-height:22px;margin-top:0}
 .leads .byline{min-height:24px}.leads .source,.leads .status{line-height:24px}
-.supports{top:704px;height:304px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px 24px}
+.supports{top:704px;height:490px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,239px);gap:12px 24px}
 .supports:before{content:"";position:absolute;left:0;right:0;top:-11px;border-top:1px solid var(--rule)}
 .supports .story:nth-child(4n+1):before{display:none}
 .supports .story+.story:before{left:-12px}
-.supports .scene{height:52px; background:#E5E8DF}
-.supports .scene>svg:not(.scene-texture){left:34%;bottom:0;width:140px;height:52px}
-.supports .scene-label{top:3px;left:auto;right:8px;gap:7px;font-size:21px;line-height:28px}
-.supports .scene .story-number{color:var(--ink);font-size:24px;line-height:28px}
-.supports .scene>.status{position:absolute;left:0;top:0;font-size:21px;line-height:24px;padding:0 5px}
-.supports .body{padding:4px 12px 0}
-.supports h2{font-size:28px;line-height:32px;max-width:430px}
-.supports .byline{min-height:26px}.supports .source{font-size:21px;line-height:26px}
-.bottom{top:1024px;height:914px;display:block}
+.supports .scene{height:125px;min-height:125px;flex-shrink:0}
+.supports .scene>svg:not(.scene-texture){left:0;bottom:12px;width:100%;height:101px;overflow:hidden}
+.supports .scene-label{top:12px;left:auto;right:12px;gap:7px;font-size:21px;line-height:28px}
+.supports .scene .story-number{color:#FFFFFF;font-size:24px;line-height:28px}
+.supports .scene>.status{position:absolute;left:12px;top:12px;font-size:21px;line-height:28px;padding:0 6px}
+.supports .body{padding:12px}
+.supports h2{font-size:26px;line-height:31px;max-width:100%}
+.supports .byline{min-height:28px}.supports .source{font-size:22px;line-height:28px}
+.bottom{top:1206px;height:732px;display:block}
 .brief-area{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}
 .section-title{font-family:EditorialSerif,Georgia,serif;font-weight:700;font-size:26px;line-height:34px}
 .brief-area>.section-title{height:34px;flex:none;border-top:1px solid var(--rule);padding-top:0}
-.briefs{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(22,minmax(0,1fr));flex:1;min-height:0}
-.brief{display:grid;grid-template-columns:42px minmax(0,1fr) max-content;align-items:center;column-gap:14px;border-bottom:1px solid var(--rule);min-width:0;min-height:0}
-.brief .story-number{color:var(--region);font-size:28px;line-height:38px}
-.brief strong{font-size:32px;line-height:38px;font-weight:700;white-space:nowrap}
-.brief-meta{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;min-width:0;padding-right:4px}
-.brief .cite,.brief-attribution{font-size:22px;line-height:38px;white-space:nowrap}
+.briefs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(11,minmax(0,1fr));grid-auto-flow:column;column-gap:36px;row-gap:10px;width:100%;flex:1;min-width:0;min-height:0}
+.brief{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule);min-width:0;min-height:0;white-space:nowrap}
+.brief .story-number{color:var(--region);width:28px;font-size:22px;line-height:28px}
+.brief strong{flex:none;font-size:22px;line-height:28px;font-weight:700;white-space:nowrap}
+.brief-meta{display:flex;flex:none;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0}
+.brief-meta:before{content:"·"}
+.brief .cite,.brief-attribution{font-size:22px;line-height:28px;white-space:nowrap}
 .brief-attribution{color:var(--maroon);font-weight:700}
+.brief[data-status="REPORTED"] .brief-attribution{color:#52574F;font-weight:400}
+.brief[data-status="OFFICIAL"] .brief-attribution{color:#145A32}
+.brief[data-status="CLAIM"] .brief-attribution{color:#6E3B1E}
 .locator{min-width:0;min-height:0;padding:10px 14px;background:var(--navy);color:#FFFFFF;display:flex;flex-direction:column}
 .locator-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:30px}
 .locator-head .section-title{font-size:24px;line-height:30px}
@@ -195,7 +199,7 @@ function storyCard(item,lead){
  const texture=`<svg class="scene-texture" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="grain-${item.id}"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="28" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="600" height="240" fill="#808080" filter="url(#grain-${item.id})"/></svg>`;
   return `<article class="story ${lead?(item.id===1?'lead hero':'lead'):'medium'}" data-story="${item.id}" style="--scene:${sceneColors[item.id]}"><div class="scene">${scenes[kind]}${texture}<div class="scene-label">${number(item)}${lead?`<span class="place">${esc(item.short_place||item.place)}</span>`:''}</div>${lead?`<div class="callout"><b>${esc(pair[0])}</b><small>${esc(pair[1])}</small></div>`:status(item.status)}</div><div class="body"><h2>${esc(item.headline)}</h2>${lead?`<p class="detail">${esc(item.fact)}</p>`:''}<div class="byline"><span class="source">${esc(item.source)}</span>${lead?status(item.status):''}</div></div></article>`;
 }
-function brief(item){const attribution=item.status==='REPORTED'?'':`<span class="brief-attribution">${item.status==='OFFICIAL'?'Official':'Claim'}</span>`;return `<article class="brief" data-story="${item.id}" data-status="${item.status}" style="--region:${palette[item.region]}">${number(item)}<strong>${esc(item.headline)}</strong><span class="brief-meta"><span class="cite">${esc(item.source)}</span>${attribution}</span></article>`;}
+function brief(item){const attribution={REPORTED:'Reported',OFFICIAL:'Official',CLAIM:'Claim'}[item.status];return `<article class="brief" data-story="${item.id}" data-status="${item.status}" style="--region:${palette[item.region]}">${number(item)}<strong>${esc(item.headline)}</strong><span class="brief-meta"><span class="cite">${esc(item.source)}</span><span class="brief-attribution">${attribution}</span></span></article>`;}
 
 function mapMarkup(){
  const project=(lon,lat)=>[24+(lon+180)*2.2,16+(85-lat)*2.2];window.mapProjection=project;
@@ -209,11 +213,10 @@ function mapMarkup(){
  body+='</g>';
  window.mapPins=[];
  for(const item of data.stories.slice(0,10)){
-  const[x,y]=project(item.lon,item.lat);mapPins.push({id:item.id,x,y,r:22,lon:item.lon,lat:item.lat});
-  const labelY=y+(item.id===3?-16:item.id===4?39:15);
-  body+=`<circle class="lead-pin" data-story-pin="${item.id}" cx="${x}" cy="${y}" r="22" fill="${palette[item.region]}" stroke="#FFFFFF" stroke-width="2"/><text x="${x}" y="${labelY}" text-anchor="middle" font-family="DisplayCondensed,Bahnschrift,sans-serif" font-size="44" font-weight="700" fill="#FFFFFF" stroke="#0B1F33" stroke-width="3" paint-order="stroke">${item.id}</text>`;
+  const[x,y]=project(item.lon,item.lat);mapPins.push({id:item.id,x,y,r:26,lon:item.lon,lat:item.lat});
+  body+=`<circle class="lead-pin" data-story-pin="${item.id}" cx="${x}" cy="${y}" r="26" fill="${palette[item.region]}" stroke="#FFFFFF" stroke-width="2"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="EditorialSans,Arial,sans-serif" font-size="42.5" font-weight="400" fill="#FFFFFF">${item.id}</text>`;
  }
- body+='<ellipse cx="100" cy="42" rx="60" ry="18" fill="none" stroke="#FFD66B" stroke-width="2"/><circle cx="100" cy="42" r="22" fill="#605775" stroke="#FFFFFF" stroke-width="2"/><path d="m146 27 12 3-3 12-12-3Z" fill="#FFD66B"/><text x="100" y="57" text-anchor="middle" font-family="DisplayCondensed,Bahnschrift,sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">11</text>';
+ body+='<circle class="lead-pin" data-story-pin="11" cx="100" cy="42" r="26" fill="#605775" stroke="#FFFFFF" stroke-width="2"/><text x="100" y="42" text-anchor="middle" dominant-baseline="central" font-family="EditorialSans,Arial,sans-serif" font-size="42.5" font-weight="400" fill="#FFFFFF">11</text>';
   return `<svg viewBox="0 0 840 350" role="img" aria-label="Accurate Natural Earth world coastline, ten geographic story pins, ${data.stories.length-11} brief-location dots and a separate Tiangong orbital inset">${body}</svg>`;
 }
 
@@ -263,7 +266,7 @@ function auditPoster(){
  for(const word of text.filter(row=>!row.badge&&row.method!=='getBBox'))for(const box of badges){const w=Math.min(word.x+word.w,box.right)-Math.max(word.x,box.left),h=Math.min(word.y+word.h,box.bottom)-Math.max(word.y,box.top);if(w>.75&&h>1)badgeCollisions.push({text:word.text,w,h});}
  const briefLayout={rows:[],issues:[],minRowGap:Infinity,minContentGap:Infinity};
  for(const column of document.querySelectorAll('.briefs')){
-  let previous=null;
+   const previousByColumn=new Map();
   for(const el of column.querySelectorAll('.brief')){
    const source=el.querySelector('.cite').getBoundingClientRect(),headline=el.querySelector('strong').getBoundingClientRect(),rect=el.getBoundingClientRect();
    const boxes=[...el.querySelectorAll('.story-number,strong,.cite,.brief-attribution')].map(child=>child.getBoundingClientRect());
@@ -271,8 +274,9 @@ function auditPoster(){
    if(!row.horizontal)briefLayout.issues.push({id:row.id,reason:'Headline and source are not on one line'});
    const range=document.createRange();range.selectNodeContents(el.querySelector('strong'));if(range.getClientRects().length!==1)briefLayout.issues.push({id:row.id,reason:'Brief headline wraps'});
    if(el.querySelector('.status'))briefLayout.issues.push({id:row.id,reason:'Brief has a boxed status badge'});
+   const previous=previousByColumn.get(rect.x);
    if(previous){const gap=row.y-previous.bottom,contentGap=row.contentTop-previous.contentBottom;briefLayout.minRowGap=Math.min(briefLayout.minRowGap,gap);briefLayout.minContentGap=Math.min(briefLayout.minContentGap,contentGap);if(contentGap<-.01)briefLayout.issues.push({id:row.id,reason:'Brief line boxes overlap',gap,contentGap});}
-   briefLayout.rows.push(row);previous=row;
+   briefLayout.rows.push(row);previousByColumn.set(rect.x,row);
   }
  }
  const pinCollisions=[];for(let i=0;i<mapPins.length;i++)for(let j=i+1;j<mapPins.length;j++){const a=mapPins[i],b=mapPins[j];if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+1)pinCollisions.push([a.id,b.id]);}

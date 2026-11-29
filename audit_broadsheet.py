@@ -118,14 +118,15 @@ def browser_evidence():
  const lines=el=>{const range=document.createRange();range.selectNodeContents(el);return [...new Set([...range.getClientRects()].map(r=>Math.round(r.y)))].length};
  const cards=[...document.querySelectorAll('.story')].map(el=>({id:Number(el.dataset.story),headline:el.querySelector('h2').textContent,type:type(el.querySelector('h2')),headlineLines:lines(el.querySelector('h2')),source:el.querySelector('.source').textContent,status:el.querySelector('.status').textContent,statusInScene:!!el.querySelector('.scene>.status'),callouts:el.querySelectorAll('.callout').length,box:rect(el),scene:rect(el.querySelector('.scene')),summary:el.querySelector('.detail')?.textContent||null}));
  const briefs=[...document.querySelectorAll('.brief')].map(el=>({id:Number(el.dataset.story),headline:el.querySelector('strong').textContent,type:type(el.querySelector('strong')),headlineLines:lines(el.querySelector('strong')),source:el.querySelector('.cite').textContent,status:el.dataset.status,attribution:el.querySelector('.brief-attribution')?.textContent||null,sourceType:type(el.querySelector('.cite')),boxedStatus:!!el.querySelector('.status'),box:rect(el)}));
- return {geometry:auditPoster(),cards,briefs,date:document.querySelector('h1').textContent.replace(/\s+/g,' ').trim(),paper:getComputedStyle(document.body).backgroundColor,rule:getComputedStyle(document.querySelector('.brief')).borderBottomWidth,leadColumns:getComputedStyle(document.querySelector('.leads')).gridTemplateColumns.split(' ').length,mediumColumns:getComputedStyle(document.querySelector('.supports')).gridTemplateColumns.split(' ').length,briefColumns:getComputedStyle(document.querySelector('.briefs')).gridTemplateColumns.split(' ').length,briefCounts:[briefs.length],feature:rect(document.querySelector('.feature')),map:rect(document.querySelector('.locator')),bottom:rect(document.querySelector('.bottom')),footer:document.querySelector('footer').textContent,footerFill:getComputedStyle(document.querySelector('footer')).backgroundColor,utc:document.querySelector('.utc').textContent,coastPaths:document.querySelectorAll('[data-subject="natural-earth-coastline"] path').length,leaders:document.querySelectorAll('.map-leader').length,pins:mapPins,dots:mapDots,orbit:document.querySelector('.orbit-label').textContent,texturePanels:document.querySelectorAll('.scene feTurbulence').length,faces:[...document.fonts].map(f=>({family:f.family,weight:f.weight,style:f.style,status:f.status}))};
+  const grid=getComputedStyle(document.querySelector('.briefs')),columnXs=[...new Set(briefs.map(row=>row.box.x))].sort((a,b)=>a-b);
+  return {geometry:auditPoster(),cards,briefs,date:document.querySelector('h1').textContent.replace(/\s+/g,' ').trim(),paper:getComputedStyle(document.body).backgroundColor,rule:getComputedStyle(document.querySelector('.brief')).borderBottomWidth,leadColumns:getComputedStyle(document.querySelector('.leads')).gridTemplateColumns.split(' ').length,mediumColumns:getComputedStyle(document.querySelector('.supports')).gridTemplateColumns.split(' ').length,briefColumns:grid.gridTemplateColumns.split(' ').length,briefColumnGap:parseFloat(grid.columnGap),briefRowGap:parseFloat(grid.rowGap),briefCounts:columnXs.map(x=>briefs.filter(row=>row.box.x===x).length),feature:rect(document.querySelector('.feature')),map:rect(document.querySelector('.locator')),bottom:rect(document.querySelector('.bottom')),footer:document.querySelector('footer').textContent,footerFill:getComputedStyle(document.querySelector('footer')).backgroundColor,utc:document.querySelector('.utc').textContent,coastPaths:document.querySelectorAll('[data-subject="natural-earth-coastline"] path').length,leaders:document.querySelectorAll('.map-leader').length,pins:mapPins,dots:mapDots,orbit:document.querySelector('.orbit-label').textContent,mapLabels:[...document.querySelectorAll('.locator svg text')].map(el=>({text:el.textContent,x:el.getAttribute('x'),y:el.getAttribute('y'),cx:el.previousElementSibling.getAttribute('cx'),cy:el.previousElementSibling.getAttribute('cy'),baseline:el.getAttribute('dominant-baseline')})),texturePanels:document.querySelectorAll('.scene feTurbulence').length,faces:[...document.fonts].map(f=>({family:f.family,weight:f.weight,style:f.style,status:f.status}))};
 }''')
         page.screenshot(path=str(EVIDENCE / 'broadsheet-verified-2048.png'), animations='disabled')
         controls = {}
         probes = {
             'wrapped_headline': '.brief strong{max-width:100px!important;white-space:normal!important}',
             'oversized_headline': '.brief strong{font-size:150px!important}',
-            'tiny_row': '.briefs{grid-template-rows:repeat(22,20px)!important}',
+            'tiny_row': '.briefs{grid-template-rows:repeat(11,20px)!important}',
             'shadow_regression': '.story{box-shadow:4px 4px 0 black!important}',
         }
         for name, css in probes.items():
@@ -152,8 +153,9 @@ def quantization_evidence():
     rgb = final.convert('RGB')
     # Compare text-bearing areas against the exact Sharp Lanczos3 baseline, with
     # the same pixel geometry. No smoothing/resizing is applied during this check.
-    regions = {'masthead': (16, 12, 1008, 116), 'lead_type': (16, 152, 1008, 360),
-               'briefs': (16, 512, 1008, 969), 'date_check': (16, 978, 1008, 1008)}
+    regions = {'masthead': (16, 12, 1008, 116), 'lead_type': (16, 152, 1008, 346),
+               'supporting_cards': (16, 352, 1008, 597), 'briefs': (16, 603, 1008, 969),
+               'date_check': (16, 978, 1008, 1008)}
     rows = []
     for name, box in regions.items():
         reference = original.crop(box).convert('L')
@@ -205,20 +207,25 @@ def audit(rebuild, sources):
     assert len(evidence['cards']) == 11 and evidence['leadColumns'] == 2 and evidence['mediumColumns'] == 4
     assert [row['type']['size'] for row in evidence['cards'][:3]] == [48,32,32]
     assert all(row['summary'] for row in evidence['cards'][:3])
-    assert all(row['type']['size'] == 28 and row['headlineLines'] <= 2 for row in evidence['cards'][3:])
+    assert all(row['type']['size'] == 26 and row['headlineLines'] <= 2 and row['scene']['h'] == 125 for row in evidence['cards'][3:])
     assert all(row['summary'] is None for row in evidence['cards'][3:])
     assert all(row['statusInScene'] and row['callouts'] == 0 for row in evidence['cards'][3:])
     assert all('EditorialSerif' in row['type']['family'] for row in evidence['cards'])
-    assert evidence['briefColumns'] == 1 and evidence['briefCounts'] == [22]
+    assert evidence['briefColumns'] == 2 and evidence['briefCounts'] == [11, 11]
+    assert evidence['briefColumnGap'] == 36 and evidence['briefRowGap'] == 10
     assert [row['id'] for row in evidence['briefs']] == list(range(12, 34))
-    assert all(row['type']['size'] == 32 and row['sourceType']['size'] == 22 for row in evidence['briefs'])
-    assert all(row[key]['lineHeight'] == 38 for row in evidence['briefs'] for key in ('type', 'sourceType'))
+    assert all(row['type']['size'] == 22 and row['sourceType']['size'] == 22 for row in evidence['briefs'])
+    assert all(row[key]['lineHeight'] == 28 for row in evidence['briefs'] for key in ('type', 'sourceType'))
     assert all(row['headlineLines'] == 1 and not row['boxedStatus'] for row in evidence['briefs'])
-    assert all(row['attribution'] == {'REPORTED':None,'OFFICIAL':'Official','CLAIM':'Claim'}[row['status']] for row in evidence['briefs'])
+    assert all(row['attribution'] == {'REPORTED':'Reported','OFFICIAL':'Official','CLAIM':'Claim'}[row['status']] for row in evidence['briefs'])
     assert evidence['map']['x'] > evidence['cards'][0]['box']['x'] and evidence['map']['y'] == evidence['cards'][0]['box']['y']
     assert evidence['map']['y'] < evidence['bottom']['y'] and evidence['bottom']['w'] == 1984
-    assert all(row['box']['w'] == 1984 for row in evidence['briefs'])
+    assert all(row['box']['w'] == 974 for row in evidence['briefs'])
+    assert [row['box']['x'] for row in evidence['briefs']] == [32] * 11 + [1042] * 11
+    assert evidence['bottom']['y'] - geometry['zones']['.supports']['y'] - geometry['zones']['.supports']['height'] == 12
     assert evidence['coastPaths'] == 119 and evidence['leaders'] == 0 and len(evidence['dots']) == 22
+    assert [row['text'] for row in evidence['mapLabels']] == [str(n) for n in range(1, 12)]
+    assert all(row['x'] == row['cx'] and row['y'] == row['cy'] and row['baseline'] == 'central' for row in evidence['mapLabels'])
     assert 'in orbit' in evidence['orbit'] and 'THE DAY IN UTC' in evidence['utc']
     assert '29 Nov' in evidence['footer'] and '30 Nov' in evidence['footer']
     assert evidence['footerFill'] == 'rgb(242, 223, 217)' and evidence['texturePanels'] == 11
