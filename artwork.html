@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World news: Saturday 28 November 2026</title>
 <style>
+@font-face{font-family:"Anton Editorial";src:url("data:font/ttf;base64,/*DISPLAY_FONT*/") format("truetype");font-style:normal;font-weight:400;font-display:block}
 :root{--paper:#F6F5F0;--ink:#141619;--navy:#0B1F33;--gold:#FFD66B;--muted:#474B50;--white:#FFFFFF}
 *{box-sizing:border-box}
 html,body{margin:0;width:2048px;height:2048px;background:var(--paper);color:var(--ink);font:24px/1.3 Arial,Helvetica,sans-serif}
@@ -26,6 +27,9 @@ header{top:24px;height:286px;display:grid;grid-template-columns:1080px minmax(0,
 .number:nth-child(4){background:#FFFFFF;color:var(--ink)}
 .number b{font-size:61px;line-height:68px;letter-spacing:-0.02em;white-space:nowrap}
 .number span{font-size:24px;line-height:30px;font-weight:700}
+.number-display b,.number-display strong{font-family:"Anton Editorial",sans-serif;font-weight:400;font-synthesis:none;letter-spacing:-0.02em}
+.number-display b{font-size:64px;line-height:56px}
+.number-display strong{display:block;font-size:40px;line-height:42px}
 .utc{height:78px;display:flex;align-items:center;gap:20px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-size:24px;line-height:30px}
 .utc strong{flex:none;display:flex;align-items:center;justify-content:center;width:72px;height:38px;background:var(--ink);color:var(--white);border-radius:20px}
 .utc span{min-width:0}.utc b{display:block;font-size:26px;line-height:30px}
@@ -36,11 +40,14 @@ header{top:24px;height:286px;display:grid;grid-template-columns:1080px minmax(0,
 .scene-label{position:absolute;top:17px;left:24px;right:24px;display:flex;align-items:center;gap:12px;font-size:24px;line-height:32px;font-weight:700;white-space:nowrap}
 .story-number{--slop-allow:redundant-border;display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border:2px solid #FFFFFF;border-radius:20px;background:var(--number-color);color:var(--white);font-size:26px;line-height:32px;font-weight:700}
 .scene svg{position:absolute;display:block;left:16px;bottom:8px;width:45%;height:72%;overflow:visible}
-.callout{position:absolute;right:26px;bottom:26px;display:flex;flex-direction:column;align-items:flex-end;color:var(--gold);font-size:76px;line-height:80px;font-weight:900;letter-spacing:-0.02em;white-space:nowrap}
-.callout small{font-size:28px;line-height:34px;letter-spacing:0;color:var(--white)}
+.callout{position:absolute;right:26px;bottom:26px;display:flex;flex-direction:column;align-items:flex-end;color:var(--gold);font-family:"Anton Editorial",sans-serif;font-size:76px;line-height:1;font-weight:400;font-synthesis:none;letter-spacing:-0.02em;white-space:nowrap}
+.callout-metric{flex-direction:row;align-items:baseline;gap:12px}
+.metric-value{display:block}
+.callout .metric-label{font-size:70px;line-height:1;letter-spacing:-0.02em;color:inherit}
+.story[data-story="3"] .metric-label{color:var(--white)}
 .hero .scene{height:264px}
 .hero .scene svg{width:47%;height:180px;bottom:10px}
-.hero .callout{bottom:48px;font-size:84px;line-height:90px}
+.hero .callout{bottom:48px;font-size:112px;line-height:1}
 .hero h2{max-width:690px}
 .hero .detail{font-size:36px;line-height:44px;max-width:740px}
 .body{padding:22px 24px;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
@@ -53,9 +60,10 @@ h2{font-size:52px;line-height:56px;font-weight:800;letter-spacing:-0.02em}
 .highlight{flex-direction:row}
 .highlight .scene{width:38%;height:100%;border-radius:13px 0 0 13px}
 .highlight .scene-label{left:18px;right:12px;gap:10px}
-.highlight .scene svg{left:20px;bottom:66px;width:83%;height:142px}
-.highlight .callout{left:20px;right:20px;bottom:16px;align-items:flex-start;font-size:57px;line-height:59px;letter-spacing:-0.02em}
-.highlight .callout small{position:absolute;left:208px;bottom:4px;font-size:25px;line-height:30px}
+.highlight .scene svg{left:20px;bottom:96px;width:83%;height:142px}
+.highlight .callout{left:20px;right:20px;bottom:16px;align-items:flex-start;font-size:80px;line-height:1;letter-spacing:-0.02em}
+.highlight .callout-metric{flex-direction:row;align-items:baseline;gap:10px}
+.highlight .callout .metric-label{font-size:50px}
 .highlight h2{font-size:38px;line-height:43px;letter-spacing:-.6px}
 .highlight .detail{font-size:30px;line-height:36px;margin-top:10px}
 .highlight .body{padding:22px 24px}
@@ -63,7 +71,7 @@ h2{font-size:52px;line-height:56px;font-weight:800;letter-spacing:-0.02em}
 .supports .scene{height:90px}
 .supports .scene-label{left:20px;right:auto;top:12px}
 .supports .scene svg{left:69px;bottom:3px;width:140px;height:82px}
-.supports .callout{right:24px;bottom:23px;font-size:43px;line-height:46px;letter-spacing:-0.02em}
+.supports .callout{right:24px;bottom:22px;font-size:48px;line-height:1;letter-spacing:-0.02em}
 .supports .body{padding:10px 24px 12px;justify-content:space-between}
 .supports h2{font-size:42px;line-height:46px;letter-spacing:-.35px}
 .supports .byline{margin-top:0}
@@ -98,6 +106,7 @@ footer{top:1960px;height:72px;display:grid;grid-template-columns:55fr 45fr;gap:2
 <main id="poster"></main>
 <script>
 const data = /*NEWS_DATA*/null;
+const landData = /*WORLD_LAND*/null;
 const palette={"North America":"#355D7C","Latin America":"#8D5831","Europe":"#A83F30","West Asia":"#8B3E62","Africa":"#606328","South Asia":"#98610B","Southeast Asia":"#27684F","East Asia":"#386F8B","Oceania":"#4D6633","Space":"#605775"};
 const labels={"North America":"N. America","Latin America":"Latin Am.","Europe":"Europe","West Asia":"West Asia","Africa":"Africa","South Asia":"S. Asia","Southeast Asia":"SE Asia","East Asia":"E. Asia","Oceania":"Oceania","Space":"Space"};
 const sceneColors={1:'#073E32',2:'#4A1722',3:'#0B1F33',4:'#182C42',5:'#273A38',6:'#402636',7:'#232B35',8:'#3C2539',9:'#073E42'};
@@ -106,42 +115,203 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const status=word=>`<span class="status ${word.toLowerCase()}">${word}</span>`;
 const number=item=>`<span class="story-number" style="--number-color:${palette[item.region]}">${String(item.id).padStart(2,'0')}</span>`;
 const svg=body=>`<svg viewBox="0 0 240 160" role="img" aria-label="Original editorial vector illustration">${body}</svg>`;
+function countrySilhouette(bounds,frame,fill){
+ const[west,south,east,north]=bounds,[left,top,width,height]=frame;
+ const polygons=landData.polygons.filter(polygon=>polygon[0].every(([lon,lat])=>lon>=west&&lon<=east&&lat>=south&&lat<=north));
+ if(!polygons.length)throw new Error('Geographic silhouette is missing from the land asset');
+ const points=polygons.flatMap(polygon=>polygon[0]),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+ const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scale=Math.min(width/(maxX-minX),height/(maxY-minY));
+ const offsetX=left+(width-(maxX-minX)*scale)/2,offsetY=top+(height-(maxY-minY)*scale)/2;
+ return polygons.map(polygon=>`<path fill="${fill}" fill-rule="evenodd" d="${polygon.map(ring=>ring.map(([lon,lat],index)=>`${index?'L':'M'}${(offsetX+(lon-minX)*scale).toFixed(2)} ${(offsetY+(maxY-lat)*scale).toFixed(2)}`).join('')+'Z').join('')}"/>`).join('');
+}
 const scenes={
- wedding:svg('<path d="M9 94 105 32l99 62M27 83v64m160-64v64" fill="none" stroke="#EAF1D8" stroke-width="7"/><path d="M24 83q81 39 164 0" fill="none" stroke="#FFD66B" stroke-width="4"/><path d="M22 153h173" stroke="#7FA895" stroke-width="5"/><circle cx="82" cy="111" r="10" fill="#EAF1D8"/><path d="M82 121v31" stroke="#EAF1D8" stroke-width="13"/><circle cx="123" cy="111" r="10" fill="#EAF1D8"/><path d="m123 120 17 31h-34Z" fill="#EAF1D8"/><path d="m142 20 60-15 26 13-27 8-18 20-5-18-36 3Z" fill="#FFD66B"/><path d="m204 39 8 12m4 8 8 12m-18-7 20-8" stroke="#FFD66B" stroke-width="4"/>'),
- school:svg('<path d="m13 67 88-46 90 46Z" fill="#FFCBAD"/><path d="M26 69h153v83H26Z" fill="#FFF0D7"/><path d="M43 83h25v25H43Zm43 0h25v25H86Zm43 0h25v25h-25Z" fill="#4A1722"/><path d="M86 122h26v30H86Z" fill="#C27B61"/><path d="M178 113h40l16 18v21h-56Z" fill="#FFF0D7"/><path d="M196 118v23m-11-11h23" stroke="#A93038" stroke-width="5"/><circle cx="188" cy="152" r="7" fill="#141619"/><circle cx="224" cy="152" r="7" fill="#141619"/><path d="m10 14 9 17m15-24 5 15" stroke="#FFD66B" stroke-width="4"/>'),
- drones:svg('<path d="M8 112h35v41H8Zm42-28h40v69H50Zm49 41h29v28H99Zm80-18h36v46h-36Z" fill="#49677D"/><path d="M0 155h240" stroke="#9AB4C5" stroke-width="4"/><path d="m22 56 54-27 56 27-49-8-7 25-10-25Z" fill="#F7EED9"/><path d="m104 100 43-22 45 22-39-6-6 20-8-20Z" fill="#FFD66B"/><path d="m145 40 37-19 39 19-34-5-5 18-7-18Z" fill="#F7EED9"/>'),
- parliament:svg('<path d="m21 49 98-41 100 41Z" fill="#FFD66B"/><path d="M29 58h182v15H29Zm0 72h182v17H29Z" fill="#F6F5F0"/><path d="M47 73v57m47-57v57m48-57v57m48-57v57" stroke="#F6F5F0" stroke-width="16"/><path d="M17 153h204" stroke="#FFD66B" stroke-width="7"/>'),
- ballot:svg('<path d="M35 72h171v80H35Z" fill="#F7EED9"/><path d="M63 84h115" stroke="#141619" stroke-width="8"/><path d="m81 7 80 14-10 76-81-15Z" fill="#FFFFFF"/><path d="m90 47 18 20 36-33" fill="none" stroke="#145A32" stroke-width="10"/><path d="M49 147h142" stroke="#D8B866" stroke-width="6"/>'),
- memorial:svg('<path d="M31 6h7v146" stroke="#F6F5F0" stroke-width="5"/><path d="M41 43h112v64H41Z" fill="#FFFFFF"/><path d="M41 43h112v18H41Z" fill="#D16A67"/><path d="M41 89h112v18H41Z" fill="#6390AF"/><path d="m41 43 48 32-48 32 59-32Z" fill="#55957F"/><path d="M192 54c-42 24-42 68 0 92 44-24 43-68 0-92Z" fill="none" stroke="#FFD66B" stroke-width="10"/><path d="M192 67v65" stroke="#FFD66B" stroke-width="3"/>'),
- parade:svg('<path d="M37 122h167v24H37Z" fill="#FFF1D9"/><circle cx="70" cy="148" r="10" fill="#8CA7B7"/><circle cx="172" cy="148" r="10" fill="#8CA7B7"/><ellipse cx="48" cy="42" rx="28" ry="34" fill="#FFD66B"/><ellipse cx="119" cy="34" rx="28" ry="33" fill="#F1A98A"/><ellipse cx="191" cy="43" rx="28" ry="34" fill="#98CCD3"/><path d="m48 77 45 45m26-55v55m72-45-44 45" stroke="#FFF1D9" stroke-width="3"/>'),
- flood:svg('<path d="m17 92 48-39 48 39v55H17Z" fill="#F6F5F0"/><path d="m133 73 39-32 40 32v62h-79Z" fill="#B4DBCF"/><path d="M58 113h18v34H58Z" fill="#073E42"/><path d="m29 7-9 21m96-17-9 21m99-22-9 21" stroke="#FFD66B" stroke-width="6"/><path d="M0 126q30-16 60 0t60 0 60 0 60 0M0 149q30-16 60 0t60 0 60 0 60 0" fill="none" stroke="#71CDD7" stroke-width="8"/>')
+ wedding:svg(`
+  <g data-subject="layered-smoke">
+   <path d="M115 99c-23-13-30-29-17-41-15-17-9-33 9-35-4-20 20-26 30-12 23-8 39 10 28 28 23 8 28 28 10 41l12 24Z" fill="#386657"/>
+   <path d="M137 102c-19-14-18-30-6-39-14-10-12-24 2-29-4-14 12-21 22-12 16-3 24 10 15 22 17 7 21 19 10 30l6 29Z" fill="#698578"/>
+   <path d="M152 99c-9-13-8-24 1-30-9-9-6-19 5-20 12-5 22 6 15 17 9 10 6 24-1 34Z" fill="#A2B3A4"/>
+  </g>
+  <g data-subject="decorated-banquet-tent">
+   <path d="M12 89 85 40l81 49Z" fill="#F2E8CD"/>
+   <path d="m85 40 22 49h30ZM85 40 37 89h25Z" fill="#C4B77F"/>
+   <path d="M19 89h140v13H19Z" fill="#FFD66B"/>
+   <path d="M26 98v52m126-52v52" stroke="#F2E8CD" stroke-width="7"/>
+   <path d="m22 99 12 13 12-13 12 13 12-13 12 13 12-13 12 13 12-13 12 13 12-13" fill="#F2E8CD"/>
+   <path d="M32 116q54 16 111 0" fill="none" stroke="#FFD66B" stroke-width="3"/>
+   <path d="M34 148h110" stroke="#7DA08E" stroke-width="5"/>
+   <circle cx="68" cy="130" r="8" fill="#F2E8CD"/><path d="M68 138v15" stroke="#F2E8CD" stroke-width="10"/>
+   <circle cx="104" cy="130" r="8" fill="#F2E8CD"/><path d="m104 137 13 17H91Z" fill="#F2E8CD"/>
+   <path d="M78 144h19" stroke="#FFD66B" stroke-width="3"/>
+  </g>
+  <g data-subject="delta-wing-fighter">
+   <path d="m153 28 73-18-28 24 2 17-12-9-25 6 10-15Z" fill="#FFD66B"/>
+   <path d="m173 33 38-17-22 22" fill="#FFF2C9"/>
+   <path d="m190 23 13-3" stroke="#284D43" stroke-width="4"/>
+  </g>`),
+ school:svg(`
+  <g data-subject="two-storey-school">
+   <path d="M14 47 82 13l76 34Z" fill="#D7A28D"/>
+   <path d="M19 49h137v97H19Z" fill="#FFF0D7"/>
+   <path d="M143 49h13v97h-13Z" fill="#BC8E78"/>
+   <path d="M17 91h140" stroke="#BF9A76" stroke-width="6"/>
+   <path d="M32 59h19v21H32Zm32 0h19v21H64Zm32 0h19v21H96Zm32 0h13v21h-13Z" fill="#4A1722"/>
+   <path d="M32 105h19v21H32Zm32 0h19v21H64Zm64 0h13v21h-13Z" fill="#4A1722"/>
+   <path d="M94 108h23v38H94Z" fill="#946750"/>
+   <path d="M10 150h148" stroke="#D7A28D" stroke-width="6"/>
+   <path d="M82 19v15" stroke="#FFF0D7" stroke-width="3"/>
+  </g>
+  <g data-subject="medical-ambulance">
+   <path d="M144 106h56l24 20v22h-80Z" fill="#F8F5EA"/>
+   <path d="m200 112 16 15h-16Z" fill="#5F8996"/>
+   <path d="M146 134h76" stroke="#C13E40" stroke-width="6"/>
+   <path d="M172 112v20m-10-10h20" stroke="#C13E40" stroke-width="6"/>
+   <path d="M164 102h18v5h-18Z" fill="#C13E40"/>
+   <circle cx="160" cy="148" r="9" fill="#18232A"/><circle cx="210" cy="148" r="9" fill="#18232A"/>
+   <circle cx="160" cy="148" r="4" fill="#BAC8C8"/><circle cx="210" cy="148" r="4" fill="#BAC8C8"/>
+  </g>`),
+ drones:svg(`
+  <g data-subject="radar-arcs" fill="none" stroke="#527C91" stroke-width="3">
+   <path d="M12 141a113 113 0 0 1 216 0"/>
+   <path d="M41 143a82 82 0 0 1 158 0"/>
+   <path d="M72 145a50 50 0 0 1 96 0"/>
+  </g>
+  <path d="M12 131h24v23H12Zm31-17h24v40H43Zm34 15h23v25H77Zm103-16h24v41h-24Zm31 14h17v27h-17Z" fill="#35556B"/>
+  <g data-subject="delta-drone-formation">
+   <path d="m15 54 48-24 50 24-41-7-9 23-9-23Z" fill="#F6F0DB"/>
+   <path d="m115 31 37-19 40 19-33-5-7 19-7-19Z" fill="#C5DADE"/>
+   <path d="m128 83 39-20 42 20-34-5-8 20-7-20Z" fill="#FFD66B"/>
+   <path d="m70 106 29-15 31 15-24-4-7 15-5-15Z" fill="#E4EEE8"/>
+  </g>
+  <g data-subject="air-interception">
+   <path d="m204 53 4 15 15-4-9 13 12 9-16-1-3 16-6-15-15 5 10-13-12-10 16 2Z" fill="#FFD66B"/>
+   <circle cx="205" cy="78" r="5" fill="#FFFFFF"/>
+   <path d="m142 148 52-57m-27 59 32-53" fill="none" stroke="#E3EDDF" stroke-width="3"/>
+  </g>`),
+ parliament:svg(`
+  <g data-subject="knesset-building">
+   <path d="M12 51h171v15H12Z" fill="#FFF0D7"/>
+   <path d="M20 67h155v65H20Z" fill="#879592"/>
+   <path d="M25 67v65m23-65v65m23-65v65m23-65v65m23-65v65m23-65v65m23-65v65" stroke="#F3E6C7" stroke-width="10"/>
+   <path d="M11 136h174v9H11Zm-5 13h184v7H6Z" fill="#CFBA89"/>
+   <path d="M76 43h44v8H76Z" fill="#FFD66B"/>
+   <path d="M97 17v26" stroke="#E7EBDD" stroke-width="3"/>
+   <path d="M99 18h29v17H99Z" fill="#E7EBDD"/><path d="M100 22h27m-27 9h27" stroke="#5B839E" stroke-width="3"/>
+  </g>
+  <g data-subject="microphone-podium">
+   <path d="m162 103 60-9-5 60h-49Z" fill="#FFD66B"/>
+   <path d="m162 103 60-9v10l-60 9Z" fill="#FFF0D7"/>
+   <path d="M184 100V79l-12-8m29 25V75l12-8" fill="none" stroke="#F1EBD8" stroke-width="4"/>
+   <path d="m168 69 10 6m30-5 10-6" stroke="#FFD66B" stroke-width="6" stroke-linecap="round"/>
+   <path d="M187 126h11v15h-11Z" fill="#182C42"/>
+  </g>`),
+ taiwan:svg(`
+  <g data-subject="taiwan-island">
+   ${countrySilhouette([119,21,123,26],[150,9,74,142],'#FFD66B')}
+  </g>
+  <g data-subject="ballot-paper-entering-box">
+   <path d="m16 88 42-20 80 18-36 20Z" fill="#C8D7CF"/>
+   <path d="M16 88h102v64H16Z" fill="#F7F0DD"/>
+   <path d="m118 88 20-2v56l-20 10Z" fill="#A3BBB2"/>
+   <path d="M34 92h67" stroke="#273A38" stroke-width="7"/>
+   <path d="m48 16 61 11-9 66-62-11Z" fill="#FFFFFF"/>
+   <path d="m59 35 30 5m-32 9 29 5m-31 9 29 5" stroke="#78948B" stroke-width="5"/>
+   <path d="M41 100h62" stroke="#D9C894" stroke-width="3"/>
+  </g>`),
+ australia:svg(`
+  <g data-subject="australia-continent">
+   ${countrySilhouette([110,-45,155,-10],[130,17,104,128],'#D4DFD1')}
+  </g>
+  <g data-subject="ballot-paper-entering-box">
+   <path d="m12 88 32-19 83 17-24 19Z" fill="#CDBB98"/>
+   <path d="M12 88h98v64H12Z" fill="#F7F0DD"/>
+   <path d="m110 88 17-2v54l-17 12Z" fill="#AA9877"/>
+   <path d="M28 92h65" stroke="#402636" stroke-width="7"/>
+   <path d="m44 17 58 10-9 64-59-10Z" fill="#FFD66B"/>
+   <path d="m54 36 29 5m-31 9 29 5m-31 9 29 5" stroke="#8C6A47" stroke-width="5"/>
+   <path d="M36 105h58" stroke="#D9C894" stroke-width="3"/>
+  </g>`),
+ memorial:svg(`
+  <g data-subject="saluting-honour-guard" fill="#DCE5DF">
+   <path d="m21 49 13-10 15 10-3 5H23Z"/>
+   <circle cx="35" cy="63" r="10"/>
+   <path d="m25 74 21 1 8 47-8 30H32l-6-29-7-23Z"/>
+   <path d="m45 82 19-19-17-9" fill="none" stroke="#DCE5DF" stroke-width="7" stroke-linejoin="round"/>
+   <path d="M26 100h21" fill="none" stroke="#FFD66B" stroke-width="4"/>
+  </g>
+  <g data-subject="state-coffin-south-african-flag">
+   <path d="m73 107 108-24 48 28-107 28Z" fill="#F2E9CF"/>
+   <path d="m73 107 49 32v15l-49-32Z" fill="#71877E"/>
+   <path d="m122 139 107-28v15l-107 28Z" fill="#B99C59"/>
+   <path d="m80 107 100-22 39 23-98 25Z" fill="#FFFFFF"/>
+   <path d="m80 107 100-22 15 9-98 24Z" fill="#C85450"/>
+   <path d="m104 122 98-24 17 10-98 25Z" fill="#4B78A1"/>
+   <path d="m80 107 54 3 62-16 10 7-64 17-21 15-11-7 18-12-39 1Z" fill="#3E9170"/>
+   <path d="m80 107 37 5-18 11Z" fill="#FFD66B"/>
+   <path d="m83 108 25 5-12 6Z" fill="#141619"/>
+   <path d="m137 145 14-4m28-7 14-4" stroke="#FFD66B" stroke-width="4"/>
+  </g>`),
+ parade:svg(`
+  <g data-subject="manhattan-skyline">
+   <path d="M8 82h22v71H8Zm26-27h26v98H34Zm28 47h19v51H62Zm113-22h24v73h-24Zm28-45h26v118h-26Z" fill="#8DA9B2"/>
+   <path d="M44 32h6v23h-6Zm167-18h8v21h-8Z" fill="#C3D2CC"/>
+   <path d="M41 66h12v7H41Zm0 18h12v7H41Zm0 18h12v7H41Zm169-52h12v8h-12Zm0 20h12v8h-12Zm0 20h12v8h-12Z" fill="#E9E6CF"/>
+  </g>
+  <g data-subject="giant-parade-balloons">
+   <path d="M105 18c12-14 31-9 31 5 19-5 29 8 20 22 20 7 18 27 1 32 5 18-11 30-26 22-11 19-31 14-35-4-20 5-31-9-21-25-19-13-10-31 8-31-4-15 8-25 22-21Z" fill="#FFD66B"/>
+   <path d="M106 26c-12 8-18 21-16 39" fill="none" stroke="#FFF0BF" stroke-width="8" stroke-linecap="round"/>
+   <ellipse cx="173" cy="36" rx="18" ry="25" fill="#EB9D84"/>
+   <path d="m125 104-6 35m54-78-35 78" fill="none" stroke="#EEE7D5" stroke-width="2"/>
+   <path d="M91 139h63v13H91Z" fill="#F3E8D0"/>
+   <circle cx="104" cy="152" r="5" fill="#B2C9C9"/><circle cx="143" cy="152" r="5" fill="#B2C9C9"/>
+  </g>
+  <g data-subject="weather-delay-rain" stroke="#A9D1D5" stroke-width="3">
+   <path d="m15 16-7 13m53-18-7 13m134 53-7 13m50-75-7 13m-64 91-7 13"/>
+  </g>`),
+ flood:svg(`
+  <g data-subject="rain-clouds">
+   <path d="M17 38c-12-12 1-25 14-21 6-17 29-16 36 0 18-9 34 7 24 22Z" fill="#BBD5D2"/>
+   <path d="M124 30c-10-11 0-23 13-20 8-10 25-6 27 6 16-7 29 4 23 15Z" fill="#7DA8AE"/>
+   <path d="m33 48-7 13m38-13-7 13m81-9-7 13m33-14-7 13" stroke="#8BCFD4" stroke-width="4"/>
+  </g>
+  <g data-subject="submerged-roofs-and-trees">
+   <path d="m13 109 43-36 43 36v34H13Z" fill="#E4DEBF"/>
+   <path d="m9 109 47-39 47 39" fill="none" stroke="#FFF0D0" stroke-width="7"/>
+   <path d="m109 95 31-24 30 24v40h-61Z" fill="#99C4B9"/>
+   <path d="m105 95 35-28 34 28" fill="none" stroke="#DBD8B9" stroke-width="6"/>
+   <path d="M195 71v65m26-44v42" stroke="#C4BA8B" stroke-width="6"/>
+   <path d="m176 91 20-40 21 40Zm24 18 22-33 13 33Z" fill="#BED3A6"/>
+   <path d="M44 111h17v28H44Zm85-10h16v26h-16Z" fill="#14566F"/>
+  </g>
+  <g data-subject="layered-flood-water">
+   <path d="M5 122q19-10 38 0t38 0 38 0 38 0 40 0 38 0v34H5Z" fill="#367E95"/>
+   <path d="M5 138q19-12 38 0t38 0 38 0 38 0 40 0 38 0v18H5Z" fill="#73CDD4"/>
+   <path d="M0 149q30-16 60 0t60 0 60 0 60 0" fill="none" stroke="#71CDD7" stroke-width="8"/>
+  </g>`)
 };
 
 function storyCard(item,variant){
- const callout=item.id===3?'<span>1,246</span><small>CLAIMED</small>':esc(supportCallouts[item.id]||item.callout);
+ const leadCallouts={1:['21','DEAD'],2:['110','HURT'],3:['1,246','CLAIMED']};
+ const metric=leadCallouts[item.id];
+ const callout=metric?`<span class="metric-value">${metric[0]}</span> <small class="metric-label">${metric[1]}</small>`:esc(supportCallouts[item.id]||item.callout);
  const place=variant==='bento'?'':`<span class="place">${esc(item.short_place)}</span>`;
  const fact=variant==='bento'?'':`<p class="detail">${esc(item.fact)}</p>`;
- return `<article class="story ${variant}" data-story="${item.id}" style="--scene:${sceneColors[item.id]}"><div class="scene">${scenes[item.kind]}<div class="scene-label">${number(item)}${place}</div><div class="callout">${callout}</div></div><div class="body"><h2>${esc(item.headline)}</h2>${fact}<div class="byline"><span class="source">${esc(item.source)}</span>${status(item.status)}</div></div></article>`;
+ const sceneKey=item.kind==='ballot'?(item.id===5?'taiwan':'australia'):item.kind;
+ return `<article class="story ${variant}" data-story="${item.id}" style="--scene:${sceneColors[item.id]}"><div class="scene">${scenes[sceneKey]}<div class="scene-label">${number(item)}${place}</div><div class="callout${metric?' callout-metric':''}">${callout}</div></div><div class="body"><h2>${esc(item.headline)}</h2>${fact}<div class="byline"><span class="source">${esc(item.source)}</span>${status(item.status)}</div></div></article>`;
 }
 
 function mapMarkup(items){
- const coasts=[
- [[-168,66],[-154,70],[-140,61],[-130,54],[-125,48],[-123,41],[-117,33],[-110,30],[-106,24],[-98,20],[-90,16],[-83,10],[-78,9],[-79,18],[-83,25],[-80,31],[-75,36],[-67,44],[-58,50],[-62,57],[-76,61],[-89,68],[-108,72],[-130,72],[-146,69]],
- [[-81,12],[-73,10],[-66,8],[-58,4],[-50,-2],[-40,-14],[-45,-24],[-53,-34],[-63,-50],[-69,-55],[-74,-44],[-72,-28],[-77,-14],[-80,1]],
- [[-17,35],[-7,37],[4,36],[14,33],[23,32],[33,26],[36,18],[44,12],[50,1],[43,-13],[35,-27],[28,-34],[19,-34],[12,-23],[9,-7],[1,5],[-10,11],[-16,23]],
- [[-10,36],[-9,43],[-2,48],[5,51],[9,56],[18,62],[29,70],[42,69],[57,66],[77,73],[103,76],[127,70],[146,65],[169,55],[157,49],[143,43],[132,36],[122,27],[116,21],[110,10],[104,3],[99,13],[92,20],[85,22],[80,8],[75,9],[70,22],[61,26],[55,18],[49,13],[43,16],[40,25],[34,30],[29,35],[25,39],[20,37],[16,41],[13,44],[11,39],[7,43],[4,43],[-1,40]],
- [[113,-12],[123,-13],[131,-15],[139,-17],[146,-20],[153,-28],[149,-36],[141,-40],[132,-41],[121,-35],[115,-26]],
- [[-54,59],[-44,61],[-34,70],[-42,78],[-54,80],[-63,72]],
- [[-8,58],[-4,58],[-3,54],[-5,51],[-8,54]],
- [[130,32],[135,34],[140,38],[143,44],[141,40],[137,35]],
- [[96,5],[103,1],[109,-3],[116,-7],[119,-2],[115,2],[108,4],[103,7]]];
- const project=(lon,lat)=>[24+(lon+180)/360*792,18+(78-lat)/138*314];
- let output=coasts.map(points=>`<polygon points="${points.map(p=>project(...p).join(',')).join(' ')}" fill="#D6E2DC"/>`).join('');
- const offsets={1:[-6,34],2:[-16,-15],3:[3,-22],4:[-22,30],5:[32,-8],6:[16,6],7:[6,17],8:[-8,5],9:[-9,17]};
- const mapLabels={1:{text:'Myanmar',x:589,y:240,end:[629,213]},2:{text:'Afghanistan',x:584,y:83,end:[580,82]},3:{text:'Russia',x:539,y:44,end:[535,43]},4:{text:'Israel',x:397,y:203,end:[458,175]},5:{text:'Taiwan',x:744,y:135,end:[741,130]},6:{text:'Victoria',x:693,y:339,end:[746,312]},7:{text:'S. Africa',x:370,y:336,end:[472,311]},8:{text:'New York',x:99,y:88,end:[221,90]},9:{text:'Peru / Ecuador',x:49,y:269,end:[212,242]}};
+ const project=(lon,lat)=>[24+(lon+180)*2.2,16+(85-lat)*2.2];
+ window.mapProjection=project;
+ let output='<g data-subject="graticule" fill="none" stroke="#8DAABF" stroke-opacity=".24" stroke-width="1">';
+ for(let lon=-180;lon<=180;lon+=30){const[x1,y1]=project(lon,85),[x2,y2]=project(lon,-60);output+=`<path d="M${x1} ${y1}L${x2} ${y2}"/>`;}
+ for(let lat=-60;lat<=60;lat+=30){const[x1,y1]=project(-180,lat),[x2,y2]=project(180,lat);output+=`<path d="M${x1} ${y1}L${x2} ${y2}"/>`;}
+ output+='</g><g data-subject="natural-earth-coastline" fill="#D6E2DC" stroke="#AABDB8" stroke-width=".65" stroke-linejoin="round">';
+ for(const polygon of landData.polygons){const path=polygon.map(ring=>ring.map((point,index)=>{const[x,y]=project(...point);return`${index?'L':'M'}${x.toFixed(2)} ${y.toFixed(2)}`;}).join('')+'Z').join('');output+=`<path fill-rule="evenodd" d="${path}"/>`;}
+ output+='</g>';
+ const mapLabels={1:{text:'Myanmar',x:602,y:217,end:[630,189]},2:{text:'Afghanistan',x:548,y:65,end:[592,80]},3:{text:'Russia',x:400,y:44,end:[493,50]},4:{text:'Israel',x:414,y:196,end:[479,166]},5:{text:'Taiwan',x:715,y:133,end:[712,140]},6:{text:'Victoria',x:691,y:339,end:[738,312]},7:{text:'S. Africa',x:364,y:333,end:[465,305]},8:{text:'New York',x:96,y:93,end:[229,96]},9:{text:'Peru / Ecuador',x:49,y:265,end:[220,238]}};
  const pins=[];
- for(const item of items){const[px,py]=project(item.lon,item.lat),[dx,dy]=offsets[item.id],cx=px+dx,cy=py+dy;
-  pins.push({id:item.id,x:cx,y:cy,r:21});
+ for(const item of items){const[px,py]=project(item.lon,item.lat),cx=px,cy=py;
+  pins.push({id:item.id,x:cx,y:cy,r:21,lon:item.lon,lat:item.lat});
   const label=mapLabels[item.id];
   output+=`<path d="M${px} ${py}L${cx} ${cy}L${label.end[0]} ${label.end[1]}" fill="none" stroke="#FFD66B" stroke-width="2"/><circle cx="${px}" cy="${py}" r="4" fill="#FFD66B"/><circle cx="${cx}" cy="${cy}" r="21" fill="${palette[item.region]}" stroke="#FFFFFF" stroke-width="2"/><text x="${cx}" y="${cy+10}" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#FFFFFF">${item.id}</text><text class="map-place" x="${label.x}" y="${label.y}" font-family="Arial" font-size="28" font-weight="700" fill="#FFFFFF">${esc(label.text)}</text>`;
  }
@@ -153,7 +323,7 @@ function build(){
  const counts={};for(const item of data.stories)counts[item.region]=(counts[item.region]||0)+1;
  const chips=Object.keys(palette).map(region=>`<span class="region" data-region="${esc(region)}" data-count="${counts[region]||0}" style="background:${palette[region]}"><span>${labels[region]}</span><b>${counts[region]||0}</b></span>`).join('');
  const metrics=[['21','DEAD','Myanmar · report'],['110','HURT','Afghan ministry'],['1,246','DRONES','Russian claim'],['M6.7','QUAKE','Kamchatka']];
- const numbers=metrics.map(n=>`<div class="number"><b>${n[0]}</b><span>${n[1]}<br>${n[2]}</span></div>`).join('');
+ const numbers=metrics.map((n,index)=>`<div class="number${index<3?' number-display':''}"><b>${n[0]}</b><span>${index<3?`<strong>${n[1]}</strong>`:`${n[1]}<br>`}${n[2]}</span></div>`).join('');
  const timeline=data.timeline.map(n=>`<span><b>${n.time}</b>${esc(n.label)}</span>`).join('');
  const briefs=data.stories.slice(9).map(item=>`<article class="brief" data-story="${item.id}">${number(item)}<strong>${esc(item.headline)}</strong><span class="brief-meta"><span class="cite">${esc(item.source)}</span>${status(item.status)}</span></article>`).join('');
  document.getElementById('poster').innerHTML=`<header><div class="identity"><h1 class="date">28 NOV 2026</h1><p class="subtitle">Saturday · World News Digest</p><p class="scope">16 stories · 10 regions · 15 fields · 9 illustrated reports</p><div class="regions">${chips}</div></div><div class="dashboard"><div class="numbers">${numbers}</div><div class="utc"><strong>UTC</strong>${timeline}<span><b>28 NOV</b>Saturday's events</span></div></div></header>

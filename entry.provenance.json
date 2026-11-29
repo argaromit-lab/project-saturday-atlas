@@ -1,6 +1,6 @@
 {
   "artifact": "entry.png",
-  "origin": "Original authored HTML, CSS and SVG rendered with local story data; no generated or sourced raster artwork.",
+  "origin": "Original authored HTML, CSS and layered SVG with local story data and attributed Natural Earth coastline coordinates; no generated or sourced raster artwork.",
   "direction": "User-requested Modern Bento Editorial for Saturday 28 November 2026.",
   "canvas": [
     2048,
@@ -11,10 +11,14 @@
     1024
   ],
   "downsample": "Pillow Lanczos3, RGB PNG",
-  "image_sha256": "7eac1d4ab697ac35f3fed87f7ef35f3aa7accaad787a5530a4460050a7aa4df0",
+  "image_sha256": "6b501a422c7054d1e67864ff3658a1aca721f4809a7d10dd2fa10156c53851f9",
   "source_sha256": {
-    "artwork.html": "8c52e0f4284826db4627f27ff63ec137dd6160d6a5c3017310e95f59dad7bed2",
+    "artwork.html": "85b196526c4d2d6a81fd5a50dead0ff14689c57345db752f6e1337e418852af3",
     "stories.json": "05f5a2867824d98dd5091b9988bb390a7fbddc90165ed9a082ce3e5abbd8702a",
-    "render.py": "d4bd9d406ec8374a21eb59087990600ff1efae57488c3e4bcd0b5609806defb1"
+    "render.py": "3b5d36c1d1c2553b743bf6599450a972445b8dd2b586cc794cead94ff62bf387",
+    "world-land.json": "0e728f222eb737b5f319df26a87b8d56ef3f9de3dfd422f11bdccf2fb10ac2c3",
+    "prepare_map.py": "469e6abd8efe3f91d1c82e2a26665b52dd593eae42dc0daee2153c4cfc88424d",
+    "assets/fonts/Anton-Regular.ttf": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+    "assets/fonts/OFL-Anton.txt": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4"
   }
 }

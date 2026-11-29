@@ -1,5 +1,6 @@
 """Render the authored poster in Chromium at 2048 px, then reduce with Lanczos3."""
 
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -17,7 +18,12 @@ def render():
     EVIDENCE.mkdir(exist_ok=True)
     data = json.loads((ROOT / "stories.json").read_text(encoding="utf-8"))
     template = (ROOT / "artwork.html").read_text(encoding="utf-8")
+    font = (ROOT / "assets/fonts/Anton-Regular.ttf").read_bytes()
+    if font[:4] != b"\x00\x01\x00\x00" or "/*DISPLAY_FONT*/" not in template:
+        raise RuntimeError("The local Anton font or its template marker is invalid")
+    template = template.replace("/*DISPLAY_FONT*/", base64.b64encode(font).decode("ascii"))
     document = template.replace("/*NEWS_DATA*/null", json.dumps(data, ensure_ascii=False))
+    document = document.replace("/*WORLD_LAND*/null", (ROOT / "world-land.json").read_text(encoding="utf-8"))
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 2048, "height": 2048}, device_scale_factor=1)
@@ -27,7 +33,12 @@ def render():
         page.route("**/*", lambda route: route.abort())
         page.set_content(document, wait_until="load")
         page.evaluate("document.fonts.ready")
+        display_font_loaded = page.evaluate('''() => [...document.fonts].some(
+            face => face.family === 'Anton Editorial' && face.status === 'loaded')''')
+        if not display_font_loaded:
+            raise RuntimeError("The local Anton display font did not load")
         audit = page.evaluate("auditPoster()")
+        audit["display_font_loaded"] = display_font_loaded
         audit["network_requests"] = requests
         audit["runtime_errors"] = errors
         audit["browser"] = browser.version
@@ -50,7 +61,7 @@ def render():
         raise RuntimeError("entry.png must remain below 900 KB")
     provenance = {
         "artifact": "entry.png",
-        "origin": "Original authored HTML, CSS and SVG rendered with local story data; no generated or sourced raster artwork.",
+        "origin": "Original authored HTML, CSS and layered SVG with local story data and attributed Natural Earth coastline coordinates; no generated or sourced raster artwork.",
         "direction": "User-requested Modern Bento Editorial for Saturday 28 November 2026.",
         "canvas": [2048, 2048],
         "output": [1024, 1024],
@@ -58,7 +69,7 @@ def render():
         "image_sha256": hashlib.sha256((ROOT / "entry.png").read_bytes()).hexdigest(),
         "source_sha256": {
             name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
-            for name in ("artwork.html", "stories.json", "render.py")
+            for name in ("artwork.html", "stories.json", "render.py", "world-land.json", "prepare_map.py", "assets/fonts/Anton-Regular.ttf", "assets/fonts/OFL-Anton.txt")
         },
     }
     (ROOT / "entry.provenance.json").write_text(
