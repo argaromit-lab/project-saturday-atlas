@@ -19,7 +19,8 @@ typography:
   year: {fontFamily: "EditorialSerif", fontSize: "110px", fontWeight: 700}
   lead: {fontFamily: "EditorialSerif", fontSize: "38px", lineHeight: "44px", fontWeight: 700}
   supporting: {fontFamily: "EditorialSerif", fontSize: "26px", lineHeight: "32px", fontWeight: 700}
-  brief: {fontFamily: "EditorialSans", fontSize: "21px", lineHeight: "28px"}
+  brief: {fontFamily: "EditorialSans", fontSize: "22px", lineHeight: "28px"}
+  brief-source-status: {fontFamily: "EditorialSans", fontSize: "22px", lineHeight: "28px"}
   source-status: {fontFamily: "EditorialSans", fontSize: "21px", lineHeight: "28px"}
   lead-value: {fontFamily: "DisplayCondensed", fontSize: "96px", lineHeight: "100px", fontWeight: 700}
   lead-descriptor: {fontFamily: "DisplayCondensed", fontSize: "60px", lineHeight: "64px"}
@@ -44,7 +45,7 @@ Warm paper, narrow rules and square illustration panels organize the page. Story
 
 The renderer embeds Playfair Display Bold and Bold Italic as EditorialSerif, Oswald Bold as DisplayCondensed and Inter Regular as EditorialSans. All four faces must load before capture. The centered masthead sets November in maroon italic; report copy is left aligned.
 
-Lead headlines use 38/44px and supporting headlines 26/32px. Brief headlines, outlet names and status words use at least 21/28px. Oswald callout values are 1.6 times their descriptors: 96/60px for leads and 54/33.75px for supporting scenes. These are master-canvas sizes; the final export halves them.
+Lead headlines use 38/44px and supporting headlines 26/32px. Brief headlines, outlet names and status words for reports 12–39 use 22/28px; other source/status labels retain 21/28px. Brief numbering stays at 23/28px. Oswald callout values are 1.6 times their descriptors: 96/60px for leads and 54/33.75px for supporting scenes. These are master-canvas sizes; the final export halves them.
 
 ## Layout
 

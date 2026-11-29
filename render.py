@@ -104,7 +104,7 @@ def render(inspect_only=False, colours=256):
     provenance = {
         "artifact": "entry.png",
         "origin": "Original authored HTML, CSS and layered SVG with local story data and attributed Natural Earth coastline coordinates; no generated or sourced raster artwork.",
-        "direction": "Classic Broadsheet: Playfair masthead and 38/26px headlines, Oswald callouts, 39 dated reports across 10 regions, 11 original scenes, three 21px brief columns, geographic locator and red date check; no offset shadows.",
+        "direction": "Classic Broadsheet: Playfair masthead and 38/26px headlines, Oswald callouts, 39 dated reports across 10 regions, 11 original scenes, three 22px brief columns, geographic locator and red date check; no offset shadows.",
         "canvas": [2048, 2048],
         "output": [1024, 1024],
         "downsample": "Sharp Lanczos3, high-quality indexed PNG without dithering",

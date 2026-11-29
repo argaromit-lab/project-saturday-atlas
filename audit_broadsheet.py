@@ -204,7 +204,7 @@ def audit(rebuild, sources):
     assert all('EditorialSerif' in row['type']['family'] for row in evidence['cards'])
     assert evidence['briefColumns'] == 3 and evidence['briefCounts'] == [10, 9, 9]
     assert [row['id'] for row in evidence['briefs']] == list(range(12, 40))
-    assert all(min(row[key]['size'] for key in ('type', 'sourceType', 'statusType')) >= 21 for row in evidence['briefs'])
+    assert all(row[key]['size'] == 22 for row in evidence['briefs'] for key in ('type', 'sourceType', 'statusType'))
     assert evidence['coastPaths'] == 119 and evidence['leaders'] == 10 and len(evidence['dots']) == 28
     assert 'in orbit' in evidence['orbit'] and 'THE DAY IN UTC' in evidence['utc']
     assert '29 Nov' in evidence['footer'] and '30 Nov' in evidence['footer']
