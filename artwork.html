@@ -14,89 +14,73 @@
 html,body{margin:0;width:2048px;height:2048px;background:var(--paper);color:var(--ink);font:400 23px/1.3 EditorialSans,Arial,sans-serif}
 main{position:relative;width:2048px;height:2048px}
 h1,h2,h3,p{margin:0}
-header,.utc,.feature,.leads,.supports,.bottom,footer{position:absolute;left:32px;right:32px;min-width:0}
-header{top:24px;height:204px;display:flex;flex-direction:column;justify-content:space-between}
-.date{display:flex;align-items:baseline;justify-content:center;gap:24px;height:136px;white-space:nowrap;font-family:EditorialSerif,Georgia,serif;font-weight:700;font-synthesis:none;line-height:136px}
-.date-weekday{font-size:100px}.date-day{font-size:132px}.date-month{font-size:118px;font-style:italic;color:var(--maroon)}.date-year{font-size:110px}
-.edition{display:flex;align-items:center;justify-content:space-between;border-top:3px double var(--ink);padding-top:5px;font-size:24px;line-height:32px}
-.edition strong{font-weight:700;padding-left:2px}.edition span{color:#45463F}
+header,.utc,.leads,.supports,.bottom,footer{position:absolute;left:32px;right:32px;min-width:0}
+header{top:4px;height:166px;display:flex;flex-direction:column;justify-content:space-between}
+.date{display:flex;align-items:baseline;justify-content:center;gap:24px;height:132px;white-space:nowrap;font-family:EditorialSerif,Georgia,serif;font-weight:700;font-synthesis:none;line-height:132px}
+.date-weekday{font-size:92px}.date-day{font-size:135px}.date-month{font-size:105px;font-style:italic;color:var(--maroon)}.date-year{font-size:95px}
 .regions{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:21px;line-height:28px}
 .region{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .region i{display:block;width:9px;height:9px;background:var(--region);border-radius:50%}.region b{font-weight:700}
-.utc{top:244px;height:48px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:28px;font-size:22px;line-height:29px}
-.utc>strong{font-family:DisplayCondensed,Bahnschrift,sans-serif;font-size:26px;white-space:nowrap;color:var(--maroon)}
-.utc>span{display:flex;align-items:baseline;gap:12px;white-space:nowrap}.utc b{font-weight:700}
-.feature{top:304px;height:250px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px}
-.leads{top:566px;height:126px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.story{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.utc{top:178px;height:32px;border-top:3px double var(--ink);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:21px;line-height:28px}
+.utc>strong{font-family:DisplayCondensed,Bahnschrift,sans-serif;font-size:24px;line-height:28px;white-space:nowrap;color:var(--maroon)}
+.utc>span{display:flex;align-items:baseline;gap:10px;white-space:nowrap}.utc b{font-weight:700}
+.leads{top:220px;height:400px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.story{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;border-bottom:1px solid var(--rule)}
 .story+.story:before{content:"";position:absolute;left:-12px;top:0;bottom:0;border-left:1px solid var(--rule)}
-.scene{--slop-allow:gradient-fill;position:relative;flex:none;height:238px;background:linear-gradient(150deg,color-mix(in srgb,var(--scene),white 13%),var(--scene));color:white;overflow:hidden}
-.scene>svg:not(.scene-texture){position:absolute;left:10px;bottom:1px;width:48%;height:81%;overflow:visible}
+.scene{--slop-allow:gradient-fill;position:relative;height:185px;min-height:185px;flex-shrink:0;background:linear-gradient(150deg,color-mix(in srgb,var(--scene),white 13%),var(--scene));color:white;overflow:hidden}
+.scene>svg:not(.scene-texture){position:absolute;left:8px;bottom:10px;width:64%;height:160px;overflow:visible}
 .scene .scene-texture{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none;opacity:.018}
-.scene-label{position:absolute;left:14px;top:10px;display:flex;align-items:center;gap:9px;font-size:23px;line-height:30px;white-space:nowrap}
-.story-number{display:inline-flex;align-items:center;justify-content:center;flex:none;font-family:DisplayCondensed,Bahnschrift,sans-serif;font-size:25px;line-height:30px;font-weight:700}
+.scene-label{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:9px;font-size:21px;line-height:28px;white-space:nowrap}
+.story-number{display:inline-flex;align-items:center;justify-content:center;flex:none;font-family:DisplayCondensed,Bahnschrift,sans-serif;font-size:25px;line-height:28px;font-weight:700}
 .scene .story-number{color:var(--gold)}
-.callout{position:absolute;right:18px;bottom:7px;display:flex;flex-direction:column;align-items:flex-end;font-family:DisplayCondensed,Bahnschrift,sans-serif;font-weight:700;font-synthesis:none;color:#FFF1BA;white-space:nowrap}
+.callout{position:absolute;right:16px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;font-family:DisplayCondensed,Bahnschrift,sans-serif;font-weight:700;font-synthesis:none;color:#FFF1BA;white-space:nowrap}
 .callout b{font-size:96px;line-height:100px;font-weight:700}.callout small{font-size:60px;line-height:64px}
-.body{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;padding:10px 2px 0}
-.story h2{font:700 38px/44px EditorialSerif,Georgia,serif;font-synthesis:none;text-wrap:balance}
-.detail{margin-top:7px;font-size:23px;line-height:30px;color:#353A34}
+.body{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;padding:12px}
+.story h2{font:700 34px/40px EditorialSerif,Georgia,serif;font-synthesis:none;text-wrap:balance}
+.lead h2{min-height:80px}
+.detail{margin-top:8px;font-size:23px;line-height:29px;color:#353A34}
 .byline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;min-height:28px}
 .source,.cite{font-size:21px;line-height:28px;white-space:nowrap}
 .status{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0 6px;font-size:21px;line-height:28px;font-weight:700;color:white;white-space:nowrap}
 .official{background:#145A32}.reported{background:#8E2424}.claim{background:#6E3B1E}
-.hero,.leads .story{flex-direction:row}
-.hero .scene{width:42%;height:100%}
-.hero .scene>svg:not(.scene-texture){width:82%;height:78%;left:0;bottom:0}
-.hero .body{padding:14px 20px}
-.hero h2{font-size:48px;line-height:54px}
-.hero .detail{font-size:27px;line-height:35px;margin-top:12px}
-.leads .scene{width:27%;height:100%}
-.leads .scene>svg:not(.scene-texture){left:0;width:72%;height:74%}
-.leads .scene-label{top:6px;left:10px;font-size:21px;line-height:28px;gap:7px}
-.leads .callout{right:10px;bottom:5px}
-.leads .callout b{font-size:54px;line-height:56px}.leads .callout small{font-size:33.75px;line-height:36px}
-.leads .body{padding:6px 12px}
-.leads h2{font-size:32px;line-height:34px}
-.leads .detail{font-size:21px;line-height:22px;margin-top:0}
-.leads .byline{min-height:24px}.leads .source,.leads .status{line-height:24px}
-.supports{top:704px;height:490px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,239px);gap:12px 24px}
-.supports:before{content:"";position:absolute;left:0;right:0;top:-11px;border-top:1px solid var(--rule)}
+.supports{top:635px;height:715px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,350px);gap:15px 24px}
+.supports:before{content:"";position:absolute;left:0;right:0;top:-8px;border-top:1px solid var(--rule)}
 .supports .story:nth-child(4n+1):before{display:none}
-.supports .story+.story:before{left:-12px}
-.supports .scene{height:125px;min-height:125px;flex-shrink:0}
-.supports .scene>svg:not(.scene-texture){left:0;bottom:12px;width:100%;height:101px;overflow:hidden}
-.supports .scene-label{top:12px;left:auto;right:12px;gap:7px;font-size:21px;line-height:28px}
-.supports .scene .story-number{color:#FFFFFF;font-size:24px;line-height:28px}
-.supports .scene>.status{position:absolute;left:12px;top:12px;font-size:21px;line-height:28px;padding:0 6px}
-.supports .body{padding:12px}
-.supports h2{font-size:26px;line-height:31px;max-width:100%}
-.supports .byline{min-height:28px}.supports .source{font-size:22px;line-height:28px}
-.bottom{top:1206px;height:732px;display:block}
+.supports .scene{height:130px;min-height:130px;flex-shrink:0}
+.supports .scene>svg:not(.scene-texture){left:0;bottom:6px;width:100%;height:118px;overflow:hidden}
+.supports .scene>.scene-panorama{bottom:0;height:130px}
+.supports .scene-label{left:auto;right:12px}
+.supports .scene .story-number{color:#FFFFFF;font-size:24px}
+.supports .scene>.status{position:absolute;left:12px;top:12px}
+.supports .body{padding:14px 12px 12px}
+.supports h2{font-size:25px;line-height:31px;min-height:62px;max-width:340px}
+.context-place{margin-top:4px;font-size:21px;line-height:28px;color:#454B43}
+.supports .detail{margin-top:8px;font-size:21px;line-height:28px;white-space:nowrap}
+.bottom{top:1365px;height:575px;display:grid;grid-template-columns:minmax(0,64fr) minmax(0,36fr);gap:24px}
 .brief-area{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}
 .section-title{font-family:EditorialSerif,Georgia,serif;font-weight:700;font-size:26px;line-height:34px}
-.brief-area>.section-title{height:34px;flex:none;border-top:1px solid var(--rule);padding-top:0}
-.briefs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(11,minmax(0,1fr));grid-auto-flow:column;column-gap:36px;row-gap:10px;width:100%;flex:1;min-width:0;min-height:0}
-.brief{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule);min-width:0;min-height:0;white-space:nowrap}
-.brief .story-number{color:var(--region);width:28px;font-size:22px;line-height:28px}
-.brief strong{flex:none;font-size:22px;line-height:28px;font-weight:700;white-space:nowrap}
-.brief-meta{display:flex;flex:none;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0}
+.brief-area>.section-title{height:34px;flex:none;border-top:1px solid var(--rule)}
+.briefs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--brief-rows),minmax(0,1fr));grid-auto-flow:column;column-gap:24px;row-gap:4px;width:100%;flex:1;min-width:0;min-height:0}
+.briefs:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--rule)}
+.brief{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--rule);min-width:0;min-height:0;white-space:nowrap}
+.brief .story-number{color:var(--region);width:22px;font-size:21px;line-height:28px}
+.brief strong{flex:none;font-size:21px;line-height:28px;font-weight:700;white-space:nowrap}
+.brief-meta{display:flex;flex:none;flex-wrap:nowrap;align-items:center;gap:5px;min-width:0}
 .brief-meta:before{content:"·"}
-.brief .cite,.brief-attribution{font-size:22px;line-height:28px;white-space:nowrap}
+.brief .cite,.brief-attribution{font-size:21px;line-height:28px;white-space:nowrap}
 .brief-attribution{color:var(--maroon);font-weight:700}
 .brief[data-status="REPORTED"] .brief-attribution{color:#52574F;font-weight:400}
 .brief[data-status="OFFICIAL"] .brief-attribution{color:#145A32}
 .brief[data-status="CLAIM"] .brief-attribution{color:#6E3B1E}
-.locator{min-width:0;min-height:0;padding:10px 14px;background:var(--navy);color:#FFFFFF;display:flex;flex-direction:column}
-.locator-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:30px}
-.locator-head .section-title{font-size:24px;line-height:30px}
-.locator-head span{font-size:21px;line-height:28px;color:#E0E6E3}
-.locator svg{display:block;flex:none;width:100%;height:174px}
-.map-note{font-size:21px;line-height:26px;margin-top:auto;color:#E0E6E3;white-space:nowrap}
-
-footer{--slop-allow:redundant-border;top:1956px;height:60px;display:flex;align-items:center;gap:18px;padding:10px 16px;border:1px solid #8E2424;background:#F2DFD9;font-size:22px;line-height:29px}
-footer b{flex:none;font-family:DisplayCondensed,Bahnschrift,sans-serif;font-size:28px;line-height:36px;color:#8E2424}
-footer .certainty{margin-left:auto;white-space:nowrap;font-size:21px;line-height:28px}
+.locator{min-width:0;min-height:0;padding:14px;background:var(--navy);color:#FFFFFF;display:flex;flex-direction:column}
+.locator-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:34px}
+.locator-head .section-title{font-size:28px;line-height:34px}
+.locator-head span{font-size:21px;line-height:28px;color:#E0E6E3;white-space:nowrap}
+.locator>svg{display:block;flex:1;min-height:0;width:100%}
+.map-note{font-size:21px;line-height:28px;margin-top:8px;color:#E0E6E3}
+footer{--slop-allow:redundant-border;top:1955px;height:77px;display:grid;grid-template-columns:max-content 1fr;grid-template-rows:30px 28px;column-gap:18px;row-gap:1px;align-items:center;padding:8px 16px;border:1px solid #8E2424;background:#F2DFD9;font-size:22px;line-height:29px}
+footer>b{font-family:DisplayCondensed,Bahnschrift,sans-serif;font-size:28px;line-height:32px;color:#8E2424}
+footer .certainty{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;white-space:nowrap;font-size:21px;line-height:28px}
 ::selection{background:#FFD66B;color:var(--ink)}
 </style>
 <style id="gesso-text-wrap">h1,h2,h3{text-wrap:balance}p,li,figcaption,blockquote{text-wrap:pretty}</style>
@@ -111,6 +95,9 @@ const palette={"North America":"#355D7C","Latin America":"#8D5831","Europe":"#A8
 const labels={"North America":"N. America","Latin America":"Latin Am.","Europe":"Europe","West Asia":"West Asia","Africa":"Africa","South Asia":"S. Asia","Southeast Asia":"SE Asia","East Asia":"E. Asia","Oceania":"Oceania","Space":"Space"};
 const sceneColors={1:'#236B53',2:'#994638',3:'#245C7C',4:'#38647D',5:'#396F59',6:'#81546B',7:'#586659',8:'#74527A',9:'#207788',10:'#3C6475',11:'#405D84'};
 const callouts={1:['21','DEAD'],2:['110','HURT'],3:['1,246','CLAIMED'],4:['PM','OFFER'],5:['TAIPEI','HOLD'],6:['12','YRS LABOR'],7:['STATE','FUNERAL'],8:['100TH','PARADE'],9:['EL NIÑO','FLOODS'],10:['M6.7','QUAKE'],11:['CREW','HANDOVER']};
+const leadHeadlines={1:['Myanmar air raid','hits wedding'],2:['Afghan school blast','kills 10'],3:['Russia says 1,246','drones downed']};
+const leadDetails={1:['Saturday strike on wedding guests','in Moe Bye.'],2:['Mining explosives stored','beside the school.'],3:['Defence ministry tally;','not independently verified.']};
+const keyFacts={4:'A proposal, not an agreed coalition.',5:'KMT holds Taipei; DPP gains elsewhere.',6:'Poll-closing report; result not final.',7:'Honours the former deputy president.',8:'First postponement in 100 years.',9:'Rivers rise across both countries.',10:'No damage or casualties reported.',11:"CMSA confirms Saturday's handover."};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const status=word=>`<span class="status ${word.toLowerCase()}">${esc(word)}</span>`;
 const number=item=>`<span class="story-number">${String(item.id).padStart(2,'0')}</span>`;
@@ -193,13 +180,31 @@ const scenes={
  <circle cx="27" cy="15" r="2" fill="white"/><circle cx="200" cy="15" r="2" fill="white"/><circle cx="229" cy="84" r="2" fill="white"/>`)
 };
 
+const backdrops={
+ parliament:`<path d="M0 109h480v21H0Z" fill="#244759"/><path d="M10 51h124v10H10Zm336 0h124v10H346ZM8 111h128v9H8Zm336 0h128v9H344Z" fill="#A6BDC0"/><path d="M22 62v45m22-45v45m22-45v45m22-45v45m22-45v45m248-45v45m22-45v45m22-45v45m22-45v45m22-45v45" stroke="#C9D7CE" stroke-width="8"/><path d="M389 18v31m0-31h34v18h-34" fill="#E8EBD9" stroke="#B4C8C5" stroke-width="2"/><path d="M391 23h30m-30 9h30" stroke="#5083A0" stroke-width="3"/>`,
+ taiwan:`<path d="m0 92 47-43 43 29 45-41 52 55 63-22 51 18 58-51 53 49 68-24v68H0Z" fill="#779C82"/><path d="m0 111 63-33 52 27 55-23 62 27 58-18 58 21 60-27 72 28v17H0Z" fill="#315E4B"/><path d="M373 111V64h13V46h22v18h13v47m-40-65h32m-29 18h26m-34 18h40m-41 16h41" fill="#AFC7AE" stroke="#4C7861" stroke-width="4"/><path d="M396 24v22" stroke="#D9E4C6" stroke-width="3"/><path d="M22 80h68v33H22Z" fill="#9FBEA1"/><path d="M29 91h54m-54 12h54" stroke="#507C60" stroke-width="3"/>`,
+ australia:`<path d="m0 82 70-30 54 35 64-23 69 28 57-21 57 23 61-36 48 27v45H0Z" fill="#A58A99"/><path d="m0 110 66-21 59 17 70-15 59 26 83-19 69 15 74-22v39H0Z" fill="#694357"/><path d="M350 87h103v29H350Zm-8-11 61-29 59 29Z" fill="#C6B29E"/><path d="M363 87v29m20-29v29m20-29v29m20-29v29m19-29v29" stroke="#926E77" stroke-width="6"/><path d="M403 24v24" stroke="#E0D2B5" stroke-width="3"/>`,
+ memorial:`<path d="m0 94 56-35 44 19 62-36 55 46 61-22 72 25 62-39 68 42v36H0Z" fill="#9CA58A"/><path d="m0 116 54-26 51 24 74-18 57 27 69-19 58 17 64-21 53 16v14H0Z" fill="#354B3D"/><path d="M47 46v75" stroke="#E5DFC6" stroke-width="3"/><path d="M49 47h58v30H49Z" fill="#F1EBCE"/><path d="M49 47h58v10H49Z" fill="#BD6558"/><path d="M49 67h58v10H49Z" fill="#5C87A2"/><path d="m49 48 19 14-19 14 18-14h40" fill="none" stroke="#3B8260" stroke-width="7"/><path d="m49 51 13 11-13 10Z" fill="#D8BD62"/>`,
+ parade:`<path d="M0 69h22v61H0Zm26-35h31v96H26Zm36 46h24v50H62Zm29-24h30v74H91Zm233 23h23v51h-23Zm28-35h32v86h-32Zm37 23h21v63h-21Zm26-46h33v109h-33Zm38 47h27v62h-27Z" fill="#ADBCC0"/><path d="M41 16v18m390-30v17" stroke="#D8DFD0" stroke-width="4"/><path d="m12 22-7 13m71-21-7 13m53 2-7 13m240-29-7 13m104 8-7 13" stroke="#C6D7DA" stroke-width="2"/><path d="M0 120h480v10H0Z" fill="#473D5B"/>`,
+ flood:`<path d="M0 34q17-23 39-8 16-22 41-8 24-20 46 7 19-7 28 9ZM325 28q14-23 35-10 25-23 48-5 21-12 42 8 21-9 30 7Z" fill="#9DC3C1"/><path d="m23 50-9 16m67-21-9 16m279-18-9 16m84-15-9 16" stroke="#A9D9D7" stroke-width="3"/><path d="m14 96 37-30 38 30v28H14Zm376 5 32-27 34 27v23h-66Z" fill="#B5D2B9"/><path d="m8 95 43-34 44 34m289 6 38-32 40 32" fill="none" stroke="#E0DFC2" stroke-width="5"/><path d="M0 116q30-11 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0v14H0Z" fill="#3B8A9A"/>`,
+ quake:`<path d="m0 116 68-77 69 69 41-41 56 53 54-31 41 24 63-78 88 82v13H0Z" fill="#92ADAD"/><path d="m68 39 23 23-23-8-18 9Zm324-4 29 28-29-9-20 9Z" fill="#D6E0CF"/><path d="m0 126 58-29 61 25 68-18 73 24 58-20 60 18 51-26 51 28v2H0Z" fill="#355564"/><path d="m20 121 13-6 10 11 10-8m358 4 15-8 10 11 13-8" fill="none" stroke="#BD8F6F" stroke-width="2"/>`,
+ station:`<path d="M0 125Q240 20 480 125v5H0Z" fill="#477E9A"/><path d="M0 125Q240 20 480 125" fill="none" stroke="#A2CDCF" stroke-width="3"/><path d="M16 60h94v29H16Zm354 0h94v29h-94Z" fill="#638BA8" stroke="#A4C4CB" stroke-width="2"/><path d="M32 60v29m19-29v29m19-29v29m19-29v29m297-29v29m19-29v29m19-29v29m19-29v29" stroke="#365575" stroke-width="2"/><g fill="#CBDDDB"><circle cx="111" cy="19" r="1.5"/><circle cx="362" cy="23" r="1.5"/><circle cx="443" cy="14" r="1.5"/><circle cx="24" cy="47" r="1.5"/></g>`
+};
+function sceneArtwork(item,kind,lead){
+ if(lead)return scenes[kind];
+ const illustration=scenes[kind].replace('<svg ', '<svg x="140" y="4" width="200" height="122" ');
+ return `<svg class="scene-panorama" viewBox="0 0 480 130" role="img" aria-label="${esc(item.place)}: complete layered event panorama">${backdrops[kind]}${illustration}</svg>`;
+}
+
 function storyCard(item,lead){
  const kind=item.kind==='ballot'?(item.id===5?'taiwan':'australia'):item.kind;
  const pair=callouts[item.id];
  const texture=`<svg class="scene-texture" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="grain-${item.id}"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="28" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="600" height="240" fill="#808080" filter="url(#grain-${item.id})"/></svg>`;
-  return `<article class="story ${lead?(item.id===1?'lead hero':'lead'):'medium'}" data-story="${item.id}" style="--scene:${sceneColors[item.id]}"><div class="scene">${scenes[kind]}${texture}<div class="scene-label">${number(item)}${lead?`<span class="place">${esc(item.short_place||item.place)}</span>`:''}</div>${lead?`<div class="callout"><b>${esc(pair[0])}</b><small>${esc(pair[1])}</small></div>`:status(item.status)}</div><div class="body"><h2>${esc(item.headline)}</h2>${lead?`<p class="detail">${esc(item.fact)}</p>`:''}<div class="byline"><span class="source">${esc(item.source)}</span>${lead?status(item.status):''}</div></div></article>`;
+  const headline=lead?leadHeadlines[item.id].map(esc).join(' <br>'):esc(item.headline);
+  const detail=lead?leadDetails[item.id].map(esc).join(' <br>'):esc(keyFacts[item.id]);
+  return `<article class="story ${lead?'lead':'medium'}" data-story="${item.id}" style="--scene:${sceneColors[item.id]}"><div class="scene">${sceneArtwork(item,kind,lead)}${texture}<div class="scene-label">${number(item)}${lead?`<span class="place">${esc(item.short_place||item.place)}</span>`:''}</div>${lead?`<div class="callout"><b>${esc(pair[0])}</b><small>${esc(pair[1])}</small></div>`:status(item.status)}</div><div class="body"><h2>${headline}</h2>${lead?'':`<p class="context-place">${esc(item.place)}</p>`}<p class="detail">${detail}</p><div class="byline"><span class="source">${esc(item.source)}</span>${lead?status(item.status):''}</div></div></article>`;
 }
-function brief(item){const attribution={REPORTED:'Reported',OFFICIAL:'Official',CLAIM:'Claim'}[item.status];return `<article class="brief" data-story="${item.id}" data-status="${item.status}" style="--region:${palette[item.region]}">${number(item)}<strong>${esc(item.headline)}</strong><span class="brief-meta"><span class="cite">${esc(item.source)}</span><span class="brief-attribution">${attribution}</span></span></article>`;}
+function brief(item){const attribution={REPORTED:'Rep.',OFFICIAL:'Off.',CLAIM:'Claim'}[item.status];return `<article class="brief" data-story="${item.id}" data-status="${item.status}" style="--region:${palette[item.region]}">${number(item)}<strong>${esc(item.headline)}</strong><span class="brief-meta"><span class="cite">${esc(item.source)}</span><span class="brief-attribution">${attribution}</span></span></article>`;}
 
 function mapMarkup(){
  const project=(lon,lat)=>[24+(lon+180)*2.2,16+(85-lat)*2.2];window.mapProjection=project;
@@ -225,7 +230,7 @@ function build(){
  const regions=Object.keys(palette).map(region=>`<span class="region" data-region="${region}" data-count="${counts[region]}" style="--region:${palette[region]}"><i></i>${labels[region]} <b>${counts[region]}</b></span>`).join('');
  const timeline=data.timeline.map(item=>`<span><b>${esc(item.time)}</b>${esc(item.label)}</span>`).join('');
  const briefs=data.stories.slice(11);
- document.getElementById('poster').innerHTML=`<header><h1 class="date"><span class="date-weekday">Saturday,</span> <span class="date-day">28</span> <span class="date-month">November</span> <span class="date-year">2026</span></h1><div class="edition"><strong>World News Digest</strong><span>${data.counts.stories} reports · ${data.counts.regions} regions · ${data.counts.fields} fields · ${data.counts.illustrated} illustrated stories</span></div><div class="regions">${regions}</div></header><div class="utc"><strong>THE DAY IN UTC</strong>${timeline}</div><section class="feature" aria-label="Lead story and geographic locator">${storyCard(data.stories[0],true)}<aside class="locator"><div class="locator-head"><h2 class="section-title">Where it happened</h2><span>${data.counts.stories} reports</span></div>${mapMarkup()}<p class="map-note">Pins 1–10 · <span class="orbit-label">11 in orbit</span> · Dots 12–${data.counts.stories}</p></aside></section><section class="leads" aria-label="Two further lead reports">${data.stories.slice(1,3).map(item=>storyCard(item,true)).join('')}</section><section class="supports" aria-label="Eight more illustrated reports in two rows">${data.stories.slice(3,11).map(item=>storyCard(item,false)).join('')}</section><section class="bottom"><div class="brief-area"><h2 class="section-title">${briefs.length} more reports · Saturday, 28 November</h2><div class="briefs">${briefs.map(brief).join('')}</div></div></section><footer><b>DATE CHECK</b><span>${esc(data.date_check)}</span><span class="certainty">Sources: outlet reports · Official: authority · Claim: attributed</span></footer>`;
+ document.getElementById('poster').innerHTML=`<header><h1 class="date"><span class="date-weekday">Saturday,</span> <span class="date-day">28</span> <span class="date-month">November</span> <span class="date-year">2026</span></h1><div class="regions">${regions}</div></header><div class="utc"><strong>THE DAY IN UTC</strong>${timeline}</div><section class="leads" aria-label="Three equal lead reports">${data.stories.slice(0,3).map(item=>storyCard(item,true)).join('')}</section><section class="supports" aria-label="Eight more illustrated reports in two symmetric rows">${data.stories.slice(3,11).map(item=>storyCard(item,false)).join('')}</section><section class="bottom" aria-label="Brief digest and geographic locator"><div class="brief-area"><h2 class="section-title">${briefs.length} more reports · 28 November</h2><div class="briefs" style="--brief-rows:${Math.ceil(briefs.length/2)}">${briefs.map(brief).join('')}</div></div><aside class="locator"><div class="locator-head"><h2 class="section-title">Where it happened</h2><span>${data.counts.stories} reports</span></div>${mapMarkup()}<p class="map-note">Pins 1–11 = illustrated stories · Dots 12–${data.counts.stories}<br><span class="orbit-label">11 in orbit</span> · all other pins use geographic coordinates</p></aside></section><footer><b>DATE CHECK</b><span>${esc(data.date_check)}</span><div class="certainty"><span>Rep. = outlet report · Off. = authority · Claim = attributed</span><span>${data.counts.stories} reports · ${data.counts.regions} regions · ${data.counts.fields} fields · ${data.counts.illustrated} illustrated</span></div></footer>`;
  window.mapLabelsReady=true;
 }
 
@@ -282,7 +287,7 @@ function auditPoster(){
  const pinCollisions=[];for(let i=0;i<mapPins.length;i++)for(let j=i+1;j<mapPins.length;j++){const a=mapPins[i],b=mapPins[j];if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+1)pinCollisions.push([a.id,b.id]);}
  const bounds=selector=>{const box=document.querySelector(selector).getBoundingClientRect();return{x:box.x,y:box.y,width:box.width,height:box.height};};
  const shadowed=[...document.querySelectorAll('*')].filter(el=>getComputedStyle(el).boxShadow!=='none').length;
- return{text_nodes:text.length,svg_text_boxes:svgText.length,text,clipped,outside,overlaps,pinCollisions,badgeCollisions,hidden,briefLayout,shadowed,story_count:document.querySelectorAll('[data-story]').length,region_sum:[...document.querySelectorAll('.region')].reduce((s,el)=>s+Number(el.dataset.count),0),min_body_px:Math.min(...text.map(t=>t.px)),zones:Object.fromEntries(['header','.utc','.feature','.leads','.supports','.bottom','footer'].map(s=>[s,bounds(s)]))};
+ return{text_nodes:text.length,svg_text_boxes:svgText.length,text,clipped,outside,overlaps,pinCollisions,badgeCollisions,hidden,briefLayout,shadowed,story_count:document.querySelectorAll('[data-story]').length,region_sum:[...document.querySelectorAll('.region')].reduce((s,el)=>s+Number(el.dataset.count),0),min_body_px:Math.min(...text.map(t=>t.px)),zones:Object.fromEntries(['header','.utc','.leads','.supports','.bottom','footer'].map(s=>[s,bounds(s)]))};
 }
 if(data)document.fonts.ready.then(build);
 </script>

@@ -106,7 +106,7 @@ def render(inspect_only=False, colours=256):
     provenance = {
         "artifact": "entry.png",
         "origin": "Original authored HTML, CSS and layered SVG with local story data and attributed Natural Earth coastline coordinates; no generated or sourced raster artwork.",
-        "direction": "Classic Broadsheet: Playfair masthead, a main report beside a numeric-only top-right locator, two lead reports, eight fixed 125px illustration panels with corner attribution badges and 26px headlines, and 22 single-line 22px briefs arranged in two full-width columns of 11 with inline sources and attribution; 33 stories across 10 regions; framed date check and no offset shadows.",
+        "direction": "Symmetric four-zone broadsheet: Playfair masthead and UTC rail within y0–210, three equal lead cards at y220–620 with 185px scenes and 34px headlines, eight supporting cards in two rows at y635–1350 with 130px scenes and 25px headlines, then a 64:36 lower digest/map split at y1365–1940 with two 21px brief columns; all 33 reports retained across 10 regions; date check and source legend below y1955.",
         "canvas": [2048, 2048],
         "output": [1024, 1024],
         "downsample": "Sharp Lanczos3 with shared-helper encoding parity; final indexed PNG quantization without additional dithering",

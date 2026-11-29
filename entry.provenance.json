@@ -1,7 +1,7 @@
 {
   "artifact": "entry.png",
   "origin": "Original authored HTML, CSS and layered SVG with local story data and attributed Natural Earth coastline coordinates; no generated or sourced raster artwork.",
-  "direction": "Classic Broadsheet: Playfair masthead, a main report beside a numeric-only top-right locator, two lead reports, eight fixed 125px illustration panels with corner attribution badges and 26px headlines, and 22 single-line 22px briefs arranged in two full-width columns of 11 with inline sources and attribution; 33 stories across 10 regions; framed date check and no offset shadows.",
+  "direction": "Symmetric four-zone broadsheet: Playfair masthead and UTC rail within y0\u2013210, three equal lead cards at y220\u2013620 with 185px scenes and 34px headlines, eight supporting cards in two rows at y635\u20131350 with 130px scenes and 25px headlines, then a 64:36 lower digest/map split at y1365\u20131940 with two 21px brief columns; all 33 reports retained across 10 regions; date check and source legend below y1955.",
   "canvas": [
     2048,
     2048
@@ -12,22 +12,22 @@
   ],
   "downsample": "Sharp Lanczos3 with shared-helper encoding parity; final indexed PNG quantization without additional dithering",
   "compression": {
-    "bytes": 218136,
+    "bytes": 244309,
     "width": 1024,
     "height": 1024,
     "palette": true,
     "colours": 256,
     "kernel": "lanczos3",
-    "psnr_db": 42.412,
+    "psnr_db": 41.527,
     "sharp": "0.35.6",
     "vips": "8.18.8"
   },
-  "image_sha256": "a2f2ed6dea21dd8f8d68227deac129910de72e8ef630e8dd84157d9f99fb26dd",
+  "image_sha256": "23b4059f50bbfd70557f57066cb175610e034094f0d45dbfb87dacd40589c279",
   "source_text_newlines": "LF (CRLF normalized before hashing)",
   "source_sha256": {
-    "artwork.html": "86e59374e06f5f1ace252c8755430ebe766ae5aaeb8c5e45bc4af56279ce9031",
+    "artwork.html": "6af3e3a4ad9225fdac330b9a6ba37c94d63bd4ad0c1f77eaa034900f6283f091",
     "stories.json": "442a69f5970b573a45693e732952e54d21ce3e5a3f09bd02569978ddd812da71",
-    "render.py": "87a2f8e4478c99939ccecdccbdd0a9abc7c204098c8562af286be1de6e37b51c",
+    "render.py": "2bd3f897a0235892987576de444e6685d64b1a97f99062afbcffdbb3e4e41a61",
     "compress.mjs": "3929306ca5c9b3f146b1bb5dd7620f4a277a58df7b9a270d5b8084a56bc2aed5",
     "world-land.json": "0a35b5723b5fdbcc1ba4f150c15bc2d8ae38e5a9b0fa0268c2c618388e1f1129",
     "prepare_map.py": "469e6abd8efe3f91d1c82e2a26665b52dd593eae42dc0daee2153c4cfc88424d",
