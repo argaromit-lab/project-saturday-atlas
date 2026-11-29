@@ -18,21 +18,22 @@ typography:
   month: {fontFamily: "EditorialSerif", fontSize: "105px", fontWeight: 700, fontStyle: italic}
   year: {fontFamily: "EditorialSerif", fontSize: "95px", fontWeight: 700}
   lead: {fontFamily: "EditorialSerif", fontSize: "34px", lineHeight: "40px", fontWeight: 700}
-  lead-summary: {fontFamily: "EditorialSans", fontSize: "23px", lineHeight: "29px"}
+  lead-summary: {fontFamily: "EditorialSans", fontSize: "26px", lineHeight: "32px"}
   supporting: {fontFamily: "EditorialSerif", fontSize: "25px", lineHeight: "31px", fontWeight: 700}
-  brief: {fontFamily: "EditorialSans", fontSize: "21px", lineHeight: "28px"}
-  brief-source-attribution: {fontFamily: "EditorialSans", fontSize: "21px", lineHeight: "28px"}
-  source-status: {fontFamily: "EditorialSans", fontSize: "21px", lineHeight: "28px"}
-  lead-value: {fontFamily: "DisplayCondensed", fontSize: "96px", lineHeight: "100px", fontWeight: 700}
-  lead-descriptor: {fontFamily: "DisplayCondensed", fontSize: "60px", lineHeight: "64px"}
+  supporting-fact-place: {fontFamily: "EditorialSans", fontSize: "24px", lineHeight: "31px"}
+  brief: {fontFamily: "EditorialSans", fontSize: "24px", lineHeight: "31px"}
+  brief-source-attribution: {fontFamily: "EditorialSans", fontSize: "24px", lineHeight: "31px"}
+  source-status: {fontFamily: "EditorialSans", fontSize: "24px", lineHeight: "31px"}
+  lead-value: {fontFamily: "DisplayCondensed", fontSize: "99px", lineHeight: "104px", fontWeight: 700}
+  lead-descriptor: {fontFamily: "DisplayCondensed", fontSize: "63px", lineHeight: "67px"}
 spacing:
   page-inset: "32px"
   lead-gap: "24px"
   supporting-column-gap: "24px"
   supporting-row-gap: "15px"
   zone-gap: "15px"
-  brief-number-gap: "5px"
-  brief-column-gap: "24px"
+  brief-number-gap: "3px"
+  brief-column-gap: "12px"
   brief-row-gap: "4px"
 ---
 
@@ -46,7 +47,7 @@ Warm paper, narrow rules and square illustration panels organize the page. Story
 
 The renderer embeds Playfair Display Bold and Bold Italic as EditorialSerif, Oswald Bold as DisplayCondensed and Inter Regular as EditorialSans. All four faces must load before capture. The centered masthead sets November in maroon italic; report copy is left aligned.
 
-All three lead headlines use 34/40px Playfair in two carefully broken lines; their summaries use 23/29px in two lines. Supporting headlines use 25/31px, at most two lines, with the actual place and a single 21/28px key-fact line derived from the existing ledger. Brief numbers, headlines, sources and short attribution use 21/28px. Every lead uses 96/60px Oswald callouts, with the numeral 1.6 times its descriptor. Supporting scenes have no extra display callouts. These are master-canvas sizes; the final export halves them. At 300px across, 21px master type becomes about 3.08px, so complete brief-text readability is not claimed.
+All three lead headlines retain 34/40px Playfair in two carefully broken lines; supporting headlines retain 25/31px, at most two lines. The full date/region/UTC masthead also retains its previous sizes. All other text below it increases by exactly 3px: lead summaries are 26/32px in two lines, supporting facts/places and brief numbers/headlines/sources/status are 24/31px. Scene numbers, labels, badges, section headings, map labels and footer text receive the same 3px increase. Every lead uses 99/63px Oswald callouts, changed from 96/60px by the explicit request. Supporting scenes have no extra display callouts. These are master-canvas sizes; the final export halves them. At 300px across, 24px master type becomes about 3.52px, so complete brief-text readability is not claimed.
 
 ## Layout
 
@@ -57,9 +58,9 @@ All three lead headlines use 34/40px Playfair in two carefully broken lines; the
 | Three main cards | y220–620 | Three equal columns, 185px illustrations, two-line headlines and summaries |
 | Supporting reports | y635–1350 | Four columns by two 350px rows, 15px gap, fixed 130px panoramas |
 | Digest and map | y1365–1940 | 64:36 split after a 24px gutter, compact digest on left, navy map on right |
-| Date check | y1955–2032 | Red framed exclusion strip, source/status legend and report census |
+| Date check | y1955–2039 | Red framed exclusion strip, source/status legend and report census |
 
-The 1984px-wide bottom zone allocates approximately 1254.4px to the digest and 705.6px to the map, maintaining a 64:36 ratio after the 24px gutter. The digest has two approximately 615.2px columns, a thin vertical divider, a 24px column gutter and 4px row gaps. CSS column flow puts reports 12–22 on the left and 23–33 on the right without changing DOM reading order. Each row places its number, headline, middle dot, outlet and short Rep., Off. or Claim status on one line. No headline wraps, ellipsis or scale transforms are used. Footer copy expands the status abbreviations. A 15px gap separates the supporting grid from the lower zone and the lower zone from the footer.
+The 1984px-wide bottom zone allocates approximately 1254.4px to the digest and 705.6px to the map, maintaining a 64:36 ratio after the 24px gutter. The digest has two approximately 621.2px columns, a thin vertical divider, a 12px column gutter, 3px inline gaps and 4px row gaps. The smaller internal gaps recover the width needed by the larger type without changing any words or the overall split. CSS column flow puts reports 12–22 on the left and 23–33 on the right without changing DOM reading order. Each row places its number, headline, middle dot, outlet and short Rep., Off. or Claim status on one line. No headline wraps, ellipsis or scale transforms are used. Footer copy expands the status abbreviations. A 15px gap separates the supporting grid from the lower zone and the lower zone from the footer.
 
 Supporting cards 04–11 lock each scene to height 130px, min-height 130px and flex-shrink 0. They place a solid status badge 12px from the upper-left and the story number in the opposite corner. Event-specific panoramic backdrops span the whole panel while the original vector viewBox fits without cropping. The text body contains a Playfair headline, actual place, one short key fact and the named outlet. Body padding is at least 12px on every side. Source baselines align across each row.
 
@@ -67,7 +68,7 @@ Supporting cards 04–11 lock each scene to height 130px, min-height 130px and f
 
 Eleven original SVG scenes combine event-specific silhouettes, tonal depth and subtle turbulence texture. Supporting panoramas add Knesset wings, Taiwan mountains and Taipei architecture, Victorian terrain and a civic building, South African hills and a flag, Manhattan towers and rain, storm/flood scenery, Kamchatka ridges, and the Earth limb with solar arrays. Taiwan and Australia preserve distinct, geographically derived country shapes. No generated or rival raster artwork is imported.
 
-The lower-right navy locator uses 119 checked-in Natural Earth land polygons, 30-degree graticules, ten numbered terrestrial story pins, 22 small white brief dots and a separate numbered orbital inset for story 11. Its caption explicitly links pins to illustrated stories and dots to the brief list, while identifying the orbital inset. Geographic positions share a 2.2px-per-degree equirectangular scale in an 840×350 viewBox. Pin centres stay at stored coordinates. All eleven Inter numerals are centred in their circles with central SVG baselines; there are no offset labels, place names or crossing leaders. Their getBBox bounds do not overlap. `GEOGRAPHY.md` records provenance and projection details.
+The lower-right navy locator uses 119 checked-in Natural Earth land polygons, 30-degree graticules, ten numbered terrestrial story pins, 22 small white brief dots and a separate numbered orbital inset for story 11. Its caption explicitly links pins to illustrated stories and dots to the brief list, while identifying the orbital inset. Geographic positions share a 2.2px-per-degree equirectangular scale in an 840×350 viewBox. Pin centres stay at stored coordinates. All eleven Inter numerals are centred in their circles with central SVG baselines and use 45.5px SVG type, increased from 42.5px. There are no offset labels, place names or crossing leaders. Complete SVG getBBox bounds are retained for clipping; visible glyph ink is measured separately for overlap, because line-box ascent/descent can overlap while the actual numerals remain separated. A deliberately overprinted-number control verifies real collisions are still detected. `GEOGRAPHY.md` records provenance and projection details.
 
 Region hues identify locations and story markers. Illustrated-story attribution uses a separate solid-fill vocabulary: OFFICIAL green, REPORTED maroon and CLAIM brown. Each illustrated-story badge retains its word as well as its colour. The compact two-column list uses named sources plus short Rep., Off. or Claim words in plain text, expanded by the footer legend. Status remains recorded for every report in stories.json.
 

@@ -135,6 +135,15 @@ def browser_evidence():
             mutated = page.evaluate('auditPoster()')
             controls[name] = bool(mutated['clipped'] or mutated['overlaps'] or mutated['briefLayout']['issues'] or mutated['shadowed'])
             tag.evaluate('(el)=>el.remove()')
+        # SVG line boxes contain empty font ascent/descent. The visible-ink
+        # overlap audit must still catch two genuinely overprinted numerals.
+        first = page.locator('.locator svg text').nth(2)
+        second = page.locator('.locator svg text').nth(3)
+        position = {key: second.get_attribute(key) for key in ('x', 'y')}
+        second.evaluate('(el,p)=>{el.setAttribute("x",p.x);el.setAttribute("y",p.y)}',
+                        {key: first.get_attribute(key) for key in ('x', 'y')})
+        controls['overprinted_map_numbers'] = bool(page.evaluate('auditPoster()')['overlaps'])
+        second.evaluate('(el,p)=>{el.setAttribute("x",p.x);el.setAttribute("y",p.y)}', position)
         # Longer real outlet names must also be caught if they cannot fit their row.
         source = page.locator('.brief .cite').first
         original = source.text_content()
@@ -215,10 +224,10 @@ def audit(rebuild, sources):
     assert all(row['statusInScene'] and row['callouts'] == 0 for row in evidence['cards'][3:])
     assert all('EditorialSerif' in row['type']['family'] for row in evidence['cards'])
     assert evidence['briefColumns'] == 2 and evidence['briefCounts'] == [11, 11]
-    assert evidence['briefColumnGap'] == 24 and evidence['briefRowGap'] == 4 and evidence['briefDivider'] == '1px'
+    assert evidence['briefColumnGap'] == 12 and evidence['briefRowGap'] == 4 and evidence['briefDivider'] == '1px'
     assert [row['id'] for row in evidence['briefs']] == list(range(12, 34))
-    assert all(row['type']['size'] == 21 and row['sourceType']['size'] == 21 for row in evidence['briefs'])
-    assert all(row[key]['lineHeight'] == 28 for row in evidence['briefs'] for key in ('type', 'sourceType'))
+    assert all(row['type']['size'] == 24 and row['sourceType']['size'] == 24 for row in evidence['briefs'])
+    assert all(row[key]['lineHeight'] == 31 for row in evidence['briefs'] for key in ('type', 'sourceType'))
     assert all(row['headlineLines'] == 1 and not row['boxedStatus'] for row in evidence['briefs'])
     assert all(row['attribution'] == {'REPORTED':'Rep.','OFFICIAL':'Off.','CLAIM':'Claim'}[row['status']] for row in evidence['briefs'])
     assert evidence['map']['x'] > evidence['briefArea']['x'] + evidence['briefArea']['w']

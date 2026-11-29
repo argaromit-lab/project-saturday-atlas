@@ -11,7 +11,7 @@
 @font-face{font-family:EditorialSans;src:url("data:font/ttf;base64,/*FONT_INTER*/") format("truetype");font-weight:400;font-display:block}
 :root{--paper:#F7F3EB;--ink:#1B211F;--rule:#C8C0B0;--maroon:#8E2424;--navy:#0B1F33;--gold:#FFD66B}
 *{box-sizing:border-box}
-html,body{margin:0;width:2048px;height:2048px;background:var(--paper);color:var(--ink);font:400 23px/1.3 EditorialSans,Arial,sans-serif}
+html,body{margin:0;width:2048px;height:2048px;background:var(--paper);color:var(--ink);font:400 26px/1.3 EditorialSans,Arial,sans-serif}
 main{position:relative;width:2048px;height:2048px}
 h1,h2,h3,p{margin:0}
 header,.utc,.leads,.supports,.bottom,footer{position:absolute;left:32px;right:32px;min-width:0}
@@ -30,18 +30,18 @@ header{top:4px;height:166px;display:flex;flex-direction:column;justify-content:s
 .scene{--slop-allow:gradient-fill;position:relative;height:185px;min-height:185px;flex-shrink:0;background:linear-gradient(150deg,color-mix(in srgb,var(--scene),white 13%),var(--scene));color:white;overflow:hidden}
 .scene>svg:not(.scene-texture){position:absolute;left:8px;bottom:10px;width:64%;height:160px;overflow:visible}
 .scene .scene-texture{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none;opacity:.018}
-.scene-label{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:9px;font-size:21px;line-height:28px;white-space:nowrap}
-.story-number{display:inline-flex;align-items:center;justify-content:center;flex:none;font-family:DisplayCondensed,Bahnschrift,sans-serif;font-size:25px;line-height:28px;font-weight:700}
+.scene-label{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:9px;font-size:24px;line-height:31px;white-space:nowrap}
+.story-number{display:inline-flex;align-items:center;justify-content:center;flex:none;font-family:DisplayCondensed,Bahnschrift,sans-serif;font-size:28px;line-height:31px;font-weight:700}
 .scene .story-number{color:var(--gold)}
 .callout{position:absolute;right:16px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;font-family:DisplayCondensed,Bahnschrift,sans-serif;font-weight:700;font-synthesis:none;color:#FFF1BA;white-space:nowrap}
-.callout b{font-size:96px;line-height:100px;font-weight:700}.callout small{font-size:60px;line-height:64px}
+.callout b{font-size:99px;line-height:104px;font-weight:700}.callout small{font-size:63px;line-height:67px}
 .body{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;padding:12px}
 .story h2{font:700 34px/40px EditorialSerif,Georgia,serif;font-synthesis:none;text-wrap:balance}
 .lead h2{min-height:80px}
-.detail{margin-top:8px;font-size:23px;line-height:29px;color:#353A34}
-.byline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;min-height:28px}
-.source,.cite{font-size:21px;line-height:28px;white-space:nowrap}
-.status{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0 6px;font-size:21px;line-height:28px;font-weight:700;color:white;white-space:nowrap}
+.detail{margin-top:8px;font-size:26px;line-height:32px;color:#353A34}
+.byline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;min-height:31px}
+.source,.cite{font-size:24px;line-height:31px;white-space:nowrap}
+.status{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0 6px;font-size:24px;line-height:31px;font-weight:700;color:white;white-space:nowrap}
 .official{background:#145A32}.reported{background:#8E2424}.claim{background:#6E3B1E}
 .supports{top:635px;height:715px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,350px);gap:15px 24px}
 .supports:before{content:"";position:absolute;left:0;right:0;top:-8px;border-top:1px solid var(--rule)}
@@ -50,37 +50,37 @@ header{top:4px;height:166px;display:flex;flex-direction:column;justify-content:s
 .supports .scene>svg:not(.scene-texture){left:0;bottom:6px;width:100%;height:118px;overflow:hidden}
 .supports .scene>.scene-panorama{bottom:0;height:130px}
 .supports .scene-label{left:auto;right:12px}
-.supports .scene .story-number{color:#FFFFFF;font-size:24px}
+.supports .scene .story-number{color:#FFFFFF;font-size:27px}
 .supports .scene>.status{position:absolute;left:12px;top:12px}
 .supports .body{padding:14px 12px 12px}
 .supports h2{font-size:25px;line-height:31px;min-height:62px;max-width:340px}
-.context-place{margin-top:4px;font-size:21px;line-height:28px;color:#454B43}
-.supports .detail{margin-top:8px;font-size:21px;line-height:28px;white-space:nowrap}
+.context-place{margin-top:4px;font-size:24px;line-height:31px;color:#454B43}
+.supports .detail{margin-top:8px;font-size:24px;line-height:31px;white-space:nowrap}
 .bottom{top:1365px;height:575px;display:grid;grid-template-columns:minmax(0,64fr) minmax(0,36fr);gap:24px}
 .brief-area{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}
-.section-title{font-family:EditorialSerif,Georgia,serif;font-weight:700;font-size:26px;line-height:34px}
-.brief-area>.section-title{height:34px;flex:none;border-top:1px solid var(--rule)}
-.briefs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--brief-rows),minmax(0,1fr));grid-auto-flow:column;column-gap:24px;row-gap:4px;width:100%;flex:1;min-width:0;min-height:0}
+.section-title{font-family:EditorialSerif,Georgia,serif;font-weight:700;font-size:29px;line-height:37px}
+.brief-area>.section-title{height:37px;flex:none;border-top:1px solid var(--rule)}
+.briefs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--brief-rows),minmax(0,1fr));grid-auto-flow:column;column-gap:12px;row-gap:4px;width:100%;flex:1;min-width:0;min-height:0}
 .briefs:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--rule)}
-.brief{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--rule);min-width:0;min-height:0;white-space:nowrap}
-.brief .story-number{color:var(--region);width:22px;font-size:21px;line-height:28px}
-.brief strong{flex:none;font-size:21px;line-height:28px;font-weight:700;white-space:nowrap}
-.brief-meta{display:flex;flex:none;flex-wrap:nowrap;align-items:center;gap:5px;min-width:0}
+.brief{display:flex;align-items:center;gap:3px;border-bottom:1px solid var(--rule);min-width:0;min-height:0;white-space:nowrap}
+.brief .story-number{color:var(--region);width:25px;font-size:24px;line-height:31px}
+.brief strong{flex:none;font-size:24px;line-height:31px;font-weight:700;white-space:nowrap}
+.brief-meta{display:flex;flex:none;flex-wrap:nowrap;align-items:center;gap:3px;min-width:0}
 .brief-meta:before{content:"·"}
-.brief .cite,.brief-attribution{font-size:21px;line-height:28px;white-space:nowrap}
+.brief .cite,.brief-attribution{font-size:24px;line-height:31px;white-space:nowrap}
 .brief-attribution{color:var(--maroon);font-weight:700}
 .brief[data-status="REPORTED"] .brief-attribution{color:#52574F;font-weight:400}
 .brief[data-status="OFFICIAL"] .brief-attribution{color:#145A32}
 .brief[data-status="CLAIM"] .brief-attribution{color:#6E3B1E}
 .locator{min-width:0;min-height:0;padding:14px;background:var(--navy);color:#FFFFFF;display:flex;flex-direction:column}
-.locator-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:34px}
-.locator-head .section-title{font-size:28px;line-height:34px}
-.locator-head span{font-size:21px;line-height:28px;color:#E0E6E3;white-space:nowrap}
+.locator-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:37px}
+.locator-head .section-title{font-size:31px;line-height:37px}
+.locator-head span{font-size:24px;line-height:31px;color:#E0E6E3;white-space:nowrap}
 .locator>svg{display:block;flex:1;min-height:0;width:100%}
-.map-note{font-size:21px;line-height:28px;margin-top:8px;color:#E0E6E3}
-footer{--slop-allow:redundant-border;top:1955px;height:77px;display:grid;grid-template-columns:max-content 1fr;grid-template-rows:30px 28px;column-gap:18px;row-gap:1px;align-items:center;padding:8px 16px;border:1px solid #8E2424;background:#F2DFD9;font-size:22px;line-height:29px}
-footer>b{font-family:DisplayCondensed,Bahnschrift,sans-serif;font-size:28px;line-height:32px;color:#8E2424}
-footer .certainty{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;white-space:nowrap;font-size:21px;line-height:28px}
+.map-note{font-size:24px;line-height:31px;margin-top:8px;color:#E0E6E3}
+footer{--slop-allow:redundant-border;top:1955px;height:84px;display:grid;grid-template-columns:max-content 1fr;grid-template-rows:34px 31px;column-gap:18px;row-gap:1px;align-items:center;padding:8px 16px;border:1px solid #8E2424;background:#F2DFD9;font-size:25px;line-height:32px}
+footer>b{font-family:DisplayCondensed,Bahnschrift,sans-serif;font-size:31px;line-height:36px;color:#8E2424}
+footer .certainty{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;white-space:nowrap;font-size:24px;line-height:31px}
 ::selection{background:#FFD66B;color:var(--ink)}
 </style>
 <style id="gesso-text-wrap">h1,h2,h3{text-wrap:balance}p,li,figcaption,blockquote{text-wrap:pretty}</style>
@@ -219,9 +219,9 @@ function mapMarkup(){
  window.mapPins=[];
  for(const item of data.stories.slice(0,10)){
   const[x,y]=project(item.lon,item.lat);mapPins.push({id:item.id,x,y,r:26,lon:item.lon,lat:item.lat});
-  body+=`<circle class="lead-pin" data-story-pin="${item.id}" cx="${x}" cy="${y}" r="26" fill="${palette[item.region]}" stroke="#FFFFFF" stroke-width="2"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="EditorialSans,Arial,sans-serif" font-size="42.5" font-weight="400" fill="#FFFFFF">${item.id}</text>`;
+  body+=`<circle class="lead-pin" data-story-pin="${item.id}" cx="${x}" cy="${y}" r="26" fill="${palette[item.region]}" stroke="#FFFFFF" stroke-width="2"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="EditorialSans,Arial,sans-serif" font-size="45.5" font-weight="400" fill="#FFFFFF">${item.id}</text>`;
  }
- body+='<circle class="lead-pin" data-story-pin="11" cx="100" cy="42" r="26" fill="#605775" stroke="#FFFFFF" stroke-width="2"/><text x="100" y="42" text-anchor="middle" dominant-baseline="central" font-family="EditorialSans,Arial,sans-serif" font-size="42.5" font-weight="400" fill="#FFFFFF">11</text>';
+ body+='<circle class="lead-pin" data-story-pin="11" cx="100" cy="42" r="26" fill="#605775" stroke="#FFFFFF" stroke-width="2"/><text x="100" y="42" text-anchor="middle" dominant-baseline="central" font-family="EditorialSans,Arial,sans-serif" font-size="45.5" font-weight="400" fill="#FFFFFF">11</text>';
   return `<svg viewBox="0 0 840 350" role="img" aria-label="Accurate Natural Earth world coastline, ten geographic story pins, ${data.stories.length-11} brief-location dots and a separate Tiangong orbital inset">${body}</svg>`;
 }
 
@@ -256,13 +256,19 @@ function auditPoster(){
    }
   }
  }
- const svgText=[...document.querySelectorAll('svg text')];
- for(const el of svgText){
-  const box=el.getBBox(),matrix=el.getScreenCTM(),corners=[[box.x,box.y],[box.x+box.width,box.y],[box.x,box.y+box.height],[box.x+box.width,box.y+box.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(matrix));
-  const x=Math.min(...corners.map(p=>p.x)),y=Math.min(...corners.map(p=>p.y)),right=Math.max(...corners.map(p=>p.x)),bottom=Math.max(...corners.map(p=>p.y));
-  const row={text:el.textContent,x,y,w:right-x,h:bottom-y,px:parseFloat(getComputedStyle(el).fontSize)*Math.hypot(matrix.a,matrix.b),method:'getBBox'};text.push(row);
-  const bounds=el.ownerSVGElement.getBoundingClientRect();if(x<bounds.left-.5||right>bounds.right+.5||y<bounds.top-.5||bottom>bounds.bottom+.5)clipped.push(row);
- }
+  const svgText=[...document.querySelectorAll('svg text')];
+  for(const el of svgText){
+   const box=el.getBBox(),matrix=el.getScreenCTM(),style=getComputedStyle(el);
+   const projectBox=b=>{const points=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(matrix));const x=Math.min(...points.map(p=>p.x)),y=Math.min(...points.map(p=>p.y));return{x,y,w:Math.max(...points.map(p=>p.x))-x,h:Math.max(...points.map(p=>p.y))-y};};
+   context.font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+   const metrics=context.measureText(el.textContent);
+   // SVG getBBox includes the font's empty ascent/descent area. Retain that
+   // full box for clipping, but compare visible glyph ink for text overlap,
+   // consistently with the HTML word audit above.
+   const rawBounds=projectBox(box),ink=projectBox({x:box.x-metrics.actualBoundingBoxLeft,y:box.y+metrics.fontBoundingBoxAscent-metrics.actualBoundingBoxAscent,width:metrics.actualBoundingBoxLeft+metrics.actualBoundingBoxRight,height:metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent});
+   const row={text:el.textContent,...ink,rawBounds,px:parseFloat(style.fontSize)*Math.hypot(matrix.a,matrix.b),method:'getBBox',ink_method:'Canvas TextMetrics'};text.push(row);
+   const bounds=el.ownerSVGElement.getBoundingClientRect();if(rawBounds.x<bounds.left-.5||rawBounds.x+rawBounds.w>bounds.right+.5||rawBounds.y<bounds.top-.5||rawBounds.y+rawBounds.h>bounds.bottom+.5)clipped.push(row);
+  }
  for(let i=0;i<text.length;i++)for(let j=i+1;j<text.length;j++){
   const a=text[i],b=text[j],w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
   if(w>.75&&h>1)overlaps.push({a:a.text,b:b.text,w,h});
