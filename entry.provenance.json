@@ -1,7 +1,7 @@
 {
   "artifact": "entry.png",
   "origin": "Original authored HTML, CSS and layered SVG with local story data and attributed Natural Earth coastline coordinates; no generated or sourced raster artwork.",
-  "direction": "User-requested seven-item editorial upgrade: expressive serif date, nine Playfair headlines, Oswald callouts, 31 dated reports, two brief columns and a 31-story geographic locator.",
+  "direction": "Classic Broadsheet: Playfair masthead and 38/26px headlines, Oswald callouts, 39 dated reports across 10 regions, 11 original scenes, three 21px brief columns, geographic locator and red date check; no offset shadows.",
   "canvas": [
     2048,
     2048
@@ -10,12 +10,24 @@
     1024,
     1024
   ],
-  "downsample": "Pillow Lanczos3, RGB PNG",
-  "image_sha256": "7c240c6b8d8005bbb9e0b527c1f3611361b8cb8342a57382e97ba2489b2ad505",
+  "downsample": "Sharp Lanczos3, high-quality indexed PNG without dithering",
+  "compression": {
+    "bytes": 258435,
+    "width": 1024,
+    "height": 1024,
+    "palette": true,
+    "colours": 256,
+    "kernel": "lanczos3",
+    "psnr_db": 40.985,
+    "sharp": "0.35.6",
+    "vips": "8.18.8"
+  },
+  "image_sha256": "a72a94617b96001dd3c6cfa56fbbddd6d24f584472a32b57db4cb1f9c7ad838a",
   "source_sha256": {
-    "artwork.html": "3024ba401eab297ff01249a7124f90bf6b307f8a287a981e444946b5a2b4e97c",
-    "stories.json": "95920bcab6b25abf5492d53996c55a23227b28036a973de621c3c4b55d3b6103",
-    "render.py": "daf0e4be85f7fa24dc67d21f1c2ac1e0433f69ed56ecd0965da364fc1626b174",
+    "artwork.html": "507cb11bbe674fc9db879d6c514c194079ff6365f594312c43c5b02a6f25d956",
+    "stories.json": "d06403653e7307c97fc56b70aeff65fe69e7fb0156b4fddeeb3c7fa43ac4782a",
+    "render.py": "9ca32cfb3d25f82ec93c2077f1d407280d23fa658a16dc4f8ea4ff9306287dc0",
+    "compress.mjs": "f7943e3dd616630bb6ec1311ac79648a010e9ceae31928c7759d500affecab06",
     "world-land.json": "0e728f222eb737b5f319df26a87b8d56ef3f9de3dfd422f11bdccf2fb10ac2c3",
     "prepare_map.py": "469e6abd8efe3f91d1c82e2a26665b52dd593eae42dc0daee2153c4cfc88424d",
     "fonts/Fraunces-Black.ttf": "84ac6b9748785bf62de70ce186fc2d5931d8bdd26afdcf547161123b6d426aac",

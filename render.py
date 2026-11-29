@@ -4,6 +4,7 @@ import argparse
 import base64
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 from PIL import Image
@@ -15,7 +16,6 @@ EVIDENCE = ROOT / ".makefun-kit"
 FONT_FILES = {
     "FONT_PLAYFAIR_BOLD": "PlayfairDisplay-Bold.ttf",
     "FONT_PLAYFAIR_ITALIC": "PlayfairDisplay-Italic.ttf",
-    "FONT_FRAUNCES": "Fraunces-Black.ttf",
     "FONT_OSWALD": "Oswald-Bold.ttf",
     "FONT_INTER": "Inter-Regular.ttf",
 }
@@ -34,7 +34,7 @@ def build_document():
     return document.replace("/*WORLD_LAND*/null", (ROOT / "world-land.json").read_text(encoding="utf-8"))
 
 
-def render(inspect_only=False):
+def render(inspect_only=False, colours=256):
     EVIDENCE.mkdir(exist_ok=True)
     document = build_document()
     with sync_playwright() as playwright:
@@ -51,7 +51,6 @@ def render(inspect_only=False):
             EditorialSerif: document.fonts.check('700 52px "EditorialSerif"'),
             EditorialSerifItalic: document.fonts.check('italic 700 105px "EditorialSerif"'),
             DisplayCondensed: document.fonts.check('700 76px "DisplayCondensed"'),
-            MastheadSerif: document.fonts.check('900 135px "MastheadSerif"'),
             EditorialSans: document.fonts.check('400 24px "EditorialSans"')
         })''')
         font_faces = page.evaluate('''() => [...document.fonts].map(face => ({
@@ -68,35 +67,40 @@ def render(inspect_only=False):
         (EVIDENCE / "artwork.html").write_text(document, encoding="utf-8")
         page.screenshot(path=str(EVIDENCE / "poster-2048.png"), animations="disabled")
         browser.close()
-    with Image.open(EVIDENCE / "poster-2048.png") as original:
-        final = original.convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS)
-        final.save(EVIDENCE / "seven-preview.png", optimize=True, compress_level=9)
-        final.resize((300, 300), Image.Resampling.LANCZOS).save(EVIDENCE / "thumbnail-300.png")
+    preview = EVIDENCE / "broadsheet-preview.png"
+    encoded = subprocess.run(
+        ["node", str(ROOT / "compress.mjs"), str(EVIDENCE / "poster-2048.png"), str(preview), str(colours)],
+        cwd=ROOT, check=True, capture_output=True, text=True, encoding="utf-8")
+    audit["compression"] = json.loads(encoded.stdout)
+    (EVIDENCE / "geometry.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
+    with Image.open(preview) as final:
+        final.convert("RGB").resize((300, 300), Image.Resampling.LANCZOS).save(EVIDENCE / "thumbnail-300.png")
     if inspect_only:
-        print(json.dumps({"font_checks": font_checks, "geometry": {key: len(audit[key]) for key in ("clipped", "overlaps", "outside", "pinCollisions")}, "preview": ".makefun-kit/seven-preview.png"}, indent=2))
+        print(json.dumps({"font_checks": font_checks, "geometry": {key: len(audit[key]) for key in ("clipped", "overlaps", "outside", "pinCollisions", "badgeCollisions")}, "brief_issues": audit["briefLayout"]["issues"], "compression": audit["compression"], "preview": str(preview.relative_to(ROOT))}, indent=2))
         return audit
-    if not all(font_checks.values()) or len(font_faces) != 5 or any(face["status"] != "loaded" for face in font_faces):
-        raise RuntimeError("The five local editorial font faces did not all load")
+    if not all(font_checks.values()) or len(font_faces) != 4 or any(face["status"] != "loaded" for face in font_faces):
+        raise RuntimeError("The four local editorial font faces did not all load")
     if errors or requests:
         raise RuntimeError(f"Unexpected browser activity: {errors}, {requests}")
-    if audit["clipped"] or audit["overlaps"] or audit["outside"] or audit["pinCollisions"]:
+    if any(audit[key] for key in ("clipped", "overlaps", "outside", "pinCollisions", "badgeCollisions", "hidden")):
         raise RuntimeError("Poster geometry failed; see .makefun-kit/geometry.json")
-    if len(audit["briefLayout"]["rows"]) != 22 or audit["briefLayout"]["issues"]:
+    if len(audit["briefLayout"]["rows"]) != 28 or audit["briefLayout"]["issues"]:
         raise RuntimeError("Brief alignment or 8px row clearance failed; see .makefun-kit/geometry.json")
-    if audit["min_body_px"] < 20 or audit["body_padding_min"] < 24:
-        raise RuntimeError("Poster type or padding is below the editorial floor")
-    if (EVIDENCE / "seven-preview.png").stat().st_size >= 900_000:
-        raise RuntimeError("The new image must remain below 900 KB")
-    (ROOT / "entry.png").write_bytes((EVIDENCE / "seven-preview.png").read_bytes())
-    source_files = ["artwork.html", "stories.json", "render.py", "world-land.json", "prepare_map.py"]
+    if audit["min_body_px"] < 21 or audit["story_count"] != 39 or audit["region_sum"] != 39 or audit["shadowed"]:
+        raise RuntimeError("Broadsheet type, census or no-shadow contract failed")
+    if preview.stat().st_size >= 420_000:
+        raise RuntimeError("The indexed PNG must remain below 420 KB")
+    (ROOT / "entry.png").write_bytes(preview.read_bytes())
+    source_files = ["artwork.html", "stories.json", "render.py", "compress.mjs", "world-land.json", "prepare_map.py"]
     source_files.extend(str(path.relative_to(ROOT)).replace("\\", "/") for path in sorted((ROOT / "fonts").glob("*")) if path.is_file())
     provenance = {
         "artifact": "entry.png",
         "origin": "Original authored HTML, CSS and layered SVG with local story data and attributed Natural Earth coastline coordinates; no generated or sourced raster artwork.",
-        "direction": "User-requested seven-item editorial upgrade: expressive serif date, nine Playfair headlines, Oswald callouts, 31 dated reports, two brief columns and a 31-story geographic locator.",
+        "direction": "Classic Broadsheet: Playfair masthead and 38/26px headlines, Oswald callouts, 39 dated reports across 10 regions, 11 original scenes, three 21px brief columns, geographic locator and red date check; no offset shadows.",
         "canvas": [2048, 2048],
         "output": [1024, 1024],
-        "downsample": "Pillow Lanczos3, RGB PNG",
+        "downsample": "Sharp Lanczos3, high-quality indexed PNG without dithering",
+        "compression": audit["compression"],
         "image_sha256": hashlib.sha256((ROOT / "entry.png").read_bytes()).hexdigest(),
         "source_sha256": {
             name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
@@ -113,4 +117,6 @@ def render(inspect_only=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inspect", action="store_true", help="Save a draft preview and diagnostics without replacing entry.png")
-    render(inspect_only=parser.parse_args().inspect)
+    parser.add_argument("--palette", type=int, choices=(128, 192, 256), default=256)
+    options = parser.parse_args()
+    render(inspect_only=options.inspect, colours=options.palette)

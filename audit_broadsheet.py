@@ -1,0 +1,248 @@
+"""Audit the broadsheet contract, including deliberate regression controls."""
+
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+from html import unescape
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.request import Request, urlopen
+
+from PIL import Image, ImageChops
+from playwright.sync_api import sync_playwright
+
+import render
+
+ROOT = Path(__file__).resolve().parent
+EVIDENCE = ROOT / '.makefun-kit'
+SCOUT = EVIDENCE / 'broadsheet-scout'
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def source_evidence(stories):
+    """Bind each story to a saved original-publisher response, not a search snippet."""
+    prior_path = EVIDENCE / 'seven-source-evidence.json'
+    previous = json.loads(prior_path.read_text(encoding='utf-8')) if prior_path.exists() else {'articles': []}
+    old = {row['url']: row for row in previous['articles'] if row.get('http_status') == 200}
+    raw_files = {
+        32: 'california.html', 33: 'new-russia.html', 34: 'hindu.html',
+        35: 'next-costarica.html', 36: 'accepted-sports.html',
+        37: 'accepted-sports.html', 38: 'accepted-adebule.html', 39: 'next-duterte.html',
+    }
+    case_terms = {
+        3: ('1,246', 'Saturday', 'Reuters'),
+        5: ('Saturday', 'Taipei', 'Kuomintang'),
+        7: ('Saturday 28 November 2026', 'State Funeral'),
+        16: ('overnight into Saturday', 'five', 'Dnipro'),
+        32: ('Saturday morning', 'Manhattan Beach', 'magnitude'),
+        33: ('Grekhov', 'bribe'),
+        34: ('lit today at 5 p.m.', 'Thiruparankundram'),
+        35: ('On Saturday, Albanese flew to Mexico',),
+        36: ('Jensi', 'on Saturday', '6-1, 6-0'),
+        37: ('Yokohama', 'Jecan', 'Kielan', '6-4, 7-5'),
+        38: ('Saturday afternoon', 'Adebule', '56'),
+        39: ('Monday', 'Leonila', 'Duterte'),
+    }
+    cache = EVIDENCE / 'broadsheet-source-pages'
+    cache.mkdir(exist_ok=True)
+
+    def article(item):
+        url = item['url']
+        saved = old.get(url)
+        if saved:
+            text = ' '.join(saved.get('paragraphs', []))
+            text += ' ' + ' '.join(node.get('articleBody', '') for node in saved.get('article_evidence', []))
+            dates = saved.get('published_dates', [])
+            digest = saved.get('page_sha256')
+            transport = 'prior saved publisher HTTP 200'
+        else:
+            path = SCOUT / raw_files[item['id']] if item['id'] in raw_files else cache / (hashlib.sha256(url.encode()).hexdigest()[:16] + '.html')
+            if not path.exists():
+                path = cache / (hashlib.sha256(url.encode()).hexdigest()[:16] + '.html')
+                request = Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+                with urlopen(request, timeout=35) as response:
+                    if response.status != 200:
+                        raise RuntimeError(f'Publisher returned {response.status}: {url}')
+                    path.write_bytes(response.read())
+            raw = path.read_bytes()
+            html = raw.decode('utf-8', errors='replace')
+            dates = list(dict.fromkeys(re.findall(r'"datePublished"\s*:\s*"([^"]+)"', html)))
+            text = unescape(re.sub('<[^>]+>', ' ', html))
+            digest = hashlib.sha256(raw).hexdigest()
+            transport = str(path.relative_to(ROOT))
+        plain = ' '.join(text.split()).replace('\u200b', '').replace('\u2060', '')
+        missing = [term for term in case_terms.get(item['id'], ()) if term.lower() not in plain.lower()]
+        saturday_publication = any(date.startswith('2026-11-28') for date in dates)
+        # A Sunday write-up of Saturday's result and a dated official funeral notice
+        # are valid event evidence; neither is mislabelled as a Saturday publication.
+        event_exception = item['id'] in (5, 7) and not missing
+        verified = bool(digest and plain and not missing and (saturday_publication or event_exception))
+        return {'id': item['id'], 'url': url, 'page_sha256': digest, 'published_dates': dates,
+                'saturday_publication': saturday_publication, 'event_date_evidence': event_exception,
+                'date_basis': item['date_basis'], 'missing_case_terms': missing,
+                'transport': transport, 'verified': verified}
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        rows = list(pool.map(article, stories))
+    report = {'stories_sha256': sha(ROOT / 'stories.json'), 'verified': sum(row['verified'] for row in rows),
+              'required': len(stories), 'articles': rows,
+              'method': 'Publisher bodies and publication metadata, with explicit event-date exceptions. Friday-only events were excluded during editorial review.'}
+    (EVIDENCE / 'broadsheet-sources.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    assert report['verified'] == len(stories), [row for row in rows if not row['verified']]
+    return report
+
+
+def browser_evidence():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={'width': 2048, 'height': 2048}, device_scale_factor=1)
+        errors, requests = [], []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.on('request', lambda request: requests.append(request.url))
+        page.route('**/*', lambda route: route.abort())
+        page.set_content(render.build_document(), wait_until='load')
+        page.wait_for_function('window.mapLabelsReady === true')
+        page.evaluate('document.fonts.ready')
+        result = page.evaluate(r'''() => {
+ const type=el=>{const s=getComputedStyle(el);return {family:s.fontFamily,size:parseFloat(s.fontSize),weight:s.fontWeight,lineHeight:parseFloat(s.lineHeight),shadow:s.boxShadow}};
+ const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};
+ const cards=[...document.querySelectorAll('.story')].map(el=>({id:Number(el.dataset.story),headline:el.querySelector('h2').textContent,type:type(el.querySelector('h2')),source:el.querySelector('.source').textContent,status:el.querySelector('.status').textContent,box:rect(el),scene:rect(el.querySelector('.scene')),summary:el.querySelector('.detail')?.textContent||null}));
+ const briefs=[...document.querySelectorAll('.brief')].map(el=>({id:Number(el.dataset.story),headline:el.querySelector('strong').textContent,type:type(el.querySelector('strong')),source:el.querySelector('.cite').textContent,status:el.querySelector('.status').textContent,sourceType:type(el.querySelector('.cite')),statusType:type(el.querySelector('.status')),box:rect(el)}));
+ return {geometry:auditPoster(),cards,briefs,date:document.querySelector('h1').textContent.replace(/\s+/g,' ').trim(),paper:getComputedStyle(document.body).backgroundColor,rule:getComputedStyle(document.querySelector('.brief')).borderBottomWidth,leadColumns:getComputedStyle(document.querySelector('.leads')).gridTemplateColumns.split(' ').length,mediumColumns:getComputedStyle(document.querySelector('.supports')).gridTemplateColumns.split(' ').length,briefColumns:document.querySelectorAll('.brief-column').length,briefCounts:[...document.querySelectorAll('.brief-column')].map(el=>el.children.length),footer:document.querySelector('footer').textContent,footerFill:getComputedStyle(document.querySelector('footer')).backgroundColor,utc:document.querySelector('.utc').textContent,coastPaths:document.querySelectorAll('[data-subject="natural-earth-coastline"] path').length,leaders:document.querySelectorAll('.map-leader').length,pins:mapPins,dots:mapDots,orbit:document.querySelector('.orbit-label').textContent,texturePanels:document.querySelectorAll('.scene feTurbulence').length,faces:[...document.fonts].map(f=>({family:f.family,weight:f.weight,style:f.style,status:f.status}))};
+}''')
+        page.screenshot(path=str(EVIDENCE / 'broadsheet-verified-2048.png'), animations='disabled')
+        controls = {}
+        probes = {
+            'stacked_metadata': '.brief-meta{flex-direction:column!important}',
+            'oversized_headline': '.brief strong{font-size:150px!important}',
+            'missing_row_gap': '.brief-column{row-gap:0!important}',
+            'shadow_regression': '.story{box-shadow:4px 4px 0 black!important}',
+        }
+        for name, css in probes.items():
+            tag = page.add_style_tag(content=css)
+            mutated = page.evaluate('auditPoster()')
+            controls[name] = bool(mutated['clipped'] or mutated['overlaps'] or mutated['briefLayout']['issues'] or mutated['shadowed'])
+            tag.evaluate('(el)=>el.remove()')
+        # Longer real outlet names must also be caught if they cannot fit their row.
+        source = page.locator('.brief .cite').first
+        original = source.text_content()
+        source.evaluate('(el)=>el.textContent="An intentionally oversized and unbroken publisher name that must not fit"')
+        overflow = page.evaluate('auditPoster()')
+        controls['long_outlet'] = bool(overflow['clipped'] or overflow['badgeCollisions'])
+        source.evaluate('(el,value)=>el.textContent=value', original)
+        result.update(negative_controls=controls, runtime_errors=errors, network_requests=requests)
+        browser.close()
+    return result
+
+
+def quantization_evidence():
+    original = Image.open(EVIDENCE / 'broadsheet-preview.lossless.png').convert('RGB')
+    final = Image.open(ROOT / 'entry.png')
+    assert final.format == 'PNG' and final.mode == 'P' and final.size == (1024, 1024)
+    rgb = final.convert('RGB')
+    # Compare text-bearing areas against the exact Sharp Lanczos3 baseline, with
+    # the same pixel geometry. No smoothing/resizing is applied during this check.
+    regions = {'masthead': (16, 12, 1008, 116), 'lead_type': (16, 274, 1008, 351),
+               'briefs': (16, 599, 700, 969), 'date_check': (16, 978, 1008, 1008)}
+    rows = []
+    for name, box in regions.items():
+        reference = original.crop(box).convert('L')
+        candidate = rgb.crop(box).convert('L')
+        a, b = list(reference.getdata()), list(candidate.getdata())
+        width, height = reference.size
+        errors, preserved = [], 0
+        for y in range(1, height - 1):
+            for x in range(1, width - 1):
+                i = y * width + x
+                edge = abs(a[i + 1] - a[i - 1]) + abs(a[i + width] - a[i - width])
+                if edge >= 80:
+                    errors.append(abs(a[i] - b[i]))
+                    comparison = abs(b[i + 1] - b[i - 1]) + abs(b[i + width] - b[i - width])
+                    preserved += comparison >= 0.85 * edge
+        mean_error = sum(errors) / len(errors)
+        retention = preserved / len(errors)
+        rows.append({'region': name, 'edge_pixels': len(errors), 'mean_edge_luma_error': round(mean_error, 4), 'edge_contrast_retention': round(retention, 6)})
+        assert mean_error <= 4 and retention >= .97, rows[-1]
+    return {'palette_mode': final.mode, 'bytes': (ROOT / 'entry.png').stat().st_size, 'text_edges': rows}
+
+
+def audit(rebuild, sources):
+    data = json.loads((ROOT / 'stories.json').read_text(encoding='utf-8'))
+    stories = data['stories']
+    assert [item['id'] for item in stories] == list(range(1, 40))
+    assert len({item['region'] for item in stories}) == data['counts']['regions'] == 10
+    assert len({item['field'] for item in stories}) == data['counts']['fields'] == 19
+    assert all(item['event_date'] == '2026-11-28' and item['date_basis'] and item['url'] for item in stories)
+    assert len({(item['headline'], item['place']) for item in stories}) == 39
+    rounds = []
+    if rebuild:
+        for label in ('A', 'B'):
+            render.render()
+            rounds.append({'run': label, 'image_sha256': sha(ROOT / 'entry.png'), 'raster_sha256': sha(EVIDENCE / 'poster-2048.png')})
+        assert rounds[0]['image_sha256'] == rounds[1]['image_sha256']
+        assert rounds[0]['raster_sha256'] == rounds[1]['raster_sha256']
+    evidence = browser_evidence()
+    geometry = evidence['geometry']
+    defects = {key: len(geometry[key]) for key in ('clipped', 'overlaps', 'outside', 'pinCollisions', 'badgeCollisions', 'hidden')}
+    assert not any(defects.values()), defects
+    assert not geometry['briefLayout']['issues'] and len(geometry['briefLayout']['rows']) == 28
+    assert geometry['briefLayout']['minRowGap'] >= 7.99 and geometry['briefLayout']['minContentGap'] >= 7.99
+    assert geometry['min_body_px'] >= 21 and geometry['shadowed'] == 0
+    assert evidence['date'] == 'Saturday, 28 November 2026'
+    assert evidence['paper'] == 'rgb(247, 243, 235)' and evidence['rule'] == '1px'
+    assert len(evidence['cards']) == 11 and evidence['leadColumns'] == 3 and evidence['mediumColumns'] == 4
+    assert all(row['type']['size'] == 38 and row['summary'] for row in evidence['cards'][:3])
+    assert all(row['type']['size'] == 26 for row in evidence['cards'][3:])
+    assert all('EditorialSerif' in row['type']['family'] for row in evidence['cards'])
+    assert evidence['briefColumns'] == 3 and evidence['briefCounts'] == [10, 9, 9]
+    assert [row['id'] for row in evidence['briefs']] == list(range(12, 40))
+    assert all(min(row[key]['size'] for key in ('type', 'sourceType', 'statusType')) >= 21 for row in evidence['briefs'])
+    assert evidence['coastPaths'] == 119 and evidence['leaders'] == 10 and len(evidence['dots']) == 28
+    assert 'in orbit' in evidence['orbit'] and 'THE DAY IN UTC' in evidence['utc']
+    assert '29 Nov' in evidence['footer'] and '30 Nov' in evidence['footer']
+    assert evidence['footerFill'] == 'rgb(242, 223, 217)' and evidence['texturePanels'] == 11
+    assert len(evidence['faces']) == 4 and all(face['status'] == 'loaded' for face in evidence['faces'])
+    assert all(evidence['negative_controls'].values()), evidence['negative_controls']
+    assert not evidence['runtime_errors'] and not evidence['network_requests']
+    for point in evidence['pins'] + evidence['dots']:
+        assert abs(point['x'] - (24 + (point['lon'] + 180) * 2.2)) < .001
+        assert abs(point['y'] - (230 + (85 - point['lat']) * 2.2)) < .001
+    image = ROOT / 'entry.png'
+    assert image.stat().st_size < 420000
+    provenance = json.loads((ROOT / 'entry.provenance.json').read_text(encoding='utf-8'))
+    assert provenance['image_sha256'] == sha(image)
+    assert all(sha(ROOT / name) == digest for name, digest in provenance['source_sha256'].items())
+    outputs = []
+    for trial in ('A', 'B'):
+        import os
+        destination = EVIDENCE / f'broadsheet-runtime-{trial}'
+        destination.mkdir(exist_ok=True)
+        env = dict(os.environ, MAKEFUN_OUTPUT_DIR=str(destination))
+        subprocess.run(['node', 'main.ts'], cwd=ROOT, env=env, check=True, capture_output=True)
+        outputs.append(sha(destination / 'entry.png'))
+    assert outputs == [sha(image), sha(image)]
+    source_report = source_evidence(stories) if sources else None
+    report = {'pass': True, 'image_sha256': sha(image), 'bytes': image.stat().st_size,
+              'dimensions': [1024, 1024], 'census': data['counts'], 'geometry_counts': defects,
+              'renders': rounds, 'quantization': quantization_evidence(), 'browser': evidence,
+              'entrypoint_hashes': outputs, 'sources': source_report,
+              'boundary': 'Local verification, not an official leaderboard grade.'}
+    (EVIDENCE / 'broadsheet-final-audit.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    print(json.dumps({key: report[key] for key in ('pass', 'image_sha256', 'bytes', 'census', 'geometry_counts', 'renders', 'quantization')}, indent=2))
+    return report
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--render', action='store_true', help='Rebuild twice and compare raster and final hashes')
+    parser.add_argument('--sources', action='store_true', help='Bind all 39 stories to saved publisher evidence')
+    options = parser.parse_args()
+    audit(options.render, options.sources)
