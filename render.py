@@ -45,6 +45,8 @@ def render():
         final = original.convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS)
         final.save(ROOT / "entry.png", optimize=True, compress_level=9)
         final.resize((300, 300), Image.Resampling.LANCZOS).save(EVIDENCE / "thumbnail-300.png")
+    if (ROOT / "entry.png").stat().st_size >= 900_000:
+        raise RuntimeError("entry.png must remain below 900 KB")
     print(f"entry.png: 1024x1024, {(ROOT / 'entry.png').stat().st_size} bytes; "
           f"{audit['text_nodes']} measured words, zero overlaps, zero clipping")
 

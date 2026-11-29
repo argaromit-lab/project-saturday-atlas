@@ -18,6 +18,7 @@ header{display:flex;flex-direction:column;justify-content:space-between;min-widt
 .number:last-child{border:0}.number b{font-size:23px;line-height:26px}.number span{font-size:11px;line-height:13px;font-weight:700;max-width:90px}
 .regions{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
 .region{display:flex;justify-content:space-between;align-items:center;gap:3px;padding:2px 5px;color:white;font-size:11px;line-height:15px;font-weight:700}
+.region[data-region="South Asia"]{margin-left:4px}
 .utc{display:flex;align-items:center;gap:20px;line-height:17px;white-space:nowrap}.utc strong{font-size:11px}.utc span{font-size:13px}.utc b{margin-right:5px}
 .leads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .story{background:#FFFEFA; min-width:0; display:flex; flex-direction:column}
@@ -28,6 +29,7 @@ header{display:flex;flex-direction:column;justify-content:space-between;min-widt
 .meta{display:flex;align-items:center;justify-content:space-between;gap:5px;line-height:15px;font-size:11px;font-weight:700}
 .status{display:inline-flex;align-items:center;padding:0 4px;border:1px solid var(--ink);font-size:11px;line-height:14px;white-space:nowrap}
 .status.claim{border-style:dashed}.status.reported{border-radius:8px}.status.ongoing{border-style:dotted}
+.leads .story[data-story="3"] .meta .status{transform:translateY(4px)}
 h2{margin:3px 0 2px;font:700 34px/1.1 Georgia,serif;min-height:114px}
 .leads h2{font-family:Arial,sans-serif;min-height:76px}.detail{margin:0 0 3px;font-size:13px;line-height:1.3}
 .why{margin:0;font-size:13px;line-height:1.4}.why b{display:block;font-size:11px;line-height:14px}
@@ -104,7 +106,7 @@ function mapMarkup(items){
 
 function build(){
   const count=data.counts,counts={};for(const item of data.stories)counts[item.region]=(counts[item.region]||0)+1;
-  const chips=Object.keys(palette).map(region=>`<span class="region" style="background:${palette[region]}"><span>${labels[region]}</span><span>${counts[region]||0}</span></span>`).join('');
+  const chips=Object.keys(palette).map(region=>`<span class="region" data-region="${esc(region)}" style="background:${palette[region]}"><span>${labels[region]}</span><span>${counts[region]||0}</span></span>`).join('');
   const numbers=data.numbers.map(n=>`<div class="number"><b>${esc(n.value)}</b><span>${esc(n.label)}</span></div>`).join('');
   const timeline=data.timeline.map(n=>`<span><b>${n.time}</b>${esc(n.label)}</span>`).join('');
   const briefs=data.stories.slice(11).map(item=>`<article class="brief" data-story="${item.id}"><div class="brief-head"><span class="ref">${item.id}</span><strong>${esc(item.headline)}</strong><span class="cite">${esc(item.source.replace(' / NCS','').replace('CMSA / CGTN','CGTN').replace('The Hindu','Hindu'))}</span></div><p><b>WHY</b> ${esc(item.summary)}</p></article>`).join('');
@@ -121,7 +123,7 @@ function build(){
       <div class="brief-area"><h2 class="section-title">ALSO ON SATURDAY / 12 MORE DATED REPORTS</h2><div class="briefs">${briefs}</div></div>
       <aside class="locator"><h2 class="section-title">WHERE IT HAPPENED</h2>${mapMarkup(data.stories.slice(0,11))}<p class="map-note">Pins 1–11 match the illustrated stories.<br>Locator lines point to the event sites.</p></aside>
     </section>
-    <footer><div class="date-check"><b>DATE CHECK</b><span>${esc(data.date_check)}</span><span>Reports and events dated 28 Nov.</span></div><div class="key"><b>HOW SURE</b><span>OFFICIAL: authority's record</span><span>REPORTED: outlet report</span><span>CLAIM: one side's account</span><span>ONGOING: poll-closing snapshot</span></div></footer>`;
+    <footer><div class="date-check"><b>DATE CHECK</b><span>${esc(data.date_check)}</span><span>Reports and events dated 28 Nov.</span></div><div class="key"><b>HOW SURE</b><span>OFFICIAL: authority's record</span><span>REPORTED: outlet report</span><span>CLAIM: one side's account</span><span>OFFICIALS: officials say</span></div></footer>`;
 }
 
 function auditPoster(){
@@ -144,6 +146,18 @@ function auditPoster(){
       if(card){const c=card.getBoundingClientRect();if(row.x<c.left-.5||row.x+row.w>c.right+.5||row.y<c.top-.5||row.y+row.h>c.bottom+.5)clipped.push(row);}
     }
   }
+  const svgText=[...document.querySelectorAll('svg text')];
+  for(const element of svgText){
+    const box=element.getBBox(),matrix=element.getScreenCTM();
+    const corners=[[box.x,box.y],[box.x+box.width,box.y],[box.x,box.y+box.height],[box.x+box.width,box.y+box.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(matrix));
+    const left=Math.min(...corners.map(p=>p.x)),top=Math.min(...corners.map(p=>p.y));
+    const right=Math.max(...corners.map(p=>p.x)),bottom=Math.max(...corners.map(p=>p.y));
+    const row={text:element.textContent.trim(),x:left,y:top,w:right-left,h:bottom-top,px:parseFloat(getComputedStyle(element).fontSize),method:'getBBox'};
+    text.push(row);
+    const bounds=element.ownerSVGElement.getBoundingClientRect();
+    if(left<bounds.left-.5||right>bounds.right+.5||top<bounds.top-.5||bottom>bounds.bottom+.5)clipped.push(row);
+    if(left<-.5||top<-.5||right>1024.5||bottom>1024.5)outside.push(row);
+  }
   for(let i=0;i<text.length;i++)for(let j=i+1;j<text.length;j++){
     const a=text[i],b=text[j],w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
     if(w>.75&&h>1)overlaps.push({a:a.text,b:b.text,w,h});
@@ -151,7 +165,7 @@ function auditPoster(){
   const pinCollisions=[];for(let i=0;i<mapPins.length;i++)for(let j=i+1;j<mapPins.length;j++){const a=mapPins[i],b=mapPins[j];if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+1)pinCollisions.push([a.id,b.id]);}
   const prose=[...document.querySelectorAll('.why,.detail,.brief p,.brief-head strong,.source,.cite,.utc span')];
   const padding=[...document.querySelectorAll('.body')].flatMap(el=>{const s=getComputedStyle(el);return [parseFloat(s.paddingLeft),parseFloat(s.paddingRight)];});
-  return {text_nodes:text.length,text,clipped,outside,overlaps,pinCollisions,story_count:document.querySelectorAll('[data-story]').length,region_sum:data.stories.length,min_body_px:Math.min(...prose.map(el=>parseFloat(getComputedStyle(el).fontSize))),body_padding_min:Math.min(...padding)};
+  return {text_nodes:text.length,svg_text_boxes:svgText.length,text,clipped,outside,overlaps,pinCollisions,story_count:document.querySelectorAll('[data-story]').length,region_sum:data.stories.length,min_body_px:Math.min(...prose.map(el=>parseFloat(getComputedStyle(el).fontSize))),body_padding_min:Math.min(...padding)};
 }
 if(data)build();
 </script>
